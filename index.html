@@ -1082,6 +1082,8 @@ function live(){const g=curG();if(!g||g.ph!=='q'||g.ap!==myPeer())return null;co
 function choose(t){const g=curG();if(!g||g.ph!=='b')return;const pk=picker(g);if(!pk||pk.p!==myPeer()||('t'+t) in g.res)return;me.pick={gid:g.gid,t,x2:x2arm&&!usedOf(g,myPeer(),'x2')};x2arm=false;push();render()}
 function decide(yes){const g=curG();if(!g||g.ph!=='so'||g.sp!==myPeer())return;me.steal={gid:g.gid,c:g.cur,yes};push();render()}
 function pickOpt(c){const L=live();if(!L||L.q.t!=='mc'||myRec(L.g))return;if(L.g.st){const pr=recOf(presOf(L.g.p0),L.g,0);if(Array.isArray(pr)&&pr[0]===c)return}setRec(L.g,[c,L.ms])}
+function yrs(t){t=String(t||'').trim().replace(/\s*[-–—]\s*/g,'–');let m=t.match(/^(\d{4})–(\d{2})$/);if(m){let y=+(m[1].slice(0,2)+m[2]);if(y<+m[1])y+=100;return m[1]+' – '+y}
+  m=t.match(/^(\d{4})–(\d{4})$/);if(m)return m[1]+' – '+m[2];m=t.match(/^(\d{4})–$/);if(m)return m[1]+' –';m=t.match(/^(\d{4})$/);if(m)return m[1]+' – '+m[1];return t}
 function guess(ei){
   const L=live(),ent=POOL[ei];if(!L||!ent)return;const{g,q,ms}=L;sugIx=[];
   const gi=$('#guess');if(gi)gi.value='';const sb=$('#sugg');if(sb)sb.innerHTML='';
@@ -1094,7 +1096,7 @@ function guess(ei){
   }else if(q.t==='id'){
     const r=myRec(g)||{w:0,ok:null,d:false};if(r.d)return;
     if(same(ent,q.a)){fb={c:'good',t:'Σωστό!'};setRec(g,{...r,ok:ms,d:true})}
-    else{const w=r.w+1,end=w>=3||g.ff;fb={c:'bad',t:'Όχι ο/η '+ent.d+'. '+(end?'Τέλος.':'Σου μένουν '+(3-w)+' προσπάθειες.')};setRec(g,{...r,w,d:end})}
+    else{const w=r.w+1;fb={c:'bad',t:'Όχι, δεν είναι ο/η '+ent.d+'.'};setRec(g,{...r,w,d:true})}
   }
 }
 let sugIx=[];
@@ -1187,7 +1189,7 @@ function rulesHtml(){return `<li>Το ταμπλό έχει ${CK.length} κατ�
   <li>Στο 50/50 και στο High/Low δεν υπάρχει κλέψιμο.</li>
   <li><b>Κάψιμο:</b> στην αρχή κάθε παίκτης καίει κρυφά μία κατηγορία. Την πρώτη φορά που ο αντίπαλος θα ανοίξει ερώτηση από αυτή, ακόμα κι αν απαντήσει σωστά δεν παίρνει πόντους. Μετά η κατηγορία παίζεται κανονικά.</li>
   <li><b>x2:</b> πριν διαλέξεις ερώτηση, για διπλούς πόντους αν απαντήσεις σωστά.</li>
-  <li><b>50/50:</b> μέσα στην ερώτηση, κρύβει τις μισές επιλογές. Στο Player ID και στο «Ποιος λείπει» δείχνει δύο ονόματα και έχεις μία ευκαιρία. Δεν ισχύει στο Top 5. Αν το χρησιμοποιήσεις και κάνεις λάθος, η ερώτηση δεν κλέβεται.</li>
+  <li><b>Μία απάντηση:</b> σε κάθε ερώτηση δίνεις μόνο μία απάντηση, και στο Player ID, στο Manager ID και στο «Ποιος λείπει». Εξαίρεση το Top 5, που επιτρέπει ένα λάθος.</li><li><b>50/50:</b> μέσα στην ερώτηση, κρύβει τις μισές επιλογές. Στο Player ID και στο «Ποιος λείπει» δείχνει δύο ονόματα και έχεις μία ευκαιρία. Δεν ισχύει στο Top 5. Αν το χρησιμοποιήσεις και κάνεις λάθος, η ερώτηση δεν κλέβεται.</li>
   <li>Νικητής είναι όποιος έχει τους περισσότερους πόντους όταν τελειώσουν όλες οι ερωτήσεις.</li>
   <li class="note">Οι ερωτήσεις καλύπτουν γεγονότα έως τα μέσα του 2026.</li>`}
 function listHtml(g){
@@ -1254,11 +1256,11 @@ function playHtml(g){
     ${i&&!end?guessForm('Ξεκίνα να γράφεις…')+fbHtml():''}`;
   }else{
     const end=rv||so||over||(r&&r.d),hint=rv||(g.ph==='q'&&Date.now()-seen.t>l/2);
-    body=`${q.sub?`<p class="sub">${esc(q.sub)}</p>`:''}${q.lines?pitchHtml(q,rv,r):`<ul class="career">${q.rows.map(c=>`<li><span>${esc(c[0])}</span><span>${esc(c[1])}</span></li>`).join('')}</ul>`}
+    body=`${q.sub?`<p class="sub">${esc(q.sub)}</p>`:''}${q.lines?pitchHtml(q,rv,r):`<ul class="career">${q.rows.map(c=>`<li><span>${esc(c[0])}</span><span>${esc(yrs(c[1]))}</span></li>`).join('')}</ul>`}
     ${hint?`<div class="hint">Βοήθεια: ${esc(q.h)}</div>`:''}
     ${i&&!end?(g.ff?`<p class="note" style="margin:0 0 6px">50/50: διάλεξε ένα από τα δύο ονόματα. Έχεις μία ευκαιρία.</p><div class="sugg">${ffPair(g,q).map(ix=>`<button type="button" class="sug" data-act="sug" data-v="${ix}">${esc(POOL[ix].d)}</button>`).join('')}</div>`:guessForm('Ξεκίνα να γράφεις το όνομα…'))+fbHtml():''}
     ${!i&&g.ff&&!rv&&!so?'<p class="note">Χρησιμοποιήθηκε το 50/50: δύο ονόματα στην επιλογή.</p>':''}
-    ${!rv&&r&&r.w?`<p class="note">Λάθος προσπάθειες: ${+r.w}/3</p>`:''}
+    
     ${rv&&q.gap===undefined?`<div class="reveal">${esc(disp(q.a))}</div>`:''}`;
   }
   let stx='';
