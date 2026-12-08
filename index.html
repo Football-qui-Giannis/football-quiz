@@ -117,6 +117,21 @@ label{display:block;font-weight:700;margin-bottom:6px}
 @keyframes trGlow{50%{transform:scale(1.04) rotate(-2deg)}}
 .plaque{display:inline-block;margin:6px auto 0;padding:8px 22px;border-radius:999px;background:var(--yel);color:#1b1b1b;border:4px solid #1b1b1b;box-shadow:0 5px 0 rgba(0,0,0,.35);font-family:Anton,'M PLUS Rounded 1c',sans-serif;font-size:clamp(26px,8vw,42px);letter-spacing:.5px;max-width:92%;overflow-wrap:anywhere;animation:trUp .7s .5s cubic-bezier(.2,1.4,.4,1) both}
 .endsub{margin:12px 0 0;font-weight:800}
+.xlog{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.xlog li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:2px solid var(--line)}
+.xlog .xans{white-space:nowrap}.xa-y .xans,.xg-ok .xans{color:#5fe08a}.xa-n .xans,.xg-no .xans{color:#ff7a70}.xa-u .xans{opacity:.75}
+.xchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.xchip{font:inherit;font-weight:800;font-size:14px;padding:8px 12px;border-radius:999px;border:2px solid #1b1b1b;background:#fff;color:#1b1b1b;cursor:pointer;min-height:40px;text-align:left}
+.xchip:disabled{opacity:.35;cursor:default}
+.xgh{margin:8px 0 6px;font-weight:900;font-size:14px;opacity:.85}
+.xgrp summary{cursor:pointer;font-weight:900;margin:8px 0 6px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.08)}
+.xform{display:flex;gap:8px;margin:10px 0}.xform .in{flex:1;min-width:0}
+.xsec{font-size:18px}.xsec b{color:var(--yel)}
+.xq{margin-top:12px;padding:14px;border-radius:20px;background:rgba(255,210,31,.12);border:3px solid var(--yel)}
+.xqq{font-size:22px;font-weight:900;margin:4px 0 12px}
+.xab{gap:8px;flex-wrap:wrap}.xwait{opacity:.85}
+.xreveal{text-align:center}
+.btn.sm{min-height:40px;font-size:15px;padding:6px 16px}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .endcard>*:not(.confetti){position:relative;z-index:1}
 .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:3px;opacity:.95;animation:cf linear infinite}
@@ -913,8 +928,207 @@ function applyOverrides(map){
 const CK=Object.keys(CATS);
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ς/g,'σ').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
 const EXTRA=[['p',`Αντώνης Νικοπολίδης|nikopolidis|νικοπολιδης;Γιούρκας Σεϊταρίδης|seitaridis|σειταριδης;Τραϊανός Δέλλας|dellas|δελλας;Μιχάλης Καψής|kapsis|καψης;Τάκης Φύσσας|fyssas|φυσσας;Κώστας Κατσουράνης|katsouranis|κατσουρανης;Θοδωρής Ζαγοράκης|zagorakis|ζαγορακης;Άγγελος Μπασινάς|basinas|μπασινας;Στέλιος Γιαννακόπουλος|giannakopoulos|γιαννακοπουλος;Άγγελος Χαριστέας|charisteas|χαριστεας;Ζήσης Βρύζας|vryzas|βρυζας;Ντέμης Νικολαΐδης|nikolaidis;Βασίλης Τσιάρτας|tsiartas;Θεόφανης Γκέκας|gekas;Δημήτρης Σαλπιγγίδης|salpingidis;Νίκος Αναστόπουλος|anastopoulos;Δημήτρης Σαραβάκος|saravakos;Κώστας Μήτρογλου|mitroglou;Κώστας Φορτούνης|fortounis;Γιώργος Μασούρας|masouras;Χρήστος Τζόλης|tzolis;Τάσος Μπακασέτας|bakasetas;Βαγγέλης Παυλίδης|pavlidis;Κώστας Τσιμίκας|tsimikas;Κωνσταντίνος Μαυροπάνος|mavropanos;Κυριάκος Παπαδόπουλος|papadopoulos;Ντέιβιντ Μπέκαμ|beckham|david beckham;Φραντς Μπεκενμπάουερ|beckenbauer|franz beckenbauer;Ντιέγκο Μαραντόνα|maradona;Πελέ|pele;Ροναλντίνιο|ronaldinho;Ρονάλντο Ναζάριο|ronaldo nazario|r9;Ριβάλντο|rivaldo;Ρομάριο|romario;Νεϊμάρ|neymar;Κιλιάν Εμπαπέ|mbappe|kylian mbappe;Έρλινγκ Χάαλαντ|haaland;Χάρι Κέιν|harry kane|kane;Μοχάμεντ Σαλάχ|salah;Καρίμ Μπενζεμά|benzema;Αντουάν Γκριεζμάν|griezmann;Πολ Πογκμπά|pogba;Ενγκολό Καντέ|kante;Πατρίκ Βιεϊρά|vieira;Ερίκ Καντονά|cantona;Ζίκο|zico;Καφού|cafu;Ρομπέρτο Κάρλος|roberto carlos;Μαρσέλο|marcelo;Κασεμίρο|casemiro;Τόνι Κρόος|kroos;Τόμας Μίλερ|thomas muller|muller;Γκερντ Μίλερ|gerd muller;Φίλιπ Λαμ|lahm;Μπάστιαν Σβαϊνστάιγκερ|schweinsteiger;Μάνουελ Νόιερ|neuer;Όλιβερ Καν|oliver kahn|kahn;Μίροσλαβ Κλόζε|klose;Μίκαελ Μπάλακ|ballack;Φρανκ Λάμπαρντ|lampard;Τζον Τέρι|terry;Γουέιν Ρούνεϊ|rooney;Πολ Σκόουλς|scholes;Μάικλ Όουεν|owen;Άλαν Σίρερ|shearer;Ντιντιέ Ντρογκμπά|drogba;Σάμιουελ Ετό|etoo;Τζορτζ Γουεά|weah;Φραντσέσκο Τότι|totti;Αλεσάντρο Ντελ Πιέρο|del piero;Αντρέα Πίρλο|pirlo;Τζανλουίτζι Μπουφόν|buffon;Φάμπιο Καναβάρο|cannavaro;Πάολο Μαλντίνι|maldini;Αλεσάντρο Νέστα|nesta;Ρομπέρτο Μπάτζο|baggio;Φιλίπο Ιντζάγκι|inzaghi;Αντρέι Σεφτσένκο|shevchenko;Κλάρενς Σέεντορφ|seedorf;Ρόμπιν φαν Πέρσι|van persie;Άριεν Ρόμπεν|robben;Βέσλεϊ Σνάιντερ|sneijder;Ντένις Μπέργκαμπ|bergkamp;Ρουντ Γκούλιτ|gullit;Φρανκ Ράικαρντ|rijkaard;Λουίς Φίγκο|figo;Ρούι Κόστα|rui costa;Ντέκο|deco;Ραούλ|raul;Φερνάντο Ιέρο|hierro;Λουίς Σουάρες|suarez;Εντινσον Καβάνι|cavani;Ντιέγκο Φορλάν|forlan;Σέρχιο Αγκουέρο|aguero;Γκονσάλο Ιγκουαΐν|higuain;Κάρλος Τέβες|tevez;Γκαμπριέλ Μπατιστούτα|batistuta;Ερνάν Κρέσπο|crespo;Χουάν Ρομάν Ρικέλμε|riquelme;Ιβάν Ράκιτιτς|rakitic;Νταβόρ Σούκερ|suker;Χένρικ Λάρσον|larsson;Λαμίν Γιαμάλ|yamal|lamine yamal;Τζουντ Μπέλιγχαμ|bellingham;Βινίσιους Ζούνιορ|vinicius;Ρόδρι|rodri;Κέβιν Ντε Μπρόινε|de bruyne;Εντέν Αζάρ|hazard;Ρομέλου Λουκάκου|lukaku;Τιμπό Κουρτουά|courtois;Βίρτζιλ φαν Ντάικ|van dijk;Αλεξάντερ Ίσακ|isak;Φλόριαν Βιρτς|wirtz;Τζαμάλ Μουσιάλα|musiala;Πέδρι|pedri;Γκάβι|gavi;Ουσμάν Ντεμπελέ|dembele;Φεντερίκο Βαλβέρδε|valverde;Ιάκερ Κασίγιας|casillas;Σέρχιο Ράμος|sergio ramos|ramos;Ζεράρ Πικέ|pique;Κάρλες Πουγιόλ|puyol;Ζοάν Καπντεβίλα|capdevila;Σέρχιο Μπουσκέτς|busquets;Τσάβι Ερνάντεθ|xavi;Αντρές Ινιέστα|iniesta;Πέδρο Ροντρίγκεθ|pedro;Ντάβιντ Βίγια|villa|david villa;Χοσέ Μανουέλ Πίντο|pinto;Χεσούς Νάβας|navas;Φάμπρεγας|fabregas;Χάβιερ Μασεράνο|mascherano;Ερίκ Αμπιντάλ|abidal;Βίκτορ Βαλντές|valdes;Ντάνι Άλβες|alves;Λιονέλ Μέσι|messi;Πίτερ Σμάιχελ|schmeichel;Γκάρι Νέβιλ|neville;Ρόνι Γιόνσεν|johnsen;Γιάαπ Σταμ|stam;Ντένις Ίργουιν|irwin;Νίκι Μπατ|butt;Ράιαν Γκιγκς|giggs;Γέσπερ Μπλόμκβιστ|blomqvist;Άντι Κόουλ|cole;Ντουάιτ Γιορκ|yorke;Ρόι Κιν|keane;Τέντι Σέρινγκχαμ|sheringham;Ole Γκούναρ Σόλσκιερ|solskjaer;Φαμπιέν Μπαρτέζ|barthez;Λιλιάν Τουράμ|thuram;Φρανκ Λεμπέφ|leboeuf;Μαρσέλ Ντεσαγί|desailly;Μπιξάντ Λιζαραζού|lizarazu;Κριστιάν Καρεμπέ|karembeu;Ντιντιέ Ντεσάν|deschamps;Εμανουέλ Πετί|petit;Γιούρι Τζορκαέφ|djorkaeff;Στεφάν Γκιβάρς|guivarch;Μπλεζ Ματουιντί|matuidi;Γέρζι Ντούντεκ|dudek;Στιβ Φίναν|finnan;Τζέιμι Κάραγκερ|carragher;Σάμι Χιπιά|hyypia;Τζιμί Τραορέ|traore;Στίβεν Τζέραρντ|gerrard;Τσάμπι Αλόνσο|xabi alonso|alonso;Γιον Άρνε Ρίισε|riise;Λουίς Γκαρσία|luis garcia|garcia;Χάρι Κιούελ|kewell;Μίλαν Μπάρος|baros;Ντίτμαρ Χάμαν|hamann;Τζιμπρίλ Σισέ|cisse;Γιόακιμ Λεβ|low|joachim low;Βισέντε ντελ Μπόσκε|del bosque;Λιονέλ Σκαλόνι|scaloni;Ράφα Μπενίτεθ|benitez;Φάμπιο Καπέλο|capello;Μαρτσέλο Λίπι|lippi;Λουίς φαν Χάαλ|van gaal;Γκους Χίντινκ|hiddink;Λουίς Ενρίκε|luis enrique;Μικέλ Αρτέτα|arteta;Τόμας Τούχελ|tuchel;Αντόνιο Κόντε|conte;Γιούργκεν Κλίνσμαν|klinsmann;Γιουπ Χάινκες|heynckes;Χάνσι Φλικ|flick;Κλαούντιο Ρανιέρι|ranieri;Μιρτσέα Λουτσέσκου|mircea lucescu;Ραζβάν Λουτσέσκου|razvan lucescu;Αλκέτας Παναγούλιας|panagoulias;Ιβάν Γιοβάνοβιτς|jovanovic;Ζινεντίν Ζιντάν|zidane;Ρίνους Μίχελς|michels;Φέρεντς Πούσκας|puskas;Αλφρέντο Ντι Στέφανο|di stefano`],['c',`Πορτογαλία|portugal;Ολλανδία|netherlands|holland;Βέλγιο|belgium;Κροατία|croatia;Ιαπωνία|japan;Νότια Κορέα|south korea|korea;Ελλάδα|greece;Σουηδία|sweden;Δανία|denmark;Τουρκία|turkey;Ρωσία|russia;Σοβιετική Ένωση|ussr;Τσεχία|czechia;Νότια Αφρική|south africa;Κατάρ|qatar;Χιλή|chile;Ελβετία|switzerland;Σκωτία|scotland;Πολωνία|poland;Μαρόκο|morocco;Κολομβία|colombia;Καναδάς|canada;Σαουδική Αραβία|saudi arabia;Αυστρία|austria;Ουγγαρία|hungary`],['t',`Ίντερ|inter;Γιουβέντους|juventus|juve;Άγιαξ|ajax;Πόρτο|porto;Μπενφίκα|benfica;Σπόρτινγκ|sporting;Σέλτικ|celtic;Ρέιντζερς|rangers;Ντόρτμουντ|dortmund;Παρί Σεν Ζερμέν|psg|paris;Άρσεναλ|arsenal;Τότεναμ|tottenham|spurs;Μαρσέιγ|marseille;Λιόν|lyon;Ερυθρός Αστέρας|red star|crvena zvezda;Στεάουα|steaua;ΠΣΒ Αϊντχόφεν|psv;Φέγενορντ|feyenoord;Νάπολι|napoli;Ρόμα|roma;Λάτσιο|lazio;Ηρακλής|iraklis;ΟΦΗ|ofi;ΑΕΛ|ael|larisa;Πανιώνιος|panionios;Ατρόμητος|atromitos;Ξάνθη|xanthi;Βιγιαρεάλ|villarreal;Έβερτον|everton;Λιντς|leeds;Μπλάκμπερν|blackburn;Νιούκαστλ|newcastle;Γουέστ Χαμ|west ham;Λέστερ|leicester;Μονακό|monaco;Ζενίτ|zenit;Γαλατασαράι|galatasaray;Φενερμπαχτσέ|fenerbahce;Μπεσίκτας|besiktas;Σαχτάρ|shakhtar;Ντινάμο Κιέβου|dynamo kyiv;Μπάγερν Λεβερκούζεν|leverkusen;Στουτγκάρδη|stuttgart;Βέρντερ Βρέμης|werder;Αμβούργο|hamburg;Βαλένθια|valencia;Βιγιαρεάλ|villarreal')`]].flatMap(([k,s])=>s.split(';').filter(Boolean).map(x=>[k,x]));
+
+// ===== Έξτρα γύρος: Βρες τον παίκτη =====
+// [όνομα|συνώνυμα, ήπειρος (eu/gr/sa/af), θέσεις, γέννηση, ενεργός, πρωταθλήματα, ομάδες, τίτλοι w=Μουντιάλ c=Champions b=Χρυσή Μπάλα]
+const XP=[
+['Λιονέλ Μέσι|μεσι|μεσσι|messi','sa','fw',1987,1,'esp fra usa','fcb psg','wcb'],
+['Κριστιάνο Ρονάλντο|ροναλντο|κριστιανο|cristiano|ronaldo|cr7','eu','fw',1985,1,'eng esp ita','mu rm juv','cb'],
+['Έρλινγκ Χάαλαντ|χααλαντ|haaland','eu','fw',2000,1,'ger eng','mc','c'],
+['Κιλιάν Εμπαπέ|εμπαπε|μπαπε|mbappe','eu','fw',1998,1,'fra esp','psg rm','w'],
+['Χάρι Κέιν|κειν|kane','eu','fw',1993,1,'eng ger','bay',''],
+['Μοχάμεντ Σαλάχ|σαλαχ|salah','af','fw',1992,1,'eng ita','che liv','c'],
+['Τζουντ Μπέλινγκχαμ|μπελινγκχαμ|bellingham','eu','mf',2003,1,'ger esp','rm','c'],
+['Βινίσιους Τζούνιορ|βινισιους|vinicius','sa','fw',2000,1,'esp','rm','c'],
+['Λαμίν Γιαμάλ|γιαμαλ|yamal','eu','fw',2007,1,'esp','fcb',''],
+['Πέδρι|πεδρι|pedri','eu','mf',2002,1,'esp','fcb',''],
+['Κέβιν Ντε Μπρόινε|ντε μπρουινε|μπρουινε|de bruyne','eu','mf',1991,1,'eng ger ita','che mc','c'],
+['Βίρτζιλ φαν Ντάικ|φαν νταικ|νταικ|van dijk','eu','df',1991,1,'eng','liv','c'],
+['Κώστας Τσιμίκας|τσιμικας|tsimikas','gr','df',1996,1,'gre eng ita','oly liv',''],
+['Μπουκάγιο Σάκα|σακα|saka','eu','fw',2001,1,'eng','ars',''],
+['Ρόντρι|ροντρι|rodri','eu','mf',1996,1,'esp eng','mc','cb'],
+['Λαουτάρο Μαρτίνες|λαουταρο|lautaro','sa','fw',1997,1,'ita','int','w'],
+['Χουλιάν Άλβαρες|αλβαρες|alvarez','sa','fw',2000,1,'eng esp','mc','wc'],
+['Χβίτσα Κβαρατσχέλια|κβαρατσχελια|κβαρα|kvaratskhelia','eu','fw',2001,1,'ita fra','psg','c'],
+['Ζινεντίν Ζιντάν|ζινταν|zidane','eu','mf',1972,0,'fra ita esp','juv rm','wcb'],
+['Ροναλντίνιο|ροναλντινιο|ronaldinho','sa','mf fw',1980,0,'fra esp ita','psg fcb mil','wcb'],
+['Κακά|κακα|kaka','sa','mf',1982,0,'ita esp usa','mil rm','wcb'],
+['Τιερί Ανρί|ανρι|henry','eu','fw',1977,0,'fra ita eng esp usa','juv ars fcb','wc'],
+['Αντρέα Πίρλο|πιρλο|pirlo','eu','mf',1979,0,'ita usa','int mil juv','wc'],
+['Φραντσέσκο Τότι|τοτι|totti','eu','fw',1976,0,'ita','','w'],
+['Πάολο Μαλντίνι|μαλντινι|maldini','eu','df',1968,0,'ita','mil','c'],
+['Ντέιβιντ Μπέκαμ|μπεκαμ|beckham','eu','mf',1975,0,'eng esp usa ita fra','mu rm mil psg','c'],
+['Στίβεν Τζέραρντ|τζεραρντ|gerrard','eu','mf',1980,0,'eng usa','liv','c'],
+['Φρανκ Λάμπαρντ|λαμπαρντ|lampard','eu','mf',1978,0,'eng usa','che mc','c'],
+['Γουέιν Ρούνεϊ|ρουνει|rooney','eu','fw',1985,0,'eng usa','mu','c'],
+['Ζλάταν Ιμπραΐμοβιτς|ιμπραιμοβιτς|ζλαταν|ibrahimovic|zlatan','eu','fw',1981,0,'ita esp fra eng usa','juv int fcb mil psg mu',''],
+['Αντρές Ινιέστα|ινιεστα|iniesta','eu','mf',1984,0,'esp','fcb','wc'],
+['Τσάβι Ερνάντεθ|τσαβι|xavi','eu','mf',1980,0,'esp','fcb','wc'],
+['Τζανλουίτζι Μπουφόν|μπουφον|buffon','eu','gk',1978,0,'ita fra','juv psg','w'],
+['Ιάκερ Κασίγιας|κασιγιας|casillas','eu','gk',1981,0,'esp','rm','wc'],
+['Ντιντιέ Ντρογκμπά|ντρογκμπα|drogba','af','fw',1978,0,'fra eng usa','che','c'],
+['Σάμιουελ Ετό|ετο|eto','af','fw',1981,0,'esp ita eng','rm fcb int che','c'],
+['Ρονάλντο Ναζάριο|ναζαριο|ronaldo nazario|r9|φαινομενο','sa','fw',1976,0,'esp ita','fcb int rm mil','wb'],
+['Λουίς Φίγκο|φιγκο|figo','eu','mf fw',1972,0,'esp ita','fcb rm int','cb'],
+['Αλεσάντρο Ντελ Πιέρο|ντελ πιερο|del piero','eu','fw',1974,0,'ita','juv','wc'],
+['Αντρίι Σεφτσένκο|σεφτσενκο|shevchenko','eu','fw',1976,0,'ita eng','mil che','cb'],
+['Ριβάλντο|ριβαλντο|rivaldo','sa','mf fw',1972,0,'esp ita gre','fcb mil oly aek','wcb'],
+['Γιώργος Καραγκούνης|καραγκουνης|karagounis','gr','mf',1977,0,'gre ita eng','pao int',''],
+['Θοδωρής Ζαγοράκης|ζαγορακης|zagorakis','gr','mf',1971,0,'gre eng ita','paok aek',''],
+['Αντώνης Νικοπολίδης|νικοπολιδης|nikopolidis','gr','gk',1971,0,'gre','pao oly',''],
+['Πελέ|πελε|pele','sa','fw',1940,0,'usa','','w'],
+['Ντιέγκο Μαραντόνα|μαραντονα|maradona','sa','mf fw',1960,0,'esp ita','fcb','w'],
+['Γιόχαν Κρόιφ|κροιφ|cruyff','eu','fw',1947,0,'esp usa','fcb','cb'],
+['Άριεν Ρόμπεν|ρομπεν|robben','eu','fw',1984,0,'eng esp ger','che rm bay','c'],
+['Κάρλες Πουγιόλ|πουγιολ|puyol','eu','df',1978,0,'esp','fcb','wc'],
+['Ρίο Φέρντιναντ|φερντιναντ|ferdinand','eu','df',1978,0,'eng','mu','c'],
+['Πετρ Τσεχ|τσεχ|cech','eu','gk',1982,0,'fra eng','che ars','c'],
+['Τζον Τέρι|τερι|terry','eu','df',1980,0,'eng','che','c'],
+['Φερνάντο Τόρες|τορες|torres','eu','fw',1984,0,'esp eng ita','liv che mil','wc'],
+['Γκάρεθ Μπέιλ|μπειλ|bale','eu','fw',1989,0,'eng esp usa','rm','c']
+].map(([n,c,pos,b,act,lg,cl,t])=>({n,c,pos:pos.split(' '),b,act:!!act,lg:lg.split(' ').filter(Boolean),cl:cl.split(' ').filter(Boolean),t}));
+const XCLUB={rm:'Ρεάλ Μαδρίτης',fcb:'Μπαρτσελόνα',mu:'Μάντσεστερ Γιουνάιτεντ',mc:'Μάντσεστερ Σίτι',liv:'Λίβερπουλ',che:'Τσέλσι',ars:'Άρσεναλ',bay:'Μπάγερν Μονάχου',juv:'Γιουβέντους',mil:'Μίλαν',int:'Ίντερ',psg:'Παρί Σεν Ζερμέν',oly:'Ολυμπιακός',pao:'Παναθηναϊκός',aek:'ΑΕΚ',paok:'ΠΑΟΚ'};
+const XT=[
+ ['Καταγωγή',[['c_eu','Είναι Ευρωπαίος;',p=>p.c==='eu'||p.c==='gr'],['c_gr','Είναι Έλληνας;',p=>p.c==='gr'],['c_sa','Είναι από τη Νότια Αμερική;',p=>p.c==='sa'],['c_af','Είναι από την Αφρική;',p=>p.c==='af']]],
+ ['Θέση & ηλικία',[['p_gk','Είναι τερματοφύλακας;',p=>p.pos.includes('gk')],['p_df','Είναι αμυντικός;',p=>p.pos.includes('df')],['p_mf','Είναι μέσος;',p=>p.pos.includes('mf')],['p_fw','Είναι επιθετικός;',p=>p.pos.includes('fw')],['act','Παίζει ακόμα;',p=>p.act],['b90','Γεννήθηκε το 1990 ή αργότερα;',p=>p.b>=1990],['b80','Γεννήθηκε πριν το 1980;',p=>p.b<1980]]],
+ ['Πρωταθλήματα',[['l_eng','Έχει παίξει στην Premier League;',p=>p.lg.includes('eng')],['l_esp','Έχει παίξει στη La Liga;',p=>p.lg.includes('esp')],['l_ita','Έχει παίξει στη Serie A;',p=>p.lg.includes('ita')],['l_ger','Έχει παίξει στη Bundesliga;',p=>p.lg.includes('ger')],['l_fra','Έχει παίξει στη Ligue 1;',p=>p.lg.includes('fra')],['l_gre','Έχει παίξει στην Ελλάδα;',p=>p.lg.includes('gre')],['l_usa','Έχει παίξει στις ΗΠΑ;',p=>p.lg.includes('usa')]]],
+ ['Τίτλοι',[['t_w','Έχει κατακτήσει Μουντιάλ (έως το 2022);',p=>p.t.includes('w')],['t_c','Έχει κατακτήσει Champions League (έως το 2025);',p=>p.t.includes('c')],['t_b','Έχει πάρει Χρυσή Μπάλα (έως το 2025);',p=>p.t.includes('b')]]],
+ ['Έχει παίξει στην ομάδα…',Object.entries(XCLUB).map(([k,n])=>['k_'+k,'Έχει παίξει στην ομάδα: '+n+';',p=>p.cl.includes(k),n])]
+];
+const XTQ=Object.fromEntries(XT.flatMap(([,a])=>a.map(([id,l,f,sh])=>[id,{l,f,sh:sh||l}])));
+const XMAX=10,xPts=k=>Math.max(1,XMAX+1-k);
+function xPick(){let seen={};try{seen=JSON.parse(localStorage.getItem('fq-xseen')||'{}')||{}}catch(e){}
+  const ix=XP.map((p,i)=>i).sort(()=>Math.random()-.5).sort((a,b)=>(seen[a]||0)-(seen[b]||0));const i=ix[0];seen[i]=Date.now();
+  try{localStorage.setItem('fq-xseen',JSON.stringify(seen))}catch(e){}return i}
+const xOpp=(g,p)=>g.order.find(o=>o!==p)||null;
+function xVote(g,p){const pr=presOf(p),v=pr&&pr.xo;return isObj(v)&&v.gid===g.gid?v.v:undefined}
+function xSecOf(g,p){const pr=presOf(p),v=pr&&pr.xs;return isObj(v)&&v.gid===g.gid&&typeof v.d==='string'&&POOL.some(e=>e.k==='p'&&e.d===v.d)?v.d:null}
+function xSecName(x,p){return x.solo?disp(XP[x.sec[p]].n):x.sec[p]}
+function xHost(g,now){
+  const x=isObj(g.x)?g.x:null;
+  if(g.ph==='xo'){
+    const vs=g.order.map(p=>xVote(g,p));
+    if(vs.some(v=>v===false)){hostSet({ph:'end'});return}
+    if(vs.every(v=>v===true)){
+      if(g.order.length===1){const p=g.order[0];hostSet({ph:'xg',x:{solo:1,sec:{[p]:xPick()},t:0,log:{[p]:[]},pend:null,fin:null},xres:{}})}
+      else hostSet({ph:'xp'});
+    }
+    return;
+  }
+  if(g.ph==='xp'){
+    const [a,b]=g.order,sa=xSecOf(g,a),sb=xSecOf(g,b);
+    if(sa&&sb)hostSet({ph:'xg',x:{sec:{[b]:sa,[a]:sb},t:0,log:{[a]:[],[b]:[]},pend:null,fin:null},xres:{}});
+    return;
+  }
+  if(!x)return;
+  if(g.ph==='xg'){
+    const G=g.order[x.t],A=xOpp(g,G),log=Array.isArray(x.log[G])?x.log[G]:[];
+    const fin=(log2,pts)=>{hostT=now;hostSet({ph:'xv',x:{...x,log:{...x.log,[G]:log2},pend:null,fin:{p:G,pts,n:log2.length}},xres:{...(g.xres||{}),[G]:pts}})};
+    const upd=log2=>{if(log2.length>=XMAX)fin(log2,0);else hostSet({x:{...x,log:{...x.log,[G]:log2},pend:null}})};
+    if(!x.pend){
+      const pr=presOf(G),r=pr&&pr.xq;if(!isObj(r)||r.gid!==g.gid||r.n!==log.length)return;
+      if(typeof r.gs==='string'){
+        const ent=POOL.find(e=>e.d===r.gs);if(!ent)return;
+        const ok=x.solo?same(ent,XP[x.sec[G]].n):r.gs===x.sec[G];
+        const log2=[...log,[r.gs,ok?'ok':'no','g']];
+        if(ok)fin(log2,xPts(log2.length));else upd(log2);
+      }else if(x.solo&&typeof r.tq==='string'&&XTQ[r.tq]){
+        if(log.some(e=>e[3]===r.tq))return;
+        upd([...log,[XTQ[r.tq].l,XTQ[r.tq].f(XP[x.sec[G]])?'y':'n','q',r.tq]]);
+      }else if(!x.solo&&typeof r.q==='string'&&r.q.trim()){
+        hostSet({x:{...x,pend:{n:log.length,q:r.q.trim().slice(0,140)}}});
+      }
+    }else{
+      const pr=presOf(A),r=pr&&pr.xa;
+      if(isObj(r)&&r.gid===g.gid&&r.n===x.pend.n&&['y','n','?'].includes(r.a))upd([...log,[x.pend.q,r.a,'q']]);
+    }
+    return;
+  }
+  if(g.ph==='xv'){
+    const nx=players().some(p=>{const n=p.presence.nx;return isObj(n)&&n.gid===g.gid&&n.c==='x'+x.t&&now-hostT>600});
+    if(now-hostT>9000||nx){hostT=now;if(!x.solo&&x.t===0)hostSet({ph:'xg',x:{...x,t:1,pend:null,fin:null}});else hostSet({ph:'end'})}
+  }
+}
+function xActor(g){
+  const x=g.x;
+  if(g.ph==='xo')return g.order.find(p=>xVote(g,p)===undefined)||null;
+  if(g.ph==='xp')return g.order.find(p=>{const pr=presOf(p),v=pr&&pr.xs;return !(isObj(v)&&v.gid===g.gid)})||null;
+  if(g.ph==='xg'&&isObj(x)){const G=g.order[x.t];return x.pend?xOpp(g,G):G}
+  return null;
+}
+const XANS={y:'Ναι',n:'Όχι','?':'Δεν ξέρω',ok:'Σωστό!',no:'Λάθος'};
+function xLogHtml(log){if(!log.length)return '';
+  return `<ol class="xlog">${log.map(e=>`<li class="${e[2]==='g'?'xg-'+e[1]:'xa-'+(e[1]==='?'?'u':e[1])}"><span>${e[2]==='g'?'Μάντεψε: <b>'+esc(e[0])+'</b>':esc(e[0])}</span><b class="xans">${XANS[e[1]]||''}</b></li>`).join('')}</ol>`}
+function xInput(ph){return `<div class="xguess"><input class="in" id="xin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}"><div class="sugg" id="xsugg"></div></div>`}
+function xHtml(g){
+  const mp=myPeer(),x=isObj(g.x)?g.x:null,solo=g.order.length===1,opp=xOpp(g,mp);
+  const intro=solo?'Ο υπολογιστής διαλέγει κρυφά έναν παίκτη και εσύ ρωτάς από έτοιμες ερωτήσεις.':'Ο καθένας διαλέγει κρυφά έναν παίκτη για τον αντίπαλο. Ρωτάς ό,τι θέλεις και ο αντίπαλος απαντά Ναι, Όχι ή Δεν ξέρω.';
+  const ptsInfo=`Έχεις έως ${XMAX} ερωτήσεις, και κάθε μαντεψιά ονόματος μετράει σαν ερώτηση. Όσο λιγότερες χρειαστείς, τόσο περισσότεροι πόντοι: ${xPts(1)} αν το βρεις με την 1η, ${xPts(XMAX)} με τη ${XMAX}η.`;
+  const top=headHtml()+`<div class="board"><span>Έξτρα γύρος: Βρες τον παίκτη</span></div>`;
+  const quit=me.host?`<p><button class="btn ghost sm" data-act="xquit">Τέλος παιχνιδιού</button></p>`:'';
+  if(g.ph==='xo'){
+    const mine=xVote(g,mp),wait=g.order.filter(p=>xVote(g,p)===undefined).map(p=>nameOf(g,p));
+    return top+`<section class="card"><h2>Παίζουμε έναν έξτρα γύρο;</h2><p>${intro}</p><p class="note">${ptsInfo}</p>
+    ${mine===undefined?`<p class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" data-act="xyes">Ναι, πάμε!</button><button class="btn ghost" data-act="xno">Όχι, τέλος</button></p>`:`<p class="note">${mine?'Είπες ναι.':'Είπες όχι.'} ${wait.length?'Περιμένουμε: '+esc(wait.join(', '))+'…':''}</p>`}
+    ${solo?'':'<p class="note">Ο γύρος παίζεται μόνο αν πουν ναι και οι δύο.</p>'}</section>`;
+  }
+  if(g.ph==='xp'){
+    const pr=presOf(mp),mine=pr&&isObj(pr.xs)&&pr.xs.gid===g.gid?pr.xs.d:null,wait=g.order.filter(p=>!xSecOf(g,p)).map(p=>nameOf(g,p));
+    return top+`<section class="card"><h2>Διάλεξε κρυφά έναν παίκτη</h2><p>Αυτόν θα ψάξει ${esc(nameOf(g,opp))}. Γράψε και διάλεξε από τις προτάσεις.</p>
+    ${mine?`<p class="xsec">Διάλεξες: <b>${esc(mine)}</b></p><p class="note">${wait.length?'Περιμένουμε: '+esc(wait.join(', '))+'…':'Έτοιμοι!'} Μπορείς να αλλάξεις μέχρι να διαλέξει κι ο αντίπαλος.</p>`:''}
+    ${xInput(mine?'Αλλαγή παίκτη…':'Όνομα παίκτη…')}</section>${quit}`;
+  }
+  if(!x)return top;
+  if(g.ph==='xv'){
+    const f=x.fin||{},secN=xSecName(x,f.p),mine=f.p===mp;
+    return top+`<section class="card xreveal"><span class="cat">Ο παίκτης ήταν</span><div class="big">${esc(secN||'')}</div>
+    <p>${f.pts>0?(mine?'Το βρήκες':esc(nameOf(g,f.p))+' το βρήκε')+' με '+f.n+(f.n===1?' ερώτηση':' ερωτήσεις')+'!':(mine?'Δεν το βρήκες':esc(nameOf(g,f.p))+' δεν το βρήκε')+' μέσα σε '+XMAX+' ερωτήσεις.'}</p>
+    <div class="poppts">${f.pts>0?'+'+f.pts:'0'}<small> πόντοι</small></div>
+    <p><button class="btn" data-act="xnext">Συνέχεια</button></p></section>`;
+  }
+  const G=g.order[x.t],A=xOpp(g,G),log=x.log[G]||[],left=XMAX-log.length;
+  const cnt=`<p class="note">Ερωτήσεις: ${log.length}/${XMAX}${left===1?' · <b>Τελευταία ευκαιρία, μάντεψε!</b>':''} · Τώρα αξίζει ${xPts(log.length+1)} πόντους</p>`;
+  if(mp===G){
+    let ask='';
+    if(x.solo){
+      const usedQ=new Set(log.map(e=>e[3]).filter(Boolean));
+      ask=`<p class="xgh" style="margin-top:12px">Διάλεξε ερώτηση:</p>${XT.map(([gname,arr],gi)=>`<details class="xgrp" data-g="${gi}"${xOpen[gi]?' open':''}><summary>${gname}</summary><div class="xchips">${arr.map(([id,l,,sh])=>`<button type="button" class="xchip" data-act="xtq" data-v="${id}"${usedQ.has(id)?' disabled':''}>${esc(sh||l)}</button>`).join('')}</div></details>`).join('')}`;
+    }else if(x.pend){ask=`<p class="xwait">Ρώτησες: <b>${esc(x.pend.q)}</b><br>Περιμένουμε απάντηση από ${esc(nameOf(g,A))}…</p>`}
+    else{ask=`<form class="xform" data-form="xq"><input class="in" id="xqt" maxlength="140" autocomplete="off" placeholder="Γράψε ερώτηση, π.χ. Είναι Ευρωπαίος;"><button class="btn" type="submit">Ρώτα</button></form>
+      <details class="xgrp"><summary>Ιδέες για ερωτήσεις</summary>${XT.map(([gname,arr])=>`<p class="xgh">${gname}</p><div class="xchips">${arr.map(([id,l,,sh])=>`<button type="button" class="xchip" data-act="xchip" data-v="${id}">${esc(sh||l)}</button>`).join('')}</div>`).join('')}</details>`}
+    return top+`<section class="card"><h2>Ποιος είναι ο παίκτης;</h2>${cnt}${xLogHtml(log)}
+    ${x.pend?'':`<p class="xgh" style="margin-top:12px">Ξέρεις ποιος είναι; Μάντεψε:</p>${xInput('Όνομα παίκτη…')}`}${ask}
+    ${x.solo?'<p class="note">Τα στοιχεία των παικτών ισχύουν έως το καλοκαίρι του 2026.</p>':''}</section>${quit}`;
+  }
+  if(mp===A){
+    return top+`<section class="card"><h2>${esc(nameOf(g,G))} ψάχνει τον παίκτη σου</h2><p class="xsec">Ο παίκτης σου: <b>${esc(x.sec[G]||'')}</b></p>${cnt}${xLogHtml(log)}
+    ${x.pend?`<div class="xq"><p>Ερώτηση:</p><div class="xqq">${esc(x.pend.q)}</div><div class="row xab"><button class="btn" data-act="xa" data-v="y">Ναι</button><button class="btn" data-act="xa" data-v="n">Όχι</button><button class="btn ghost" data-act="xa" data-v="?">Δεν ξέρω</button></div></div>`:`<p class="xwait">Περιμένουμε την επόμενη ερώτηση…</p>`}</section>${quit}`;
+  }
+  return top+`<section class="card"><p>${esc(nameOf(g,G))} ψάχνει τον παίκτη.</p>${cnt}${xLogHtml(log)}</section>`;
+}
+function xShowSugg(){
+  const box=$('#xsugg'),inp=$('#xin');if(!box||!inp)return;const g=curG();const act=g&&g.ph==='xp'?'xsec':'xgs';
+  const ix=suggest(inp.value,'p');xSugIx=ix;
+  box.innerHTML=inp.value.trim().length<2?'':ix.length?ix.map(i=>`<button type="button" class="sug" data-act="${act}" data-v="${i}">${esc(POOL[i].d)}</button>`).join(''):'<p class="note" style="margin:4px 0 0">Καμία πρόταση. Δοκίμασε άλλη γραφή.</p>';
+}
+let xSugIx=[];const xOpen={0:true,1:true};
+function xSend(o){const g=curG();if(!g||g.ph!=='xg'||!isObj(g.x))return;const G=g.order[g.x.t];if(G!==myPeer()||g.x.pend)return;
+  const n=(g.x.log[G]||[]).length;if(isObj(me.xq)&&me.xq.gid===g.gid&&me.xq.n===n)return;me.xq={gid:g.gid,n,...o};push();render()}
+function xAct(a,v){
+  const g=curG();if(!g)return false;
+  if(a==='xyes'||a==='xno'){if(g.ph==='xo'){me.xo={gid:g.gid,v:a==='xyes'};push();render()}return true}
+  if(a==='xsec'){const e=POOL[+v];if(g.ph==='xp'&&e&&e.k==='p'){me.xs={gid:g.gid,d:e.d};const i=$('#xin');if(i)i.value='';push();render()}return true}
+  if(a==='xgs'){const e=POOL[+v];if(e&&e.k==='p'){const i=$('#xin');if(i)i.value='';const b=$('#xsugg');if(b)b.innerHTML='';xSend({gs:e.d})}return true}
+  if(a==='xtq'){if(XTQ[v])xSend({tq:v});return true}
+  if(a==='xchip'){const i=$('#xqt');if(i&&XTQ[v]){i.value=XTQ[v].l.replace(/\s*\(έως το \d{4}\)/,'');i.focus()}return true}
+  if(a==='xa'){if(g.ph==='xg'&&isObj(g.x)&&g.x.pend&&xOpp(g,g.order[g.x.t])===myPeer()){me.xa={gid:g.gid,n:g.x.pend.n,a:v};push();render()}return true}
+  if(a==='xnext'){if(g.ph==='xv'&&isObj(g.x)){me.nx={gid:g.gid,c:'x'+g.x.t};push()}return true}
+  if(a==='xquit'){if(me.host)hostSet({ph:'end'});return true}
+  return false;
+}
+
 let POOL=[];function buildPool(){return (()=>{
-  const specs=[...EXTRA];
+  const specs=[...EXTRA,...XP.map(p=>['p',p.n])];
   Q.forEach(q=>{if(q.t==='top')specs.push(...q.items.map(x=>[q.kind,x]));if(q.t==='id'){specs.push(['p',q.a]);if(q.specs)specs.push(...q.specs.map(x=>['p',x]));if(q.dec)specs.push(['p',q.dec])}});
   const ents=specs.map(([k,s])=>{const p=s.split('|');return{k,d:p[0],al:new Set(p.map(norm).filter(Boolean))}});
   const out=[];
@@ -958,10 +1172,10 @@ function soloRoom(){
     presence(p){for(const k in p){if(p[k]===null)delete pres[k];else pres[k]=p[k]}mk();setTimeout(()=>hs.forEach(h=>h({peers:snap})));return Promise.resolve()},
     peers:()=>snap,onPeers(h){hs.push(h);setTimeout(()=>h({peers:snap}));return()=>{}},leave:()=>Promise.resolve()};
 }
-function push(){if(R)R.presence({nick:me.nick,host:me.host,g:me.host?me.g:null,ans:me.ans,pick:me.pick,steal:me.steal,burn:me.burn,ff:me.ffr,nx:me.nx||null}).catch(()=>{})}
+function push(){if(R)R.presence({nick:me.nick,host:me.host,g:me.host?me.g:null,ans:me.ans,pick:me.pick,steal:me.steal,burn:me.burn,ff:me.ffr,nx:me.nx||null,xo:me.xo||null,xs:me.xs||null,xq:me.xq||null,xa:me.xa||null}).catch(()=>{})}
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function okG(g){
-  if(!isObj(g)||typeof g.gid!=='string'||!['lobby','burn','b','q','so','rv','end'].includes(g.ph))return false;
+  if(!isObj(g)||typeof g.gid!=='string'||!['lobby','burn','b','q','so','rv','end','xo','xp','xg','xv'].includes(g.ph))return false;
   if(g.ph==='lobby')return true;
   return Array.isArray(g.board)&&g.board.length===CK.length*3&&g.board.every(n=>Number.isInteger(n)&&Q[n])&&Array.isArray(g.order)&&g.order.every(p=>typeof p==='string')&&Number.isInteger(g.turn)&&isObj(g.res)&&isObj(g.names)&&(g.burn===undefined||isObj(g.burn))&&(g.used===undefined||isObj(g.used))&&Number.isInteger(g.cur)&&(['q','so','rv'].includes(g.ph)?!!Q[g.board[g.cur]]&&typeof g.p0==='string':true);
 }
@@ -984,7 +1198,7 @@ function picker(g){const n=g.order.length;for(let k=0;k<n;k++){const p=g.order[(
 function stealer(g){const n=g.order.length,i=g.order.indexOf(g.p0);for(let k=1;k<n;k++){const p=g.order[(i+k+n)%n];if(p!==g.p0&&presOf(p))return p}return null}
 function standings(g){
   const sc={};const add=p=>{if(!(p in sc))sc[p]=0};
-  if(g&&g.ph!=='lobby'){g.order.forEach(add);Object.values(g.res).forEach(arr=>{if(Array.isArray(arr))arr.forEach(x=>{if(Array.isArray(x)&&typeof x[0]==='string'){add(x[0]);sc[x[0]]+=+x[1]||0}})})}
+  if(g&&g.ph!=='lobby'){g.order.forEach(add);Object.values(g.res).forEach(arr=>{if(Array.isArray(arr))arr.forEach(x=>{if(Array.isArray(x)&&typeof x[0]==='string'){add(x[0]);sc[x[0]]+=+x[1]||0}})});if(isObj(g.xres))Object.entries(g.xres).forEach(([p,v])=>{add(p);sc[p]+=+v||0})}
   players().forEach(p=>add(p.peer));
   return Object.entries(sc).map(([p,s])=>({p,s,n:nameOf(g,p),here:!!presOf(p)})).sort((a,b)=>b.s-a.s);
 }
@@ -1028,14 +1242,14 @@ function actorOf(g){
   if(!g)return null;
   if(g.ph==='burn'){const w=g.order.find(p=>{const pr=presOf(p),b=pr&&pr.burn;return pr&&!(isObj(b)&&b.gid===g.gid)});return w||null}
   if(g.ph==='b'){const pk=picker(g);return pk?pk.p:null}
-  if(g.ph==='q')return g.ap;if(g.ph==='so')return g.sp;return null;
+  if(g.ph==='q')return g.ap;if(g.ph==='so')return g.sp;if(/^x/.test(g.ph))return xActor(g);return null;
 }
 function handoffHtml(g,id){
-  const why={burn:'Διάλεξε κρυφά ποια ερώτηση θα κάψεις. Οι άλλοι να μην κοιτάνε!',b:'Σειρά σου να διαλέξεις ερώτηση.',so:'Ο αντίπαλος έκανε λάθος. Θες να κλέψεις την ερώτηση;',q:'Σειρά σου να απαντήσεις.'}[g.ph]||'';
+  const why={burn:'Διάλεξε κρυφά ποια ερώτηση θα κάψεις. Οι άλλοι να μην κοιτάνε!',b:'Σειρά σου να διαλέξεις ερώτηση.',so:'Ο αντίπαλος έκανε λάθος. Θες να κλέψεις την ερώτηση;',q:'Σειρά σου να απαντήσεις.',xo:'Θέλεις να παίξετε τον έξτρα γύρο «Βρες τον παίκτη»;',xp:'Διάλεξε κρυφά τον παίκτη που θα ψάξει ο αντίπαλος. Μην κοιτάει!',xg:isObj(g.x)&&g.x.pend?'Απάντησε στην ερώτηση του αντιπάλου για τον παίκτη σου. Μην κοιτάει!':'Σειρά σου να ρωτήσεις για να βρεις τον παίκτη.'}[g.ph]||'';
   return headHtml()+`<section class="card handoff"><p style="margin:0">Δώσε το κινητό στον/στην</p><div class="big">${esc(nameOf(g,id))}</div><p>${why}</p><button class="btn" data-act="ready">Είμαι έτοιμος</button></section>`;
 }
 function enter(room,asHost){
-  R=room;err='';fb=null;me.ans=null;me.pick=null;me.steal=null;me.burn=null;me.ffr=null;x2arm=false;for(const k in cache)delete cache[k];
+  R=room;err='';fb=null;me.ans=null;me.pick=null;me.steal=null;me.burn=null;me.ffr=null;me.xo=me.xs=me.xq=me.xa=null;x2arm=false;for(const k in cache)delete cache[k];
   if(asHost){me.host=true;me.g={gid:rid(),v:1,ph:'lobby'}}else{me.host=false;me.g=null}
   view.innerHTML='<div id="main"></div><div id="side"></div>';
   push();R.onPeers(()=>render());render();
@@ -1111,6 +1325,7 @@ function nickOk(){const el=$('#nick');if(el)me.nick=el.value.trim().slice(0,20);
 function hostTick(){
   const g=me.g;if(!me.host||!g||g.ph==='lobby'||g.ph==='end')return;
   const now=Date.now(),t='t'+g.cur,used=isObj(g.used)?g.used:{};
+  if(['xo','xp','xg','xv'].includes(g.ph)){xHost(g,now);return}
   if(g.ph==='burn'){
     const here=g.order.filter(p=>presOf(p)),burn={};
     here.forEach(p=>{const b=presOf(p).burn;if(isObj(b)&&b.gid===g.gid&&Number.isInteger(b.c)&&b.c>=0&&b.c<CK.length)burn[p]=b.c});
@@ -1144,7 +1359,7 @@ function hostTick(){
     if(s&&s.yes===true){hostT=now;hostSet({ph:'q',ap:g.sp,st:1,ff:false})}
     else if((s&&s.yes===false)||!pr||(!HS&&now-hostT>12000)){hostT=now;hostSet({ph:'rv',res:{...g.res,[t]:[[g.p0,0,'']]}})}
   }else if(g.ph==='rv'&&(now-hostT>3500||players().some(p=>{const n=p.presence.nx;return isObj(n)&&n.gid===g.gid&&n.c===g.cur&&now-hostT>600}))){
-    if(Object.keys(g.res).length>=g.board.length)hostSet({ph:'end'});
+    if(Object.keys(g.res).length>=g.board.length)hostSet({ph:g.order.length<=2?'xo':'end'});
     else hostSet({ph:'b',cur:-1,ap:null,p0:null,st:0,sp:null,dbl:false,ff:false,bq:null,turn:(g.turn+1)%Math.max(1,g.order.length)});
   }
 }
@@ -1190,7 +1405,8 @@ function rulesHtml(){return `<li>Το ταμπλό έχει ${CK.length} κατ�
   <li><b>Κάψιμο:</b> στην αρχή κάθε παίκτης καίει κρυφά μία κατηγορία. Την πρώτη φορά που ο αντίπαλος θα ανοίξει ερώτηση από αυτή, ακόμα κι αν απαντήσει σωστά δεν παίρνει πόντους. Μετά η κατηγορία παίζεται κανονικά.</li>
   <li><b>x2:</b> πριν διαλέξεις ερώτηση, για διπλούς πόντους αν απαντήσεις σωστά.</li>
   <li><b>Μία απάντηση:</b> σε κάθε ερώτηση δίνεις μόνο μία απάντηση, και στο Player ID, στο Manager ID και στο «Ποιος λείπει». Εξαίρεση το Top 5, που επιτρέπει ένα λάθος.</li><li><b>50/50:</b> μέσα στην ερώτηση, κρύβει τις μισές επιλογές. Στο Player ID και στο «Ποιος λείπει» δείχνει δύο ονόματα και έχεις μία ευκαιρία. Δεν ισχύει στο Top 5. Αν το χρησιμοποιήσεις και κάνεις λάθος, η ερώτηση δεν κλέβεται.</li>
-  <li>Νικητής είναι όποιος έχει τους περισσότερους πόντους όταν τελειώσουν όλες οι ερωτήσεις.</li>
+  <li><b>Έξτρα γύρος «Βρες τον παίκτη»:</b> μόνος ή ένας εναντίον ενός, μετά το ταμπλό, αν συμφωνήσουν όλοι. Ψάχνεις έναν κρυφό παίκτη με έως 10 ερωτήσεις ναι/όχι, και κάθε μαντεψιά μετράει σαν ερώτηση. Όσο λιγότερες χρειαστείς, τόσο περισσότεροι πόντοι (10 έως 1).</li>
+  <li>Νικητής είναι όποιος έχει τους περισσότερους πόντους στο τέλος.</li>
   <li class="note">Οι ερωτήσεις καλύπτουν γεγονότα έως τα μέσα του 2026.</li>`}
 function listHtml(g){
   const pk=g&&g.ph==='b'?picker(g):null,turnP=g&&(g.ph==='q'||g.ph==='rv')?g.ap:g&&g.ph==='so'?g.sp:pk&&pk.p,mp=myPeer(),started=g&&g.ph!=='lobby';
@@ -1328,7 +1544,7 @@ function popFor(g){
   popShow('bad',!r?'Τέλος χρόνου!':'Λάθος!',0,me2?'':nm+' δεν το βρήκε.',ex);
 }
 function set(el,key,html){if(cache[key]===html)return false;cache[key]=html;el.innerHTML=html;return true}
-let cheerGid=null,AC=null,muted=load('fq-mute')==='1',introGid=null,SFX=null,primed=false;
+let xsndKey='',cheerGid=null,AC=null,muted=load('fq-mute')==='1',introGid=null,SFX=null,primed=false;
 function wav(buf){const ch=buf.getChannelData(0),n=ch.length,ab=new ArrayBuffer(44+n*2),v=new DataView(ab);const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,ch[i]));v.setInt16(44+i*2,x*32767,true)}return new Blob([ab],{type:'audio/wav'})}
@@ -1433,10 +1649,14 @@ function render(){
   else if(g.ph==='burn')mh=burnHtml(g);
   else if(g.ph==='b')mh=boardHtml(g);
   else if(g.ph==='end')mh=endHtml(g);
+  else if(/^x/.test(g.ph))mh=xHtml(g);
   else mh=playHtml(g);
   popFor(g);
   const gi=$('#guess'),hadFocus=document.activeElement===gi&&!!gi,keep=gi?gi.value:'';
-  if(set(main,'main',mh)){const x=$('#guess');if(x){x.value=keep;if(keep)showSugg();if(hadFocus)x.focus()}}
+  const xk={};['xin','xqt'].forEach(id=>{const e=$('#'+id);if(e)xk[id]=[e.value,document.activeElement===e]});
+  if(set(main,'main',mh)){const x=$('#guess');if(x){x.value=keep;if(keep)showSugg();if(hadFocus)x.focus()}
+    for(const id in xk){const e=$('#'+id);if(e){e.value=xk[id][0];if(id==='xin'&&e.value)xShowSugg();if(xk[id][1])e.focus()}}}
+  if(g&&g.ph==='xv'&&isObj(g.x)&&g.x.fin){const k=g.gid+'/x'+g.x.t;if(xsndKey!==k){xsndKey=k;sfx(g.x.fin.pts>0?'ding':'buzz')}}
   set(side,'side',listHtml(g));tickUi(g);
 }
 function tickUi(g){
@@ -1448,6 +1668,7 @@ setInterval(()=>{if(!R)return;if(HS){const prev=R.cur;quiet=true;switchTo('h0');
 
 view.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;err='';
+  if(/^x/.test(a)&&xAct(a,v))return;
   if(a==='solo'||a==='m-solo'){if(!nickOk())return;code='';enter(soloRoom(),true)}
   else if(a==='next'){const g=curG();if(g&&g.ph==='rv'){me.nx={gid:g.gid,c:g.cur};push();popHide()}}
   else if(a==='ready'){if(HS&&HS.pending){switchTo(HS.pending);HS.pending=null;for(const k in cache)delete cache[k];render()}}
@@ -1478,10 +1699,12 @@ view.addEventListener('click',async e=>{
   else if(a==='take'&&lastG){me.host=true;me.g={...lastG,v:(lastG.v||0)+1};hostT=Date.now();push();render()}
 });
 view.addEventListener('submit',e=>{e.preventDefault();const fm=e.target.dataset.form;
+  if(fm==='xq'){const i=$('#xqt'),t=i?i.value.trim():'';if(t){xSend({q:t});i.value=''}return}
   if(fm==='name'){err='';if(nickOk()){scr='mode';render()}return}
   if(fm==='hot'){err='';const ns=['hp2','hp3','hp4'].map(id=>($('#'+id).value||'').trim().slice(0,20)).filter(Boolean);if(!ns.length){err='Γράψε το όνομα του αντιπάλου.';render();return}startHot([me.nick,...ns]);return}
   if(sugIx.length&&$('#guess').value.trim().length>=2)guess(sugIx[0])});
-view.addEventListener('input',e=>{if(e.target.id==='guess')showSugg();if(e.target.id==='code')e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+view.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('xgrp')&&d.dataset.g!==undefined)xOpen[d.dataset.g]=d.open},true);
+view.addEventListener('input',e=>{if(e.target.id==='guess')showSugg();if(e.target.id==='xin')xShowSugg();if(e.target.id==='code')e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
 
 $('#rulesList').innerHTML=rulesHtml();
 const rulesEl=$('#rules');
