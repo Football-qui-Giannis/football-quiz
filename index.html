@@ -132,6 +132,53 @@ label{display:block;font-weight:700;margin-bottom:6px}
 .xab{gap:8px;flex-wrap:wrap}.xwait{opacity:.85}
 .xreveal{text-align:center}
 .btn.sm{min-height:40px;font-size:15px;padding:6px 16px}
+.sboard{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d120e;border:3px solid #1b1b1b;border-radius:22px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.4)}
+.sbn{font-weight:900;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbn.r{text-align:right}
+.sbs{font-family:Anton,Impact,sans-serif;font-size:38px;letter-spacing:2px;color:var(--yel);white-space:nowrap}
+.sboard.multi{flex-wrap:wrap;justify-content:center}.sbc{display:inline-flex;align-items:center;gap:6px;font-weight:800}.sbc i{width:12px;height:12px;border-radius:50%;border:2px solid #1b1b1b}.sbc b{color:var(--yel);font-size:20px}
+.halfl{text-align:center;margin:8px 0 10px;font-weight:800;font-size:13px;opacity:.95}.halfl b{background:var(--yel);color:#1b1b1b;border-radius:999px;padding:3px 10px;margin-right:6px}
+.field{position:relative;height:170px;border-radius:18px;border:3px solid #fff;background:repeating-linear-gradient(90deg,#3c8a3f 0 9.09%,#36803a 9.09% 18.18%);overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.35);margin-bottom:12px}
+.field:before{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #fff}
+.pcc{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-28px 0 0 -28px;border:3px solid #fff;border-radius:50%}
+.pbox{position:absolute;top:28%;width:9%;height:44%;border:3px solid #fff}.pbox.l{left:-3px}.pbox.r{right:-3px}
+.pgoal{position:absolute;top:38%;width:8px;height:24%;background:#fff;border-radius:3px}.pgoal.l{left:0}.pgoal.r{right:0}
+.pmk{position:absolute;top:6px;bottom:6px;border-left:2px dotted rgba(255,255,255,.28)}
+.plane{position:absolute;left:10px;right:10px;border-top:2px dashed rgba(255,255,255,.35)}
+.pball{position:absolute;width:28px;height:28px;margin:-16px 0 0 -14px;border-radius:50%;border:3px solid #1b1b1b;display:grid;place-items:center;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.4);z-index:2}
+.ptag{position:absolute;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;border:2px solid #1b1b1b;color:#1b1b1b;transform:translate(-50%,-175%);white-space:nowrap;z-index:2}
+.pz{position:absolute;bottom:3px;font-size:9px;font-weight:900;opacity:.75;transform:translateX(-50%)}
+.tile .stp{display:block;font-size:9px;font-weight:800;line-height:1}
+.htcard,.pkcard{text-align:center}.pkcard .ans{text-align:left}
+.htbig{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,12vw,64px);letter-spacing:3px;color:var(--yel)}
+.htcard,.pkcard{margin-top:12px}
+.pkgrid{display:grid;gap:8px;margin:10px 0}.pkrow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.pkn{font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left}.pkc{display:flex;gap:5px}.pkt{color:var(--yel);font-size:22px;width:28px}
+.pkd{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
+.pkd.g{background:#2fbf5f;border-color:#1b1b1b}.pkd.m{background:#ff5a4f;border-color:#1b1b1b}.pkd.now{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,210,31,.35)}
+.popc.goal{border-color:var(--yel)}.popc.goal .poptt{color:var(--yel);font-family:Anton,Impact,sans-serif;font-size:56px;letter-spacing:3px}
+.popball{font-size:64px;line-height:1;animation:spin 1s ease-out}
+@keyframes spin{from{transform:scale(.3) rotate(-360deg)}to{transform:none}}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kcard{display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:0;border:4px solid #1b1b1b;border-radius:18px;background:#fffaf0;color:#1b1b1b;box-shadow:0 5px 0 rgba(0,0,0,.45);overflow:hidden;cursor:pointer;font:inherit;transition:transform .12s}
+.kcard .kt{display:grid;place-items:center;height:64px;font-size:34px;border-bottom:3px solid #1b1b1b}
+.kcard .kn{font-size:16px;font-weight:900;margin:6px 4px 2px}.kcard .kd{font-size:11.5px;line-height:1.3;padding:0 8px 8px;font-weight:600}
+.kcard .kw{margin-top:auto;font-size:10px;font-weight:900;background:#1b1b1b;color:var(--yel);padding:4px}
+.kcard.on{outline:5px solid var(--yel);transform:translateY(-3px)}.kcard.on .kt:after{content:'✓';position:absolute}
+.kcard.used{opacity:.4}
+.kbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.kchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px 4px 8px;border-radius:999px;border:3px solid #1b1b1b;background:#fff;color:#1b1b1b;font:800 14px "M PLUS Rounded 1c",sans-serif;cursor:pointer}
+.kchip span{font-size:18px}.kchip:disabled{opacity:.55;cursor:default}.kchip.used{opacity:.3;text-decoration:line-through}.kchip.on{background:var(--yel)}
+.lls i{font-style:normal}
+.coachrow{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.coach{position:relative;flex:none;width:96px;height:96px;border-radius:22px;border:4px solid #1b1b1b;background:var(--yel);box-shadow:0 5px 0 rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;cursor:pointer;font:inherit;color:#1b1b1b}
+.coach svg{width:74px;height:60px}.coach .ctx{font-size:10.5px;font-weight:900;line-height:1.05;text-align:center}
+.cbad{position:absolute;top:-10px;right:-10px;min-width:26px;height:26px;border-radius:999px;background:#d8443a;color:#fff;border:3px solid #1b1b1b;font-style:normal;font-weight:900;font-size:14px;display:grid;place-items:center}
+.cnote{font-weight:800;font-size:14px}
+.cmodal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.cmbox{width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--panel);border:4px solid #1b1b1b;border-radius:28px;padding:14px;box-shadow:0 8px 0 rgba(0,0,0,.5);animation:popin .3s ease-out}
+.cmhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:20px}
+.knote{display:block;font-size:11px;font-weight:900;padding:4px 6px;margin:0 6px 6px;border-radius:999px;background:#eee}.knote.go{background:#2fbf5f;color:#fff}
+.kcard.idle{cursor:default}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .endcard>*:not(.confetti){position:relative;z-index:1}
 .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:3px;opacity:.95;animation:cf linear infinite}
@@ -1029,7 +1076,7 @@ function xHost(g,now){
   const x=isObj(g.x)?g.x:null;
   if(g.ph==='xo'){
     const vs=g.order.map(p=>xVote(g,p));
-    if(vs.some(v=>v===false)){hostSet({ph:'end'});return}
+    if(vs.some(v=>v===false)){hostSet(afterGame(g));return}
     if(vs.every(v=>v===true)){
       if(g.order.length===1){const p=g.order[0];hostSet({ph:'xg',x:{solo:1,sec:{[p]:xPick()},t:0,log:{[p]:[]},pend:null,fin:null},xres:{}})}
       else hostSet({ph:'xp'});
@@ -1067,8 +1114,30 @@ function xHost(g,now){
   }
   if(g.ph==='xv'){
     const nx=players().some(p=>{const n=p.presence.nx;return isObj(n)&&n.gid===g.gid&&n.c==='x'+x.t&&now-hostT>600});
-    if(now-hostT>9000||nx){hostT=now;if(!x.solo&&x.t===0)hostSet({ph:'xg',x:{...x,t:1,pend:null,fin:null}});else hostSet({ph:'end'})}
+    if(now-hostT>9000||nx){hostT=now;if(!x.solo&&x.t===0)hostSet({ph:'xg',x:{...x,t:1,pend:null,fin:null}});else hostSet(afterGame(g))}
   }
+}
+const PKT=15000;
+function deckPick(cs){const g=curG();if(g&&g.ph==='deck'){me.deck={gid:g.gid,cs};push();render()}}
+function playCard(c){const g=curG();if(!g)return;if((c==='pr'||c==='red')&&g.ph==='b'){me.card={gid:g.gid,c,n:Date.now()};push();render()}
+  if(c==='sw'&&g.ph==='q'&&g.ap===myPeer()){me.card={gid:g.gid,c:'sw',t:g.cur,n:Date.now()};push();render()}}
+function varDecide(yes){const g=curG();if(g&&g.ph==='va'&&g.ap===myPeer()){me.varc={gid:g.gid,c:g.cur,yes};push();render()}}
+function htNext(){const g=curG();if(g&&g.ph==='ht'){me.nx={gid:g.gid,c:'ht'};push();render()}}
+function pkAnswer(i){const g=curG();if(g&&g.ph==='pk'&&isObj(g.pk)&&!g.pk.rv&&g.pk.who[g.pk.n%g.pk.who.length]===myPeer()&&!(me.pka&&me.pka.gid===g.gid&&me.pka.n===g.pk.n)){me.pka={gid:g.gid,n:g.pk.n,o:i};push();render()}}
+function afterWrong(g){const q=Q[g.board[g.cur]],v=val(g,g.cur),t='t'+g.cur;
+  const sp=noSteal(q)||g.ff?null:stealer(g);
+  if(sp&&cardOk(g,g.p0,'gk')){hostSet({ph:'rv',st:0,ap:g.p0,res:{...g.res,[t]:[[g.p0,-v,'k']]},used:useMark(g,g.p0,'gk'),...applyMoves(g,[[g.p0,-v]])});return}
+  if(sp)hostSet({ph:'so',sp,st:0,ap:g.p0});else hostSet({ph:'rv',st:0,ap:g.p0,res:{...g.res,[t]:[[g.p0,-v,'']]},...applyMoves(g,[[g.p0,-v]])})}
+function pkHost(g,now){const k=g.pk;if(!isObj(k))return;const n=k.n,who=k.who,kicker=who[n%who.length];
+  if(k.rv){if(now-hostT<2600)return;const n2=n+1,round=n2/who.length;
+    if(n2%who.length===0){const tot=who.map(p=>k.sc[p].reduce((a,b)=>a+b,0)),mx=Math.max(...tot),lead=tot.filter(x=>x===mx).length;
+      if(round>=5&&lead===1){hostSet({ph:'end'});return}
+      if(round<5){const left=5-round,sorted=[...tot].sort((a,b)=>b-a);if(sorted[0]-sorted[1]>left){hostSet({ph:'end'});return}}
+      if(round>=10||n2>=k.qs.length){hostSet({ph:'end'});return}}
+    hostT=now;hostSet({pk:{...k,n:n2,rv:null}});return}
+  const pr=presOf(kicker),a=pr&&isObj(pr.pka)&&pr.pka.gid===g.gid&&pr.pka.n===n?pr.pka:null,q=Q[k.qs[n]];
+  if(!q){hostSet({ph:'end'});return}
+  if(a||now-hostT>PKT+800||!pr){const ok=!!(a&&a.o===q.c);hostT=now;hostSet({pk:{...k,sc:{...k.sc,[kicker]:[...k.sc[kicker],ok?1:0]},rv:{p:kicker,ok,o:a?a.o:-1}}})}
 }
 function xActor(g){
   const x=g.x;
@@ -1084,7 +1153,7 @@ function xInput(ph){return `<div class="xguess"><input class="in" id="xin" autoc
 function xHtml(g){
   const mp=myPeer(),x=isObj(g.x)?g.x:null,solo=g.order.length===1,opp=xOpp(g,mp);
   const intro=solo?'Ο υπολογιστής διαλέγει κρυφά έναν παίκτη και εσύ ρωτάς από έτοιμες ερωτήσεις.':'Ο καθένας διαλέγει κρυφά έναν παίκτη για τον αντίπαλο. Ρωτάς ό,τι θέλεις και ο αντίπαλος απαντά Ναι, Όχι ή Δεν ξέρω.';
-  const ptsInfo=`Έχεις έως ${XMAX} ερωτήσεις, και κάθε μαντεψιά ονόματος μετράει σαν ερώτηση. Όσο λιγότερες χρειαστείς, τόσο περισσότεροι πόντοι: ${xPts(1)} αν το βρεις με την 1η, ${xPts(XMAX)} με τη ${XMAX}η.`;
+  const ptsInfo=`Έχεις έως ${XMAX} ερωτήσεις, και κάθε μαντεψιά ονόματος μετράει σαν ερώτηση. Αν τον βρεις, κερδίζεις <b>1 γκολ</b>.`;
   const top=headHtml()+`<div class="board"><span>Έξτρα γύρος: Βρες τον παίκτη</span></div>`;
   const quit=me.host?`<p><button class="btn ghost sm" data-act="xquit">Τέλος παιχνιδιού</button></p>`:'';
   if(g.ph==='xo'){
@@ -1104,11 +1173,11 @@ function xHtml(g){
     const f=x.fin||{},secN=xSecName(x,f.p),mine=f.p===mp;
     return top+`<section class="card xreveal"><span class="cat">Ο παίκτης ήταν</span><div class="big">${esc(secN||'')}</div>
     <p>${f.pts>0?(mine?'Το βρήκες':esc(nameOf(g,f.p))+' το βρήκε')+' με '+f.n+(f.n===1?' ερώτηση':' ερωτήσεις')+'!':(mine?'Δεν το βρήκες':esc(nameOf(g,f.p))+' δεν το βρήκε')+' μέσα σε '+XMAX+' ερωτήσεις.'}</p>
-    <div class="poppts">${f.pts>0?'+'+f.pts:'0'}<small> πόντοι</small></div>
+    <div class="poppts">${f.pts>0?'+1':'0'}<small> γκολ</small></div>
     <p><button class="btn" data-act="xnext">Συνέχεια</button></p></section>`;
   }
   const G=g.order[x.t],A=xOpp(g,G),log=x.log[G]||[],left=XMAX-log.length;
-  const cnt=`<p class="note">Ερωτήσεις: ${log.length}/${XMAX}${left===1?' · <b>Τελευταία ευκαιρία, μάντεψε!</b>':''} · Τώρα αξίζει ${xPts(log.length+1)} πόντους</p>`;
+  const cnt=`<p class="note">Ερωτήσεις: ${log.length}/${XMAX}${left===1?' · <b>Τελευταία ευκαιρία, μάντεψε!</b>':''} · Αν τον βρεις: +1 γκολ</p>`;
   if(mp===G){
     let ask='';
     if(x.solo){
@@ -1193,10 +1262,10 @@ function soloRoom(){
     presence(p){for(const k in p){if(p[k]===null)delete pres[k];else pres[k]=p[k]}mk();setTimeout(()=>hs.forEach(h=>h({peers:snap})));return Promise.resolve()},
     peers:()=>snap,onPeers(h){hs.push(h);setTimeout(()=>h({peers:snap}));return()=>{}},leave:()=>Promise.resolve()};
 }
-function push(){if(R)R.presence({nick:me.nick,host:me.host,g:me.host?me.g:null,ans:me.ans,pick:me.pick,steal:me.steal,burn:me.burn,ff:me.ffr,nx:me.nx||null,xo:me.xo||null,xs:me.xs||null,xq:me.xq||null,xa:me.xa||null}).catch(()=>{})}
+function push(){if(R)R.presence({nick:me.nick,host:me.host,g:me.host?me.g:null,ans:me.ans,pick:me.pick,steal:me.steal,burn:me.burn,ff:me.ffr,nx:me.nx||null,xo:me.xo||null,xs:me.xs||null,xq:me.xq||null,xa:me.xa||null,pka:me.pka||null,deck:me.deck||null,card:me.card||null,varc:me.varc||null}).catch(()=>{})}
 const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function okG(g){
-  if(!isObj(g)||typeof g.gid!=='string'||!['lobby','burn','b','q','so','rv','end','xo','xp','xg','xv'].includes(g.ph))return false;
+  if(!isObj(g)||typeof g.gid!=='string'||!['lobby','deck','burn','b','q','so','va','rv','end','xo','xp','xg','xv','ht','pk'].includes(g.ph))return false;
   if(g.ph==='lobby')return true;
   return Array.isArray(g.board)&&g.board.length===CK.length*3&&g.board.every(n=>Number.isInteger(n)&&Q[n])&&Array.isArray(g.order)&&g.order.every(p=>typeof p==='string')&&Number.isInteger(g.turn)&&isObj(g.res)&&isObj(g.names)&&(g.burn===undefined||isObj(g.burn))&&(g.used===undefined||isObj(g.used))&&Number.isInteger(g.cur)&&(['q','so','rv'].includes(g.ph)?!!Q[g.board[g.cur]]&&typeof g.p0==='string':true);
 }
@@ -1205,7 +1274,19 @@ const myPeer=()=>{const p=players().find(p=>p.isMe&&p.sameTab);return p?p.peer:n
 const presOf=peer=>{const p=players().find(p=>p.peer===peer);return p?p.presence:null};
 function curG(){let b=null;for(const p of players()){const pr=p.presence;if(pr.host&&okG(pr.g)&&(!b||(pr.g.v||0)>(b.v||0)))b=pr.g}if(b)lastG=b;return b}
 const val=(g,t)=>SLOTS[CK[Math.floor(t/3)]][t%3];
-const rkey=(g,st)=>'t'+g.cur+(st?'s':'');
+const GOALD=7,HALFC=Math.ceil(CK.length/2);
+const halfOf=t=>Math.floor(t/3)<HALFC?1:2;
+const stepsTxt=n=>Math.abs(n)===1?n+' βήμα':n+' βήματα';
+function applyMoves(g,moves){const pos={...(isObj(g.pos)?g.pos:{})},gl={...(isObj(g.gl)?g.gl:{})},mv=[];
+  for(const [p,d] of moves){let x=(+pos[p]||0)+d,goal=false;if(d>0&&x>=GOALD){gl[p]=(+gl[p]||0)+1;x=0;goal=true}if(x<0)x=0;pos[p]=x;mv.push({p,d,goal})}
+  return {pos,gl,mv}}
+function goalsOf(g,p){return (isObj(g.gl)?+g.gl[p]||0:0)+(isObj(g.xres)&&+g.xres[p]>0?1:0)}
+function pkOf(g,p){return isObj(g.pk)&&isObj(g.pk.sc)&&Array.isArray(g.pk.sc[p])?g.pk.sc[p].reduce((a,b)=>a+b,0):0}
+function afterGame(g){const st=standings(g);if(st.length>1&&st[0].s===st[1].s){const who=st.filter(x=>x.s===st[0].s).map(x=>x.p);
+    const used=new Set(g.board);const pool=Q.map((q,i)=>i).filter(i=>Q[i].t==='mc'&&!Q[i].off&&!used.has(i)&&Q[i].o.length>=2).sort(()=>Math.random()-.5).slice(0,30);
+    hostT=Date.now();return {ph:'pk',pk:{who,qs:pool,n:0,sc:Object.fromEntries(who.map(p=>[p,[]])),rv:null}}}
+  return {ph:'end'}}
+const rkey=(g,st)=>'t'+g.cur+(st===2?'v':st?'s':'');
 function recOf(pr,g,st){const a=pr&&pr.ans;return a&&a.gid===g.gid&&isObj(a.a)?a.a[rkey(g,st)]||null:null}
 const nameOf=(g,peer)=>{const pr=presOf(peer);return String((pr&&pr.nick)||(g&&g.names&&g.names[peer])||'Παίκτης').slice(0,20)};
 function earned(q,r,v){
@@ -1219,9 +1300,9 @@ function picker(g){const n=g.order.length;for(let k=0;k<n;k++){const p=g.order[(
 function stealer(g){const n=g.order.length,i=g.order.indexOf(g.p0);for(let k=1;k<n;k++){const p=g.order[(i+k+n)%n];if(p!==g.p0&&presOf(p))return p}return null}
 function standings(g){
   const sc={};const add=p=>{if(!(p in sc))sc[p]=0};
-  if(g&&g.ph!=='lobby'){g.order.forEach(add);Object.values(g.res).forEach(arr=>{if(Array.isArray(arr))arr.forEach(x=>{if(Array.isArray(x)&&typeof x[0]==='string'){add(x[0]);sc[x[0]]+=+x[1]||0}})});if(isObj(g.xres))Object.entries(g.xres).forEach(([p,v])=>{add(p);sc[p]+=+v||0})}
+  if(g&&g.ph!=='lobby'){g.order.forEach(add);g.order.forEach(p=>sc[p]=goalsOf(g,p))}
   players().forEach(p=>add(p.peer));
-  return Object.entries(sc).map(([p,s])=>({p,s,n:nameOf(g,p),here:!!presOf(p)})).sort((a,b)=>b.s-a.s);
+  return Object.entries(sc).map(([p,s])=>({p,s,n:nameOf(g,p),here:!!presOf(p),pk:g?pkOf(g,p):0,pos:g&&isObj(g.pos)?+g.pos[p]||0:0})).sort((a,b)=>b.s-a.s||b.pk-a.pk);
 }
 function seenMap(){try{return JSON.parse(localStorage.getItem('fq-seen')||'{}')||{}}catch(e){return {}}}
 function buildBoard(){
@@ -1261,16 +1342,18 @@ function startHot(names){
 }
 function actorOf(g){
   if(!g)return null;
-  if(g.ph==='burn'){const w=g.order.find(p=>{const pr=presOf(p),b=pr&&pr.burn;return pr&&!(isObj(b)&&b.gid===g.gid)});return w||null}
+  if(g.ph==='deck'){const w=g.order.find(p=>{const pr=presOf(p),d=pr&&pr.deck;return pr&&!(isObj(d)&&d.gid===g.gid)});return w||null}
+  if(g.ph==='va')return g.ap;
+  if(g.ph==='burn'){const w=g.order.find(p=>{const pr=presOf(p),b=pr&&pr.burn;return pr&&hasCard(g,p,'mk')&&!(isObj(b)&&b.gid===g.gid)});return w||null}
   if(g.ph==='b'){const pk=picker(g);return pk?pk.p:null}
-  if(g.ph==='q')return g.ap;if(g.ph==='so')return g.sp;if(/^x/.test(g.ph))return xActor(g);return null;
+  if(g.ph==='q')return g.ap;if(g.ph==='so')return g.sp;if(/^x/.test(g.ph))return xActor(g);if(g.ph==='pk'&&isObj(g.pk)&&!g.pk.rv)return g.pk.who[g.pk.n%g.pk.who.length];return null;
 }
 function handoffHtml(g,id){
-  const why={burn:'Διάλεξε κρυφά ποια ερώτηση θα κάψεις. Οι άλλοι να μην κοιτάνε!',b:'Σειρά σου να διαλέξεις ερώτηση.',so:'Ο αντίπαλος έκανε λάθος. Θες να κλέψεις την ερώτηση;',q:'Σειρά σου να απαντήσεις.',xo:'Θέλεις να παίξετε τον έξτρα γύρο «Βρες τον παίκτη»;',xp:'Διάλεξε κρυφά τον παίκτη που θα ψάξει ο αντίπαλος. Μην κοιτάει!',xg:isObj(g.x)&&g.x.pend?'Απάντησε στην ερώτηση του αντιπάλου για τον παίκτη σου. Μην κοιτάει!':'Σειρά σου να ρωτήσεις για να βρεις τον παίκτη.'}[g.ph]||'';
+  const why={burn:'Διάλεξε κρυφά ποια ερώτηση θα κάψεις. Οι άλλοι να μην κοιτάνε!',b:'Σειρά σου να διαλέξεις ερώτηση.',so:'Ο αντίπαλος έκανε λάθος. Θες να κλέψεις την ερώτηση;',q:'Σειρά σου να απαντήσεις.',deck:'Διάλεξε κρυφά τις 4 κάρτες σου. Μην κοιτάει!',va:'Απάντησες λάθος. Θες να ζητήσεις VAR;',pk:'Σειρά σου να εκτελέσεις πέναλτι!',xo:'Θέλεις να παίξετε τον έξτρα γύρο «Βρες τον παίκτη»;',xp:'Διάλεξε κρυφά τον παίκτη που θα ψάξει ο αντίπαλος. Μην κοιτάει!',xg:isObj(g.x)&&g.x.pend?'Απάντησε στην ερώτηση του αντιπάλου για τον παίκτη σου. Μην κοιτάει!':'Σειρά σου να ρωτήσεις για να βρεις τον παίκτη.'}[g.ph]||'';
   return headHtml()+`<section class="card handoff"><p style="margin:0">Δώσε το κινητό στον/στην</p><div class="big">${esc(nameOf(g,id))}</div><p>${why}</p><button class="btn" data-act="ready">Είμαι έτοιμος</button></section>`;
 }
 function enter(room,asHost){
-  R=room;err='';fb=null;me.ans=null;me.pick=null;me.steal=null;me.burn=null;me.ffr=null;me.xo=me.xs=me.xq=me.xa=null;x2arm=false;for(const k in cache)delete cache[k];
+  R=room;err='';fb=null;me.ans=null;me.pick=null;me.steal=null;me.burn=null;me.ffr=null;me.xo=me.xs=me.xq=me.xa=null;me.pka=null;me.deck=me.card=me.varc=null;x2arm=false;for(const k in cache)delete cache[k];
   if(asHost){me.host=true;me.g={gid:rid(),v:1,ph:'lobby'}}else{me.host=false;me.g=null}
   view.innerHTML='<div id="main"></div><div id="side"></div>';
   push();R.onPeers(()=>render());render();
@@ -1279,12 +1362,27 @@ function hostSet(p){me.g={...me.g,...p,v:(me.g.v||0)+1};push();render()}
 function start(){
   const ps=players(),names={};ps.forEach(p=>names[p.peer]=p.presence.nick.slice(0,20));
   const order=ps.map(p=>p.peer);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-  fb=null;hostT=Date.now();hostSet({gid:rid(),ph:order.length>1?'burn':'b',board:buildBoard(),order,names,turn:0,res:{},cur:-1,ap:null,p0:null,st:0,sp:null,burn:{},used:{},dbl:false,ff:false});
+  fb=null;hostT=Date.now();hostSet({gid:rid(),ph:order.length>1?'deck':'b',deck:order.length>1?{}:{[order[0]]:CARDS.filter(c=>c.solo).map(c=>c.id)},press:null,red:null,pz:false,board:buildBoard(),order,names,turn:0,res:{},cur:-1,ap:null,p0:null,st:0,sp:null,burn:{},used:{},dbl:false,ff:false,half:1,pos:{},gl:{},mv:null,xres:{},pk:null});
 }
 function myRec(g){return recOf({ans:me.ans},g,g.st)}
 function setRec(g,r){if(!me.ans||me.ans.gid!==g.gid)me.ans={gid:g.gid,a:{}};me.ans={gid:g.gid,a:{...me.ans.a,[rkey(g,g.st)]:r}};push();render()}
 const hsh=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const usedOf=(g,p,k)=>!!(g&&g.used&&isObj(g.used[p])&&g.used[p][k]);
+const CARDS=[
+ {id:'dbl',n:'Διπλό',e:'⚡',c:'#ffd21f',d:'Διπλά βήματα στην επόμενη ερώτηση, αν τη βρεις.',w:'Πριν διαλέξεις ερώτηση',solo:1},
+ {id:'ff',n:'50/50',e:'✂️',c:'#7fd0ff',d:'Κόβει τις μισές λάθος επιλογές.',w:'Μέσα στην ερώτηση',solo:1},
+ {id:'mk',n:'Μαρκάρισμα',e:'🔥',c:'#ff9a5a',d:'Μαρκάρεις κρυφά μια κατηγορία: η 1η ερώτηση του αντιπάλου εκεί δεν τον προχωράει.',w:'Στη σέντρα'},
+ {id:'pr',n:'Πρέσινγκ',e:'⏱️',c:'#c7a6ff',d:'Ο επόμενος αντίπαλος έχει τον μισό χρόνο στην ερώτησή του.',w:'Στη σειρά σου',nohs:1},
+ {id:'sw',n:'Αλλαγή',e:'🔄',c:'#9be29b',d:'Δεν σου αρέσει η ερώτηση; Παίρνεις άλλη της ίδιας αξίας.',w:'Μέσα στην ερώτηση',solo:1},
+ {id:'var',n:'VAR',e:'📺',c:'#b9c4d0',d:'Απάντησες λάθος; Ο VAR σου δίνει δεύτερη ευκαιρία.',w:'Μετά από λάθος',solo:1},
+ {id:'red',n:'Κόκκινη',e:'🟥',c:'#ff6b5e',d:'Ο αντίπαλος χάνει την επόμενη σειρά του και παίζεις ξανά. Όχι στις 3 τελευταίες ερωτήσεις του ημιχρόνου.',w:'Στη σειρά σου'},
+ {id:'gk',n:'Τερματοφύλακας',e:'🧤',c:'#ffe9a8',d:'Όταν απαντάς λάθος, ο αντίπαλος δεν μπορεί να σου την κλέψει. Μπαίνει αυτόματα.',w:'Όταν κάνεις λάθος'}];
+const CARD=Object.fromEntries(CARDS.map(c=>[c.id,c])),DECKN=4,UKEY={dbl:'x2',ff:'ff'};
+const hasCard=(g,p,id)=>!!(g&&isObj(g.deck)&&Array.isArray(g.deck[p])&&g.deck[p].includes(id));
+const cardOk=(g,p,id)=>hasCard(g,p,id)&&!usedOf(g,p,UKEY[id]||id);
+const useMark=(g,p,id)=>{const u=isObj(g.used)?g.used:{};const k=UKEY[id]||id;return {...u,[p]:{...(u[p]||{}),[k]:1}}};
+const limG=(g,q)=>g&&g.pz&&!g.st?Math.round(lim(q)/2):lim(q);
+const halfLeft=g=>{const h=g.half||1;return HALFC*3-Object.keys(g.res||{}).filter(k=>halfOf(+k.slice(1))===h).length};
 const ffOk=q=>(q.t==='mc'&&q.o.length===4)||q.t==='id';
 function burnedFor(g,peer){return typeof g.bq==='string'&&g.bq!==peer?[g.bq,g.cur]:null}
 const catOf=t=>Math.floor(t/3);
@@ -1312,9 +1410,9 @@ function ffPair(g,q){
   const d=cand[hsh(g.gid+'/'+g.cur)%cand.length];return hsh(g.gid+'#'+g.cur)%2?[ok,d]:[d,ok];
 }
 function burnPick(c){const g=curG();if(!g||g.ph!=='burn'||!(c>=0&&c<CK.length))return;me.burn={gid:g.gid,c};push();render()}
-function useFF(){const L=live();if(!L)return;const{g,q}=L;if(!ffOk(q)||g.ff||usedOf(g,myPeer(),'ff')||myRec(g))return;me.ffr={gid:g.gid,c:g.cur,st:g.st};push();render()}
-function live(){const g=curG();if(!g||g.ph!=='q'||g.ap!==myPeer())return null;const q=Q[g.board[g.cur]],ms=Date.now()-seen.t;if(ms>=lim(q))return null;return{g,q,ms}}
-function choose(t){const g=curG();if(!g||g.ph!=='b')return;const pk=picker(g);if(!pk||pk.p!==myPeer()||('t'+t) in g.res)return;me.pick={gid:g.gid,t,x2:x2arm&&!usedOf(g,myPeer(),'x2')};x2arm=false;push();render()}
+function useFF(){const L=live();if(!L)return;const{g,q}=L;if(!ffOk(q)||g.ff||!cardOk(g,myPeer(),'ff')||myRec(g))return;me.ffr={gid:g.gid,c:g.cur,st:g.st};push();render()}
+function live(){const g=curG();if(!g||g.ph!=='q'||g.ap!==myPeer())return null;const q=Q[g.board[g.cur]],ms=Date.now()-seen.t;if(ms>=limG(g,q))return null;return{g,q,ms}}
+function choose(t){const g=curG();if(!g||g.ph!=='b')return;const pk=picker(g);if(!pk||pk.p!==myPeer()||('t'+t) in g.res)return;me.pick={gid:g.gid,t,x2:x2arm&&cardOk(g,myPeer(),'dbl')};x2arm=false;push();render()}
 function decide(yes){const g=curG();if(!g||g.ph!=='so'||g.sp!==myPeer())return;me.steal={gid:g.gid,c:g.cur,yes};push();render()}
 function pickOpt(c){const L=live();if(!L||L.q.t!=='mc'||myRec(L.g))return;if(L.g.st){const pr=recOf(presOf(L.g.p0),L.g,0);if(Array.isArray(pr)&&pr[0]===c)return}setRec(L.g,[c,L.ms])}
 function yrs(t){t=String(t||'').trim().replace(/\s*[-–—]\s*/g,'–');let m=t.match(/^(\d{4})–(\d{2})$/);if(m){let y=+(m[1].slice(0,2)+m[2]);if(y<+m[1])y+=100;return m[1]+' – '+y}
@@ -1347,8 +1445,21 @@ function hostTick(){
   const g=me.g;if(!me.host||!g||g.ph==='lobby'||g.ph==='end')return;
   const now=Date.now(),t='t'+g.cur,used=isObj(g.used)?g.used:{};
   if(['xo','xp','xg','xv'].includes(g.ph)){xHost(g,now);return}
+  if(g.ph==='ht'){if(now-hostT>9000||players().some(p=>{const n=p.presence.nx;return isObj(n)&&n.gid===g.gid&&n.c==='ht'&&now-hostT>600})){hostT=now;hostSet({ph:'b',half:2,pos:{},mv:null,press:null,red:null,turn:1%Math.max(1,g.order.length)})}return}
+  if(g.ph==='pk'){pkHost(g,now);return}
+  if(g.ph==='va'){const pr=presOf(g.ap),vc=pr&&isObj(pr.varc)&&pr.varc.gid===g.gid&&pr.varc.c===g.cur?pr.varc:null;
+    if(vc&&vc.yes===true&&cardOk(g,g.ap,'var')){hostT=now;hostSet({ph:'q',st:2,used:useMark(g,g.ap,'var'),ff:false});return}
+    if((vc&&vc.yes===false)||!pr||(!HS&&now-hostT>12000)){hostT=now;afterWrong(g)}return}
+  if(g.ph==='deck'){
+    const here=g.order.filter(p=>presOf(p)),deck={};
+    here.forEach(p=>{const d=presOf(p).deck;if(isObj(d)&&d.gid===g.gid&&Array.isArray(d.cs)){const cs=[...new Set(d.cs)].filter(c=>CARD[c]&&!(HS&&CARD[c].nohs));if(cs.length===DECKN)deck[p]=cs}});
+    const timeUp=!HS&&now-hostT>60000;
+    if((here.length&&here.every(p=>p in deck))||timeUp){g.order.forEach(p=>{if(!(p in deck))deck[p]=['dbl','ff','sw','var']});hostT=now;
+      hostSet({deck,ph:g.order.some(p=>deck[p].includes('mk'))?'burn':'b'})}
+    return;
+  }
   if(g.ph==='burn'){
-    const here=g.order.filter(p=>presOf(p)),burn={};
+    const here=g.order.filter(p=>presOf(p)&&hasCard(g,p,'mk')),burn={};
     here.forEach(p=>{const b=presOf(p).burn;if(isObj(b)&&b.gid===g.gid&&Number.isInteger(b.c)&&b.c>=0&&b.c<CK.length)burn[p]=b.c});
     if((here.length&&here.every(p=>p in burn))||(!HS&&now-hostT>35000)){hostT=now;hostSet({ph:'b',burn})}
     return;
@@ -1358,30 +1469,40 @@ function hostTick(){
     if(add.length){const names={...g.names};add.forEach(p=>names[p.peer]=p.presence.nick.slice(0,20));hostSet({order:[...g.order,...add.map(p=>p.peer)],names});return}
     const pk=picker(g);if(!pk)return;
     if(pk.k){hostSet({turn:(g.turn+pk.k)%g.order.length});return}
+    {const cp=presOf(pk.p),cd=cp&&isObj(cp.card)&&cp.card.gid===g.gid?cp.card:null;
+      if(cd&&cd.c==='pr'&&cardOk(g,pk.p,'pr')&&!HS&&g.order.length>1){const i=g.order.indexOf(pk.p),nx=g.order[(i+1)%g.order.length];hostSet({press:nx,used:useMark(g,pk.p,'pr')});return}
+      if(cd&&cd.c==='red'&&cardOk(g,pk.p,'red')&&g.order.length>1&&halfLeft(g)>3){hostSet({red:pk.p,used:useMark(g,pk.p,'red')});return}}
     const pr=presOf(pk.p),pick=pr&&isObj(pr.pick)&&pr.pick.gid===g.gid?pr.pick:null,sel=pick?pick.t:null;
-    if(Number.isInteger(sel)&&sel>=0&&sel<g.board.length&&!(('t'+sel) in g.res)){
-      const dbl=pick.x2===true&&!usedOf(g,pk.p,'x2');hostT=now;
+    if(Number.isInteger(sel)&&sel>=0&&sel<g.board.length&&!(('t'+sel) in g.res)&&halfOf(sel)===(g.half||1)){
+      const dbl=pick.x2===true&&cardOk(g,pk.p,'dbl');hostT=now;
       const bdone=isObj(g.bdone)?g.bdone:{},bq=Object.keys(g.burn||{}).find(p=>p!==pk.p&&g.burn[p]===catOf(sel)&&!bdone[p])||null;
-      hostSet({ph:'q',cur:sel,ap:pk.p,p0:pk.p,st:0,sp:null,dbl,ff:false,bq,bdone:bq?{...bdone,[bq]:1}:bdone,used:dbl?{...used,[pk.p]:{...(used[pk.p]||{}),x2:1}}:used});
+      hostSet({ph:'q',cur:sel,ap:pk.p,p0:pk.p,st:0,sp:null,dbl,ff:false,bq,pz:g.press===pk.p,press:g.press===pk.p?null:g.press,bdone:bq?{...bdone,[bq]:1}:bdone,used:dbl?{...used,[pk.p]:{...(used[pk.p]||{}),x2:1}}:used});
     }
   }else if(g.ph==='q'){
     const q=Q[g.board[g.cur]],v=val(g,g.cur),pr=presOf(g.ap),r=recOf(pr,g,g.st);
     const fr=pr&&isObj(pr.ff)?pr.ff:null;
-    if(fr&&!g.ff&&fr.gid===g.gid&&fr.c===g.cur&&fr.st===g.st&&ffOk(q)&&!usedOf(g,g.ap,'ff')&&!r){hostSet({ff:true,used:{...used,[g.ap]:{...(used[g.ap]||{}),ff:1}}});return}
-    if(!(done(q,r)||now-hostT>lim(q)+800))return;
+    const sw=pr&&isObj(pr.card)&&pr.card.gid===g.gid&&pr.card.c==='sw'&&pr.card.t===g.cur?pr.card:null;
+    if(sw&&!g.st&&!r&&!g.ff&&cardOk(g,g.ap,'sw')){const cur=g.board[g.cur],seen0=seenMap(),cand=Q.map((x,i)=>i).filter(i=>i!==cur&&!g.board.includes(i)&&!Q[i].off&&Q[i].k===q.k&&Q[i].d===q.d).sort((a,b)=>(seen0[Q[a].id]||0)-(seen0[Q[b].id]||0)||Math.random()-.5);
+      const nb=[...g.board];if(cand.length)nb[g.cur]=cand[0];hostT=now;hostSet({board:nb,used:useMark(g,g.ap,'sw'),ff:false});return}
+    if(fr&&!g.ff&&fr.gid===g.gid&&fr.c===g.cur&&fr.st===g.st&&ffOk(q)&&cardOk(g,g.ap,'ff')&&!r){hostSet({ff:true,used:{...used,[g.ap]:{...(used[g.ap]||{}),ff:1}}});return}
+    if(!(done(q,r)||now-hostT>limG(g,q)+800))return;
     const e=earned(q,r,v),bf=burnedFor(g,g.ap);hostT=now;
-    if(!g.st){
+    if(!g.st||g.st===2){
       const pts=e>0?(bf?0:g.dbl?e*2:e):0,flag=e>0?(bf?'b':g.dbl?'d':''):'';
-      const sp=e>0||noSteal(q)||g.ff?null:stealer(g);
-      if(sp)hostSet({ph:'so',sp});else hostSet({ph:'rv',res:{...g.res,[t]:[[g.ap,pts,flag]]}});
-    }else{const pts=e>0?(bf?0:e):-v;hostSet({ph:'rv',res:{...g.res,[t]:[[g.p0,0,''],[g.ap,pts,e>0&&bf?'b':'']]}})}
+      if(e>0){hostSet({ph:'rv',res:{...g.res,[t]:[[g.ap,pts,flag]]},...applyMoves(g,[[g.ap,pts]])});return}
+      if(!g.st&&cardOk(g,g.ap,'var')&&q.t!=='top'&&!noSteal(q)){hostSet({ph:'va'});return}
+      afterWrong(g);
+    }else if(e>0){const pts=bf?0:e;hostSet({ph:'rv',res:{...g.res,[t]:[[g.p0,-v,''],[g.ap,pts,bf?'b':'']]},...applyMoves(g,[[g.p0,-v],[g.ap,pts]])})}
+    else hostSet({ph:'rv',res:{...g.res,[t]:[[g.p0,v,'c'],[g.ap,0,'']]},...applyMoves(g,[[g.p0,v],[g.ap,0]])})
   }else if(g.ph==='so'){
     const pr=presOf(g.sp),s=pr&&isObj(pr.steal)&&pr.steal.gid===g.gid&&pr.steal.c===g.cur?pr.steal:null;
     if(s&&s.yes===true){hostT=now;hostSet({ph:'q',ap:g.sp,st:1,ff:false})}
-    else if((s&&s.yes===false)||!pr||(!HS&&now-hostT>12000)){hostT=now;hostSet({ph:'rv',res:{...g.res,[t]:[[g.p0,0,'']]}})}
+    else if((s&&s.yes===false)||!pr||(!HS&&now-hostT>12000)){hostT=now;const v=val(g,g.cur);hostSet({ph:'rv',res:{...g.res,[t]:[[g.p0,-v,'']]},...applyMoves(g,[[g.p0,-v]])})}
   }else if(g.ph==='rv'&&(now-hostT>3500||players().some(p=>{const n=p.presence.nx;return isObj(n)&&n.gid===g.gid&&n.c===g.cur&&now-hostT>600}))){
-    if(Object.keys(g.res).length>=g.board.length)hostSet({ph:g.order.length<=2?'xo':'end'});
-    else hostSet({ph:'b',cur:-1,ap:null,p0:null,st:0,sp:null,dbl:false,ff:false,bq:null,turn:(g.turn+1)%Math.max(1,g.order.length)});
+    const h1=Object.keys(g.res).filter(k=>halfOf(+k.slice(1))===1).length;
+    if((g.half||1)===1&&h1>=HALFC*3){hostT=now;hostSet({ph:'ht',cur:-1,ap:null,p0:null,st:0,sp:null,dbl:false,ff:false,bq:null,mv:null})}
+    else if(Object.keys(g.res).length>=g.board.length)hostSet(g.order.length<=2?{ph:'xo'}:afterGame(g));
+    else hostSet({ph:'b',cur:-1,ap:null,p0:null,st:0,sp:null,dbl:false,ff:false,bq:null,pz:false,red:g.red===g.p0?null:g.red,turn:g.red===g.p0?g.turn:(g.turn+1)%Math.max(1,g.order.length)});
   }
 }
 
@@ -1417,47 +1538,98 @@ function homeHtml(){
   ${on?'':'<p class="note">Δεν έγινε σύνδεση στον server. Έλεγξε το ίντερνετ και ξαναφόρτωσε τη σελίδα.</p>'}${e}</section>
   <p class="note">Στείλε στους φίλους σου τη διεύθυνση αυτής της σελίδας και τον κωδικό του δωματίου.</p>`;
 }
-function rulesHtml(){return `<li>Το ταμπλό έχει ${CK.length} κατηγορίες με 3 ερωτήσεις η καθεμία, που αξίζουν 1, 2 ή 3 πόντους.</li>
+function rulesHtml(){return `<li><b>Είναι αγώνας:</b> κάθε παίκτης έχει μια μπάλα που ξεκινάει από τη σέντρα. Η εστία είναι ${GOALD} βήματα μακριά. Όταν φτάσεις εκεί είναι <b>ΓΚΟΛ</b> και η μπάλα γυρίζει στη σέντρα.</li>
+  <li>Κάθε ερώτηση γράφει πόσα βήματα αξίζει (1, 2 ή 3). Σωστή απάντηση: η μπάλα σου προχωράει τόσα βήματα. Λάθος: γυρίζει πίσω τόσα (όχι πιο πίσω από τη σέντρα).</li>
+  <li><b>Δύο ημίχρονα:</b> στο 1ο παίζονται ${HALFC} κατηγορίες και στο 2ο οι άλλες ${CK.length-HALFC}. Στο ημίχρονο οι μπάλες γυρίζουν στη σέντρα.</li>
   <li>Οι παίκτες διαλέγουν με τη σειρά μια ερώτηση και την απαντούν.</li>
-  <li>Αν απαντήσεις λάθος, ο επόμενος μπορεί να την κλέψει: σωστά παίρνει τους πόντους, λάθος τους χάνει.</li>
-  <li>Στο Top 5 παίρνεις 3 πόντους για 5 σωστά, 2 για 4 και 1 για 3, με δικαίωμα σε ένα λάθος.</li>
+  <li><b>Κλέψιμο:</b> αν απαντήσεις λάθος, ο επόμενος μπορεί να την κλέψει. Σωστά: η δική του μπάλα προχωράει. Λάθος: <b>αντεπίθεση</b>, και η μπάλα αυτού που είχε την ερώτηση προχωράει όσα βήματα αξίζει.</li>
+  <li>Στο Top 5 προχωράς 3 βήματα για 5 σωστά, 2 για 4 και 1 για 3, με δικαίωμα σε ένα λάθος.</li>
   <li>Στις γραπτές απαντήσεις αρκεί να ξεκινήσεις να γράφεις και διαλέγεις από τις προτάσεις.</li>
   <li>Στο 50/50 και στο High/Low δεν υπάρχει κλέψιμο.</li>
-  <li><b>Κάψιμο:</b> στην αρχή κάθε παίκτης καίει κρυφά μία κατηγορία. Την πρώτη φορά που ο αντίπαλος θα ανοίξει ερώτηση από αυτή, ακόμα κι αν απαντήσει σωστά δεν παίρνει πόντους. Μετά η κατηγορία παίζεται κανονικά.</li>
-  <li><b>x2:</b> πριν διαλέξεις ερώτηση, για διπλούς πόντους αν απαντήσεις σωστά.</li>
-  <li><b>Μία απάντηση:</b> σε κάθε ερώτηση δίνεις μόνο μία απάντηση, και στο Player ID, στο Manager ID και στο «Ποιος λείπει». Εξαίρεση το Top 5, που επιτρέπει ένα λάθος.</li><li><b>50/50:</b> μέσα στην ερώτηση, κρύβει τις μισές επιλογές. Στο Player ID και στο «Ποιος λείπει» δείχνει δύο ονόματα και έχεις μία ευκαιρία. Δεν ισχύει στο Top 5. Αν το χρησιμοποιήσεις και κάνεις λάθος, η ερώτηση δεν κλέβεται.</li>
-  <li><b>Έξτρα γύρος «Βρες τον παίκτη»:</b> μόνος ή ένας εναντίον ενός, μετά το ταμπλό, αν συμφωνήσουν όλοι. Ψάχνεις έναν κρυφό παίκτη με έως 10 ερωτήσεις ναι/όχι, και κάθε μαντεψιά μετράει σαν ερώτηση. Όσο λιγότερες χρειαστείς, τόσο περισσότεροι πόντοι (10 έως 1).</li>
-  <li>Νικητής είναι όποιος έχει τους περισσότερους πόντους στο τέλος.</li>
+  
+
+  <li><b>Κάρτες προπονητή:</b> πριν τη σέντρα ο καθένας διαλέγει κρυφά ${DECKN} από τις ${CARDS.length} κάρτες. Η καθεμία παίζεται μία φορά στο ματς. Παίζοντας μόνος έχεις αυτόματα Διπλό, 50/50, Αλλαγή και VAR.</li>${CARDS.map(c=>`<li>${c.e} <b>${c.n}</b> (${c.w.toLowerCase()}): ${c.d}</li>`).join('')}<li><b>Μία απάντηση:</b> σε κάθε ερώτηση δίνεις μόνο μία απάντηση, και στο Player ID, στο Manager ID και στο «Ποιος λείπει». Εξαίρεση το Top 5, που επιτρέπει ένα λάθος.</li>
+  <li><b>Έξτρα γύρος «Βρες τον παίκτη»:</b> μόνος ή ένας εναντίον ενός, μετά το ταμπλό, αν συμφωνήσουν όλοι. Ψάχνεις έναν κρυφό παίκτη με έως 10 ερωτήσεις ναι/όχι, και κάθε μαντεψιά μετράει σαν ερώτηση. Αν τον βρεις, κερδίζεις <b>1 γκολ</b>.</li>
+  <li>Νικητής είναι όποιος έχει βάλει τα περισσότερα γκολ. Σε ισοπαλία ακολουθούν <b>πέναλτι</b>: 5 γρήγορες ερωτήσεις ο καθένας, όπου σωστή απάντηση σημαίνει γκολ, και μετά νοκ άουτ μέχρι να βγει νικητής.</li>
   <li class="note">Οι ερωτήσεις καλύπτουν γεγονότα έως τα μέσα του 2026.</li>`}
 function listHtml(g){
   const pk=g&&g.ph==='b'?picker(g):null,turnP=g&&(g.ph==='q'||g.ph==='rv')?g.ap:g&&g.ph==='so'?g.sp:pk&&pk.p,mp=myPeer(),started=g&&g.ph!=='lobby';
   return `<section class="card"><h2>${started?'Βαθμολογία':'Παίκτες ('+players().length+')'}</h2><ul class="plist">${standings(g).map((x,i)=>{const mine=x.p===mp;
-    return `<li class="${mine?'me':''}"><span><span class="rank">${i+1}.</span>${esc(x.n)}${mine?' <span class="tag">(εσύ)</span>':''}${!x.here?' <span class="tag">· εκτός</span>':''}${started&&x.p===turnP?' <span class="tag turn">· παίζει</span>':''}${started&&g.ph!=='burn'?`<span class="lls"><i class="${usedOf(g,x.p,'ff')?'off':''}">50/50</i><i class="${usedOf(g,x.p,'x2')?'off':''}">x2</i></span>`:''}</span><span class="pts">${started?x.s:''}</span></li>`}).join('')}</ul></section>`;
+    return `<li class="${mine?'me':''}"><span><span class="rank">${i+1}.</span>${esc(x.n)}${mine?' <span class="tag">(εσύ)</span>':''}${!x.here?' <span class="tag">· εκτός</span>':''}${started&&x.p===turnP?' <span class="tag turn">· παίζει</span>':''}${started&&isObj(g.deck)&&Array.isArray(g.deck[x.p])&&(x.p===mp||g.ph!=='deck')?`<span class="lls">${g.deck[x.p].map(id=>`<i class="${cardOk(g,x.p,id)?'':'off'}" title="${esc(CARD[id].n)}">${CARD[id].e}</i>`).join('')}</span>`:''}</span><span class="pts">${started?'⚽ '+x.s:''}</span></li>`}).join('')}</ul></section>`;
 }
 function headHtml(){return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><span class="cat">${R.name==='solo'?'Προπόνηση μόνος':R.name==='hot'?'Στο ίδιο κινητό':'Δωμάτιο '+esc(code)}</span><button class="btn ghost" data-act="leave">Έξοδος</button></div>`}
 function lobbyHtml(){
   return headHtml()+(R.name==='solo'?'':`<section class="card"><span class="cat">Κωδικός δωματίου</span><div class="row" style="justify-content:space-between"><div class="code">${esc(code)}</div><button class="btn ghost" data-act="copy">Αντιγραφή</button></div></section>`)+
   `<section class="card"><h2>${me.host?'Όλοι μέσα;':'Περιμένουμε να ξεκινήσει…'}</h2><p class="note" style="margin:0 0 12px">${CK.length} κατηγορίες × 3 ερωτήσεις. Η σειρά των παικτών βγαίνει με κλήρωση.</p>${me.host?'<button class="btn" data-act="start">Ξεκίνα</button>':''}</section>`;
 }
+const BALLC=['#ffffff','#ffd21f','#7fd0ff','#ff8a7a'];
+function scoreHtml(g){const o=g.order;
+  if(o.length===2)return `<div class="sboard"><div class="sbn">${esc(nameOf(g,o[0]))}</div><div class="sbs">${goalsOf(g,o[0])} – ${goalsOf(g,o[1])}</div><div class="sbn r">${esc(nameOf(g,o[1]))}</div></div>`;
+  return `<div class="sboard multi">${o.map((p,i)=>`<span class="sbc"><i style="background:${BALLC[i%4]}"></i>${esc(nameOf(g,p))} <b>${goalsOf(g,p)}</b></span>`).join('')}</div>`}
+function halfLine(g){const h=g.half||1,done=Object.keys(g.res||{}).filter(k=>halfOf(+k.slice(1))===h).length;
+  return `<div class="halfl"><b>${h===1?'1ο':'2ο'} ΗΜΙΧΡΟΝΟ</b> Ερώτηση ${Math.min(HALFC*3,done+(g.ph==='b'?1:0))} από ${HALFC*3}</div>`}
+function fieldHtml(g){const o=g.order,two=o.length===2,n=o.length,step=44/GOALD,pos=isObj(g.pos)?g.pos:{};
+  const lanes=o.map((p,i)=>{const y=two?(i?70:34):((i+1)/(n+1))*100,left=two&&i===1,x=50+(left?-1:1)*(+pos[p]||0)*step;
+    return `<div class="plane" style="top:${y}%"></div><div class="pball" style="left:${x}%;top:${y}%;background:${BALLC[i%4]}">⚽</div><div class="ptag" style="left:${x}%;top:${y}%;background:${BALLC[i%4]}">${left?'← ':''}${esc(nameOf(g,p).slice(0,10))}${left?'':' →'}</div>`}).join('');
+  const marks=Array.from({length:GOALD-1},(_,i)=>i+1).map(k=>`<i class="pmk" style="left:${50+k*step}%"></i>`+(two?`<i class="pmk" style="left:${50-k*step}%"></i>`:'')).join('');
+  return `<div class="field"><div class="pcc"></div><div class="pbox l"></div><div class="pbox r"></div><div class="pgoal l"></div><div class="pgoal r"></div>${marks}${lanes}<span class="pz" style="left:50%">ΣΕΝΤΡΑ</span>${two?'<span class="pz" style="left:7%">ΓΚΟΛ</span>':''}<span class="pz" style="left:93%">ΓΚΟΛ</span></div>`}
 function boardHtml(g){
   const pk=picker(g),mine=pk&&pk.p===myPeer(),pend=me.pick&&me.pick.gid===g.gid&&!(('t'+me.pick.t) in g.res)?me.pick.t:-1;
-  const left=g.board.length-Object.keys(g.res).length;
+  const left=Object.keys(g.res).length;
   const myc=!HS&&g.burn&&Number.isInteger(g.burn[myPeer()])&&!(isObj(g.bdone)&&g.bdone[myPeer()])?g.burn[myPeer()]:-1;
-  const rows=CK.map((k,ci)=>`<div class="crow${myc===ci?' burnrow':''}" style="--cb:${COL[k][0]};--cf:${COL[k][1]}">${icon(k)}<span class="cname">${CATS[k]}${myc===ci?' '+FLAME+'<small class="bnote">την έκαψες</small>':''}</span><div class="tiles">${[0,1,2].map(j=>{const t=ci*3+j,v=SLOTS[k][j],r=g.res['t'+t];
+  const hf=g.half||1;
+  const rows=CK.map((k,ci)=>((ci<HALFC?1:2)!==hf)?'':`<div class="crow${myc===ci?' burnrow':''}" style="--cb:${COL[k][0]};--cf:${COL[k][1]}">${icon(k)}<span class="cname">${CATS[k]}${myc===ci?' '+FLAME+'<small class="bnote">την έκαψες</small>':''}</span><div class="tiles">${[0,1,2].map(j=>{const t=ci*3+j,v=SLOTS[k][j],r=g.res['t'+t];
     if(Array.isArray(r)){const last=r[r.length-1]||['',0],n=+last[1]||0;return `<div class="tile used ${n>0?'won':n<0?'neg':''}${last[2]==='b'?' fire':''}" title="${esc(r.map(x=>nameOf(g,x[0])+' '+sgn(+x[1]||0)).join(' · '))}">${esc(nameOf(g,last[0]).slice(0,5))}<br>${sgn(n)}</div>`}
-    const myb=false;return `<button class="tile p${v}${pend===t?' sel':''}${myb?' burnt':''}" ${mine&&pend<0?`data-act="tile" data-v="${t}"`:'disabled'} aria-label="${CATS[k]}, ${ptsTxt(v)}${myb?', την έκαψες εσύ':''}">${v}${myb?FLAME:''}</button>`}).join('')}</div></div>`).join('');
+    const myb=false;return `<button class="tile p${v}${pend===t?' sel':''}${myb?' burnt':''}" ${mine&&pend<0?`data-act="tile" data-v="${t}"`:'disabled'} aria-label="${CATS[k]}, ${stepsTxt(v)}${myb?', την έκαψες εσύ':''}">${v}</button>`}).join('')}</div></div>`).join('');
   const who=pk?(mine?(pend>=0?'Διάλεξες, ανοίγει η ερώτηση…':'Σειρά σου! Διάλεξε ερώτηση.'):'Διαλέγει: '+esc(nameOf(g,pk.p))):'Περιμένουμε παίκτες…';
-  const canX2=mine&&pend<0&&!usedOf(g,myPeer(),'x2');
-  const x2=mine&&pend<0?`<div class="llbar"><button class="ll${x2arm?' on':''}" data-act="x2" ${canX2?'':'disabled'} aria-pressed="${x2arm}"><b>x2</b><span>${usedOf(g,myPeer(),'x2')?'Χρησιμοποιήθηκε':x2arm?'Ενεργό: διάλεξε ερώτηση':'Διπλοί πόντοι στην επόμενη'}</span></button><span class="llnote">50/50: ${usedOf(g,myPeer(),'ff')?'χρησιμοποιήθηκε':'διαθέσιμο μέσα στην ερώτηση'}</span></div>`:'';
-  return headHtml()+`<div class="board"><span>${who}</span><span class="sec">${left}</span></div><p class="status-line">Απομένουν ${left} ερωτήσεις.</p>${x2}<div class="grid${mine&&pend<0?'':' wait'}">${rows}</div>`;
+  const x2=mine&&pend<0?myCardsBar(g,'b')+(g.red===myPeer()?'<p class="note">🟥 Κόκκινη: μετά από αυτή την ερώτηση παίζεις ξανά.</p>':''):'';
+  return headHtml()+scoreHtml(g)+halfLine(g)+fieldHtml(g)+`<div class="board"><span>${who}</span></div><p class="status-line">Ο αριθμός σε κάθε ερώτηση = πόσα βήματα προχωράει η μπάλα.</p>${x2}<div class="grid${mine&&pend<0?'':' wait'}">${rows}</div>`;
 }
 const FLAME='<svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-3 1.5-4.5 2.5-6 .3 2 1.3 3 2.3 3.2C11 7 11.3 4.5 12 2z" fill="#ff7a1a" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 12c.8 1.5 2 2 2 3.7a2 2 0 0 1-4 0c0-1.2.9-2 2-3.7z" fill="#ffd21f"/></svg>';
+let deckSel=[];
+function cardHtml(c,opts){opts=opts||{};return `<button type="button" class="kcard${opts.on?' on':''}${opts.used?' used':''}${opts.note&&!opts.act?' idle':''}" ${opts.act?`data-act="${opts.act}" data-v="${c.id}"`:'disabled'} ${opts.dis?'disabled':''} aria-pressed="${!!opts.on}"><span class="kt" style="background:${c.c}">${c.e}</span><b class="kn">${esc(c.n)}</b><span class="kd">${esc(c.d)}</span>${opts.note?`<span class="knote${opts.act?' go':''}">${esc(opts.note)}</span>`:''}<span class="kw">${esc(c.w.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''))}</span></button>`}
+function deckHtml(g){const mp=myPeer(),sent=me.deck&&me.deck.gid===g.gid,pool=CARDS.filter(c=>!(HS&&c.nohs));
+  if(!sent&&deckSel.some(id=>!pool.find(c=>c.id===id)))deckSel=[];
+  const waiting=g.order.filter(p=>{const pr=presOf(p),d=pr&&pr.deck;return pr&&!(isObj(d)&&d.gid===g.gid)}).map(p=>nameOf(g,p));
+  const sel=sent?me.deck.cs:deckSel;
+  return headHtml()+`<div class="board"><span>Κάρτες προπονητή</span><span class="sec">${sel.length}/${DECKN}</span></div>
+  <p class="status-line">Διάλεξε κρυφά ${DECKN} από τις ${pool.length} κάρτες. Η καθεμία παίζεται μία φορά στο ματς.</p>
+  <div class="kgrid">${pool.map(c=>cardHtml(c,{on:sel.includes(c.id),act:sent?null:'dk'})).join('')}</div>
+  <p style="margin-top:14px">${sent?`<span class="note">Έτοιμος! ${waiting.length?'Περιμένουμε: '+esc(waiting.join(', '))+'…':''}</span>`:`<button class="btn" data-act="dkok" ${sel.length===DECKN?'':'disabled'}>Αυτές! (${sel.length}/${DECKN})</button>`}</p>`}
+const COACH='<svg aria-hidden="true" viewBox="-14 6 138 118"><g stroke="#1b1b1b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M42 82 C30 78 20 72 13 70 L11 84 C19 88 29 94 39 98 Z" fill="#2f9e72"/><path d="M15 71 L13 84" stroke-width="2.4" fill="none"/><path d="M-9 71.5 L4 71.5 L4 76.5 L-9 76.5 C-12 76.5 -12 71.5 -9 71.5 Z" fill="#f6c79f"/><ellipse cx="8" cy="77" rx="7.5" ry="6.5" fill="#f6c79f"/><path d="M3 79 C6 80 10 80 12 79" fill="none" stroke-width="1.6"/><path d="M26 122 C24 96 36 78 58 76 C82 76 96 94 96 122 Z" fill="#2f9e72"/><path d="M38 81 L33 122 M80 81 L86 122" stroke="#ffd21f" stroke-width="2.4"/><path d="M60 77 L60 122" stroke-width="2"/><path d="M48 78 L60 90 L72 78" fill="#24805c"/><path d="M52 80 L57 96 M68 80 L63 96" stroke-width="1.6" fill="none"/><rect x="54" y="95" width="12" height="7" rx="3" fill="#c9d0d6"/><text x="60" y="117" font-family="Impact,Anton,sans-serif" font-size="11" text-anchor="middle" fill="#ffd21f" stroke="#1b1b1b" stroke-width="1.2" paint-order="stroke">GOAT</text><ellipse cx="34" cy="49" rx="5" ry="7" fill="#f6c79f"/><ellipse cx="50" cy="48" rx="19" ry="22" fill="#f6c79f"/><path d="M31 40 C27 46 28 54 32 60 C33 55 35 50 35 46 Z" fill="#d9d9d9"/><path d="M30 38 C30 20 46 14 56 16 C68 18 72 28 70 36 Z" fill="#d8443a"/><path d="M50 17 C56 20 60 28 60 36" fill="none" stroke-width="1.8"/><path d="M66 33 C76 32 86 34 88 37 C82 40 72 40 64 39 Z" fill="#d8443a"/><circle cx="44" cy="27" r="6" fill="#fff"/><path d="M44 23.5 l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="#ffd21f" stroke-width="1"/><path d="M46 40 L55 43 M60 43 L67 40" stroke-width="3"/><path d="M48 46 C50 44 53 44 55 46 M60 46 C62 44 64 44 66 46" fill="none" stroke-width="2.2"/><ellipse cx="62" cy="53" rx="6.5" ry="5.5" fill="#f0a98a"/><path d="M50 60 C54 56 60 58 62 60 C66 57 72 58 74 62 C68 63 64 62 62 61 C58 63 54 63 50 60 Z" fill="#d9d9d9"/><path d="M54 63 C56 62 66 62 70 64 C70 70 64 74 59 73 C55 72 53 67 54 63 Z" fill="#7a1f1f"/><path d="M57 70 C60 68 64 69 66 71 C63 73 59 73 57 70 Z" fill="#e5636b" stroke-width="1.4"/><path d="M55 64 L69 65" stroke="#fff" stroke-width="2.2"/><path d="M72 58 L104 40 L110 74 L74 70 Z" fill="#fff"/><path d="M77 57 L82 54 L84 71 L79 70.5 Z" fill="#ff8a1f" stroke-width="1.8"/><ellipse cx="107" cy="57" rx="5" ry="17" fill="#ffe0c2" transform="rotate(-8 107 57)"/><rect x="68" y="58" width="7" height="12" rx="2" fill="#c9d0d6"/><path d="M80 70 L78 82 C77 86 82 87 84 83 L86 71" fill="#c9d0d6"/><path d="M74 82 C70 80 70 74 75 73 L86 74 C89 76 88 82 84 83 Z" fill="#f6c79f"/><path d="M114 40 L119 36 M115 57 L120 57 M114 73 L119 78" fill="none" stroke-width="2.4"/></g></svg>';
+let cmOpen=false,cmWhere='';
+function cardState(g,id,where){const mp=myPeer();if(!cardOk(g,mp,id))return {note:'Χρησιμοποιήθηκε',used:1};
+  if(where==='b'){if(id==='dbl')return {act:'x2',note:x2arm?'Ενεργό ✓ · πάτα για ακύρωση':'Πάτα για να το ενεργοποιήσεις',on:x2arm};
+    if(id==='pr')return HS||g.order.length<2?{note:'Όχι στο ίδιο κινητό'}:{act:'cpr',note:'Πάτα για να το παίξεις'};
+    if(id==='red')return g.order.length<2?{note:'—'}:halfLeft(g)<=3?{note:'Όχι στις 3 τελευταίες ερωτήσεις'}:{act:'cred',note:'Πάτα για να την παίξεις'}}
+  if(where==='q'){if(id==='sw')return {act:'csw',note:'Πάτα για άλλη ερώτηση'};if(id==='ff'){const q=Q[g.board[g.cur]];return ffOk(q)&&!g.ff?{act:'ff',note:'Πάτα για να κόψεις επιλογές'}:{note:'Όχι σε αυτή την ερώτηση'}}}
+  if(id==='var'||id==='gk')return {note:id==='var'?'Σου προτείνεται μετά από λάθος':'Μπαίνει αυτόματα'};
+  if(id==='mk')return {note:'Παίχτηκε στη σέντρα'};
+  return {note:where==='q'?'Παίζεται πριν διαλέξεις ερώτηση':'Παίζεται μέσα στην ερώτηση'}}
+function myCardsBar(g,where){const mp=myPeer();if(!isObj(g.deck)||!Array.isArray(g.deck[mp]))return '';
+  const dk=g.deck[mp],avail=dk.filter(id=>cardOk(g,mp,id)).length;
+  let h=`<div class="coachrow"><button class="coach" data-act="cmo" data-v="${where}" aria-label="Αλλαγή προσέγγισης: οι κάρτες σου">${COACH}<span class="ctx">Αλλαγή<br>προσέγγισης</span><i class="cbad">${avail}</i></button><span class="cnote">${x2arm&&where==='b'?'⚡ <b>Διπλό</b> ενεργό στην επόμενη ερώτηση':avail?'Πάτα τον προπονητή για τις κάρτες σου.':'Έχεις παίξει όλες τις κάρτες σου.'}</span></div>`;
+  if(cmOpen&&cmWhere===where)h+=`<div class="cmodal" data-act="cmc"><div class="cmbox" role="dialog" aria-label="Οι κάρτες σου"><div class="cmhd"><b>Οι κάρτες σου</b><button class="btn ghost sm" data-act="cmc">Κλείσιμο</button></div><div class="kgrid">${dk.map(id=>{const st=cardState(g,id,where);return cardHtml(CARD[id],{act:st.act||null,used:st.used,on:st.on,note:st.note})}).join('')}</div></div></div>`;
+  return h}
+function htHtml(g){const mine=me.nx&&me.nx.gid===g.gid&&me.nx.c==='ht';
+  return headHtml()+scoreHtml(g)+`<section class="card htcard"><span class="cat">Τέλος 1ου ημιχρόνου</span><div class="big htbig">ΗΜΙΧΡΟΝΟ</div><p>Οι μπάλες γυρίζουν στη σέντρα. Στο 2ο ημίχρονο παίζονται οι άλλες ${CK.length-HALFC} κατηγορίες.</p>
+  <p><button class="btn" data-act="htn"${mine?' disabled':''}>${mine?'Περιμένουμε…':'Ξεκίνα το 2ο ημίχρονο'}</button></p></section>`}
+function pkHtml(g){const k=g.pk;if(!isObj(k))return headHtml();const n=k.n,kicker=k.who[n%k.who.length],q=Q[k.qs[n]],mp=myPeer(),mine=kicker===mp&&!k.rv;
+  const rows=k.who.map(p=>{const a=k.sc[p]||[],tot=a.reduce((x,y)=>x+y,0),cells=Array.from({length:Math.max(5,a.length+(p===kicker&&!k.rv?1:0))},(_,i)=>i<a.length?(a[i]?'<i class="pkd g">✓</i>':'<i class="pkd m">✗</i>'):`<i class="pkd${p===kicker&&i===a.length&&!k.rv?' now':''}"></i>`).join('');
+    return `<div class="pkrow"><span class="pkn">${esc(nameOf(g,p))}</span><span class="pkc">${cells}</span><b class="pkt">${tot}</b></div>`}).join('');
+  const sent=me.pka&&me.pka.gid===g.gid&&me.pka.n===n;
+  let body='';
+  if(k.rv)body=`<p class="status ${k.rv.ok?'good':'bad'}">${k.rv.ok?'ΓΚΟΛ! ':'Απόκρουση! '}${esc(nameOf(g,k.rv.p))}${k.rv.ok?' σκόραρε.':' αστόχησε.'}${q&&!k.rv.ok?' Σωστό: <b>'+esc(q.o[q.c])+'</b>':''}</p>`;
+  else if(q)body=`<p class="note">${mine?'Εκτελείς εσύ! Μία απάντηση.':'Εκτελεί: <b>'+esc(nameOf(g,kicker))+'</b>'}</p><div class="timer"><div class="tbar"><div id="bar"></div></div><span id="sec"></span></div><h2 class="qtext">${esc(q.q)}</h2>
+    <div class="ans">${q.o.map((o,i)=>`<button class="opt${sent&&me.pka.o===i?' pick':''}" ${mine&&!sent?`data-act="pka" data-v="${i}"`:'disabled'}><b>${LET[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
+  return headHtml()+scoreHtml(g)+`<section class="card pkcard"><span class="cat">Ισοπαλία, πάμε στα πέναλτι!</span><div class="pkgrid">${rows}</div>${body}</section>`}
 function burnHtml(g){
+  if(!hasCard(g,myPeer(),'mk'))return headHtml()+`<section class="card"><h2>Μαρκάρισμα…</h2><p>Κάποιος αντίπαλος διάλεξε την κάρτα <b>Μαρκάρισμα</b> και μαρκάρει κρυφά μια κατηγορία. Περίμενε λίγο.</p></section>`;
   const mine=me.burn&&me.burn.gid===g.gid&&Number.isInteger(me.burn.c)?me.burn.c:-1,here=g.order.filter(p=>presOf(p));
   const waiting=here.filter(p=>{const b=presOf(p).burn;return !(isObj(b)&&b.gid===g.gid)}).map(p=>nameOf(g,p));
   const rows=CK.map((k,ci)=>`<button class="crow bpick${mine===ci?' burnrow':''}" data-act="burn" data-v="${ci}" style="--cb:${COL[k][0]};--cf:${COL[k][1]}" aria-pressed="${mine===ci}">${icon(k)}<span class="cname">${CATS[k]}</span>${mine===ci?FLAME:''}</button>`).join('');
   return headHtml()+`<div class="board"><span>Κάψε μια κατηγορία!</span><span class="sec" id="bsec">35</span></div>
-  <section class="card burncard"><p style="margin:0">Διάλεξε κρυφά μία κατηγορία. Την <b>πρώτη</b> φορά που ο αντίπαλος θα ανοίξει ερώτηση από αυτή, ακόμα κι αν απαντήσει σωστά <b>δεν θα πάρει πόντους</b>. Μετά η κατηγορία παίζεται κανονικά. Εσύ μπορείς να την παίζεις κανονικά από την αρχή.</p>
+  <section class="card burncard"><p style="margin:0">Διάλεξε κρυφά μία κατηγορία. Την <b>πρώτη</b> φορά που ο αντίπαλος θα ανοίξει ερώτηση από αυτή, ακόμα κι αν απαντήσει σωστά <b>η μπάλα του δεν θα προχωρήσει</b>. Μετά η κατηγορία παίζεται κανονικά. Εσύ μπορείς να την παίζεις κανονικά από την αρχή.</p>
   <p class="note">${mine>=0?(waiting.length?'Έκαψες. Περιμένουμε: '+esc(waiting.join(', '))+'…':'Έτοιμοι!'):'Μπορείς να αλλάξεις επιλογή μέχρι να διαλέξουν όλοι.'}</p></section><div class="grid">${rows}</div>`;
 }
 function _unused(){
@@ -1473,7 +1645,7 @@ function pitchHtml(q,rv,r){
 function guessForm(ph){return `<form class="guess" data-form="guess"><input class="in" id="guess" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}"><div class="sugg" id="sugg"></div></form>`}
 function fbHtml(){return fb?`<p class="status ${fb.c}">${esc(fb.t)}</p>`:''}
 function playHtml(g){
-  const q=Q[g.board[g.cur]],v=val(g,g.cur),rv=g.ph==='rv',so=g.ph==='so',l=lim(q),i=g.ph==='q'&&g.ap===myPeer();
+  const q=Q[g.board[g.cur]],v=val(g,g.cur),rv=g.ph==='rv',so=g.ph==='so'||g.ph==='va',va=g.ph==='va',l=limG(g,q),i=g.ph==='q'&&g.ap===myPeer();
   const over=g.ph==='q'&&Date.now()-seen.t>=l,st=so?0:g.st,ans=so?g.p0:g.ap,r=i?myRec(g):recOf(presOf(ans),g,st),who=esc(nameOf(g,ans));
   const r0=g.st&&q.t==='mc'?recOf(presOf(g.p0),g,0):null;
   const res=g.res['t'+g.cur],fin=Array.isArray(res)?res[res.length-1]:null,fpts=fin?+fin[1]||0:0;
@@ -1501,14 +1673,18 @@ function playHtml(g){
     ${rv&&q.gap===undefined?`<div class="reveal">${esc(disp(q.a))}</div>`:''}`;
   }
   let stx='';
-  if(rv&&fin&&fin[2]==='b'){const bf=burnedFor(g,fin[0]),me2=fin[0]===myPeer();stx=`<p class="status bad">${FLAME} Καμένη κατηγορία από ${esc(nameOf(g,bf?bf[0]:''))}! ${me2?'Απάντησες σωστά':esc(nameOf(g,fin[0]))+' απάντησε σωστά'}, αλλά 0 πόντοι.</p>`}
-  else if(rv){const me2=fin&&fin[0]===myPeer(),nm=esc(nameOf(g,fin?fin[0]:''));stx=`<p class="status ${fpts>0?'good':'bad'}">${fin&&fin[2]==='d'?'<b class="x2b">x2</b> ':''}${g.st?(fpts>0?(me2?'Την έκλεψες! ':nm+' την έκλεψε! ')+sgn(fpts):(me2?'Λάθος στο κλέψιμο, ':nm+' έκανε λάθος στο κλέψιμο, ')+sgn(fpts)):(fpts>0?(me2?'Σωστό! ':nm+' το βρήκε! ')+sgn(fpts):(me2?'Δεν το βρήκες.':nm+' δεν το βρήκε.'))}</p>`}
-  else if(so){stx=g.sp===myPeer()?`<section class="card" style="margin-top:14px"><h2>Θες να την κλέψεις;</h2><p style="margin:0 0 12px">Σωστή απάντηση: <b>+${ptsTxt(v)}</b>. Λάθος: <b>−${ptsTxt(v)}</b>.</p>${me.steal&&me.steal.gid===g.gid&&me.steal.c===g.cur?'<p class="note">Περιμένουμε…</p>':'<div class="row"><button class="btn" data-act="steal">Κλέψ\' την</button><button class="btn ghost" data-act="pass">Πάσο</button></div>'}</section>`:`<p class="status bad">${who} δεν το βρήκε. Ο/Η ${esc(nameOf(g,g.sp))} αποφασίζει αν θα την κλέψει…</p>`}
+  if(rv&&fin&&fin[2]==='b'){const bf=burnedFor(g,fin[0]),me2=fin[0]===myPeer();stx=`<p class="status bad">${FLAME} Καμένη κατηγορία από ${esc(nameOf(g,bf?bf[0]:''))}! ${me2?'Απάντησες σωστά':esc(nameOf(g,fin[0]))+' απάντησε σωστά'}, αλλά η μπάλα δεν προχωράει.</p>`}
+  else if(rv){const me2=fin&&fin[0]===myPeer(),nm=esc(nameOf(g,fin?fin[0]:''));stx=`<p class="status ${fpts>0?'good':'bad'}">${fin&&fin[2]==='d'?'<b class="x2b">x2</b> ':''}${g.st?(fpts>0?(me2?'Την έκλεψες! ':nm+' την έκλεψε! ')+'+'+stepsTxt(fpts):(me2?'Λάθος στο κλέψιμο, αντεπίθεση για τον αντίπαλο.':nm+' έκανε λάθος στο κλέψιμο: αντεπίθεση!')):(fpts>0?(me2?'Σωστό! ':nm+' το βρήκε! ')+'+'+stepsTxt(fpts):(me2?'Δεν το βρήκες, η μπάλα γυρίζει πίσω.':nm+' δεν το βρήκε, η μπάλα γυρίζει πίσω.'))}</p>`}
+  else if(va){stx=g.ap===myPeer()?`<section class="card" style="margin-top:14px"><h2>📺 Ζητάς VAR;</h2><p style="margin:0 0 12px">Απάντησες λάθος. Με την κάρτα VAR ξαναπαίζεις την ερώτηση, με τις λάθος επιλογές σου κλειδωμένες.</p>${me.varc&&me.varc.gid===g.gid&&me.varc.c===g.cur?'<p class="note">Περιμένουμε…</p>':'<div class="row"><button class="btn" data-act="vy">VAR!</button><button class="btn ghost" data-act="vn">Όχι</button></div>'}</section>`:`<p class="status bad">${who} απάντησε λάθος και σκέφτεται αν θα ζητήσει VAR…</p>`}
+  else if(so){stx=g.sp===myPeer()?`<section class="card" style="margin-top:14px"><h2>Θες να την κλέψεις;</h2><p style="margin:0 0 12px">Σωστή απάντηση: η μπάλα σου προχωράει <b>${stepsTxt(v)}</b>. Λάθος: <b>αντεπίθεση</b>, και η μπάλα του αντιπάλου προχωράει ${stepsTxt(v)}.</p>${me.steal&&me.steal.gid===g.gid&&me.steal.c===g.cur?'<p class="note">Περιμένουμε…</p>':'<div class="row"><button class="btn" data-act="steal">Κλέψ\' την</button><button class="btn ghost" data-act="pass">Πάσο</button></div>'}</section>`:`<p class="status bad">${who} δεν το βρήκε. Ο/Η ${esc(nameOf(g,g.sp))} αποφασίζει αν θα την κλέψει…</p>`}
   else if(!i)stx=`<p class="note">${g.st?'Κλέβει':'Απαντά'} ${who}. Βλέπεις ζωντανά τι παίζει.</p>`;
   else if(over)stx='<p class="status">Τέλος χρόνου.</p>';
-  else if(g.st)stx=`<p class="note">Κλέβεις για ${ptsTxt(v)}. Αν κάνεις λάθος, τους χάνεις.</p>`;
+  else if(g.st)stx=`<p class="note">Κλέβεις για ${stepsTxt(v)}. Αν κάνεις λάθος, ο αντίπαλος κάνει αντεπίθεση.</p>`;
   let ll='';
-  if(g.ph==='q'){if(i&&!r&&!over&&ffOk(q)&&!g.ff&&!usedOf(g,myPeer(),'ff'))ll=`<div class="llbar"><button class="ll" data-act="ff"${me.ffr&&me.ffr.gid===g.gid&&me.ffr.c===g.cur&&me.ffr.st===g.st?' disabled':''}><b>50/50</b><span>Κρύψε τις μισές επιλογές</span></button>${g.dbl&&!g.st?'<span class="llnote"><b class="x2b">x2</b> ενεργό</span>':''}</div>`;else if(g.dbl&&!g.st)ll='<div class="llbar"><span class="llnote"><b class="x2b">x2</b> ενεργό σε αυτή την ερώτηση</span></div>'}
+  if(g.ph==='q'&&i&&!r&&!over&&!g.st&&(cardOk(g,myPeer(),'sw')||(ffOk(q)&&!g.ff&&cardOk(g,myPeer(),'ff'))))ll=myCardsBar(g,'q')+(g.dbl?'<div class="llbar"><span class="llnote"><b class="x2b">x2</b> ενεργό</span></div>':'');
+  else if(g.ph==='q'){if(false)ll=`<div class="llbar"><button class="ll" data-act="ff"${me.ffr&&me.ffr.gid===g.gid&&me.ffr.c===g.cur&&me.ffr.st===g.st?' disabled':''}><b>50/50</b><span>Κρύψε τις μισές επιλογές</span></button>${g.dbl&&!g.st?'<span class="llnote"><b class="x2b">x2</b> ενεργό</span>':''}</div>`;else if(g.dbl&&!g.st)ll='<div class="llbar"><span class="llnote"><b class="x2b">x2</b> ενεργό σε αυτή την ερώτηση</span></div>'}
+  if(g.ph==='q'&&g.pz)ll+='<div class="llbar"><span class="llnote">⏱️ Πρέσινγκ: μισός χρόνος!</span></div>';
+  if(g.ph==='q'&&g.st===2)ll+='<div class="llbar"><span class="llnote">📺 VAR: δεύτερη ευκαιρία</span></div>';
   const title=q.t==='id'?q.title:q.q,lab=so?'Κλέψιμο;':i?(g.st?'Κλέβεις εσύ':'Απαντάς εσύ'):(g.st?'Κλέβει: ':'Απαντά: ')+who;
   return headHtml()+`<div class="board"><span>${lab}</span><span class="sec" id="sec">${rv||so?'—':''}</span></div>
   <div class="track"><div class="bar" id="bar" style="width:${rv||so?0:100}%"></div></div>
@@ -1531,9 +1707,11 @@ const TROPHY=`<svg class="trophy" viewBox="0 0 200 250" aria-hidden="true">
 <path d="M89 218C80 222 70 224 66 230H134C130 224 120 222 111 218Z" fill="url(#tf)" stroke="#3a3f44" stroke-width="3" stroke-linejoin="round"/>
 <rect x="62" y="229" width="76" height="9" rx="3" fill="#b4b9be" stroke="#3a3f44" stroke-width="3"/></svg>`;
 function endHtml(g){
-  const st=standings(g),tp=st[0],tie=st.length>1&&st[1].s===tp.s,ws=tie?st.filter(x=>x.s===tp.s):[tp];
+  const st=standings(g),tp=st[0],tie=st.length>1&&st[1].s===tp.s&&st[1].pk===tp.pk,ws=tie?st.filter(x=>x.s===tp.s&&x.pk===tp.pk):[tp];
   const conf=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffd21f','#2fbf5f','#ff5a4f','#3fa9ff','#fff'][i%5]};animation-delay:${((i*7)%20)/10}s;animation-duration:${2.4+((i*13)%15)/10}s"></i>`).join('');
-  const sub=tie?'Ισοπαλία στους '+tp.s+' πόντους!':st.length>1?'Νικητής με '+tp.s+' πόντους':'Τελείωσες με '+(tp?tp.s:0)+' πόντους';
+  const pkTxt=isObj(g.pk)&&st.length>1&&st[0].s===st[1].s?' (πέναλτι '+st.filter(x=>x.s===tp.s).map(x=>x.pk).join('–')+')':'';
+  const tie2=tie&&!(isObj(g.pk)&&st[0].pk!==st[1].pk);
+  const sub=st.length>1?(g.order.length===2?st.map(x=>esc(x.n)+' '+x.s).join(' – ')+pkTxt:'Νικητής με '+tp.s+' γκολ'+pkTxt):'Έβαλες '+(tp?tp.s:0)+' γκολ';
   return headHtml()+`<section class="card endcard"><div class="confetti" aria-hidden="true">${conf}</div><span class="cat">Τελικό σφύριγμα</span>
   <div class="tr-wrap">${TROPHY}</div><div class="plaque">${ws.map(x=>esc(x?x.n:'')).join(' & ')}</div><p class="endsub">${sub}</p>${me.host?'<p><button class="btn" data-act="again">Νέο παιχνίδι</button></p>':''}</section>`;
 }
@@ -1547,24 +1725,32 @@ function popShow(kind,title,pts,sub,extra){
    :kind==='fire'?'<svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-3 1.5-4.5 2.5-6 .3 2 1.3 3 2.3 3.2C11 7 11.3 4.5 12 2z" fill="#ff7a1a" stroke="#1b1b1b" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 12c.8 1.5 2 2 2 3.7a2 2 0 0 1-4 0c0-1.2.9-2 2-3.7z" fill="#ffd21f"/></svg>'
    :'<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#ff5a4f" stroke="#1b1b1b" stroke-width="4"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>';
   popEl.className='';void popEl.offsetWidth;
-  popEl.innerHTML=`<div class="popc ${kind}">${ic}<div class="poptt">${title}</div>${pts!==null?`<div class="poppts">${pts>0?'+':pts<0?'−':''}${Math.abs(pts)}<small>${Math.abs(pts)===1?' πόντος':' πόντοι'}</small></div>`:''}${sub?`<p>${sub}</p>`:''}${extra?`<p class="popx">${extra}</p>`:''}</div>`;
+  const ic2=kind==='goal'?'<div class="popball">⚽</div>':ic;
+  popEl.innerHTML=`<div class="popc ${kind}">${ic2}<div class="poptt">${title}</div>${pts!==null?`<div class="poppts">${pts>0?'+':pts<0?'−':''}${Math.abs(pts)}<small>${Math.abs(pts)===1?' βήμα':' βήματα'}</small></div>`:''}${sub?`<p>${sub}</p>`:''}${extra?`<p class="popx">${extra}</p>`:''}</div>`;
   popEl.classList.add('on');clearTimeout(popT);popT=setTimeout(popHide,2600);
-  sfx(kind==='ok'?'ding':'buzz');
+  if(kind==='goal')goalSnd();else sfx(kind==='ok'?'ding':'buzz');
 }
+function goalSnd(){if(muted)return;const a=BANK.goal;if(!a)return sfx('ding');musicHold=Math.max(musicHold,Date.now()+2600);try{a.muted=false;a.currentTime=1.9;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 let hsHold=0;
 function popFor(g){
+  if(g&&g.ph==='pk'&&isObj(g.pk)&&g.pk.rv){const k=g.gid+'/pk/'+g.pk.n;if(k===popKey)return;popKey=k;if(HS){hsHold=Date.now()+2600;setTimeout(()=>render(),2650)}
+    const r=g.pk.rv,me2=r.p===myPeer();popShow(r.ok?'goal':'bad',r.ok?'ΓΚΟΛ!':'Απόκρουση!',null,r.ok?(me2?'Το έβαλες!':esc(nameOf(g,r.p))+' το έβαλε!'):(me2?'Το έχασες.':esc(nameOf(g,r.p))+' το έχασε.'),'');return}
+  if(g&&g.ph==='va'){const k=g.gid+'/'+g.cur+'/va';if(k!==popKey){popKey=k;popShow('bad','Λάθος!',null,g.ap===myPeer()?'Μπορείς να ζητήσεις VAR.':esc(nameOf(g,g.ap))+' μπορεί να ζητήσει VAR.','')}return}
   if(!g||(g.ph!=='rv'&&g.ph!=='so'))return;
   const k=g.gid+'/'+g.cur+'/'+g.ph;if(k===popKey)return;popKey=k;
   if(HS){hsHold=Date.now()+2600;setTimeout(()=>render(),2650)}
   const q=Q[g.board[g.cur]],v=val(g,g.cur),mp=myPeer();
   const ans=q.t==='mc'?q.o[q.c]:q.t==='id'?disp(q.a):'';const ex=ans&&g.ph==='rv'?'Σωστή απάντηση: <b>'+esc(ans)+'</b>':'';
-  if(g.ph==='so'){const who=g.p0===mp?'Δεν το βρήκες':esc(nameOf(g,g.p0))+' δεν το βρήκε';popShow('bad','Λάθος!',0,who+'. '+(g.sp===mp?'Μπορείς να την κλέψεις!':esc(nameOf(g,g.sp))+' μπορεί να την κλέψει.'),'');return}
+  if(g.ph==='so'){const who=g.p0===mp?'Δεν το βρήκες':esc(nameOf(g,g.p0))+' δεν το βρήκε';if(HS){hsHold=Date.now()+2600;setTimeout(()=>render(),2650)}popShow('bad','Λάθος!',0,who+'. '+(g.sp===mp?'Μπορείς να την κλέψεις!':esc(nameOf(g,g.sp))+' μπορεί να την κλέψει.'),'');return}
   const res=g.res['t'+g.cur];if(!Array.isArray(res))return;const fin=res[res.length-1],pts=+fin[1]||0,me2=fin[0]===mp,nm=me2?'':esc(nameOf(g,fin[0]));
   const r=recOf(presOf(fin[0]),g,res.length>1?1:0);
+  const gm=Array.isArray(g.mv)?g.mv.find(m=>m&&m.goal):null;
+  if(gm){popShow('goal','ΓΚΟΛ!',null,(gm.p===mp?'Σκόραρες!':esc(nameOf(g,gm.p))+' σκόραρε!')+' '+g.order.map(p=>esc(nameOf(g,p))+' '+goalsOf(g,p)).join(' · '),ex);return}
   if(fin[2]==='b'){const bf=burnedFor(g,fin[0]);popShow('fire','Καμένη κατηγορία!',0,(me2?'Απάντησες σωστά':nm+' απάντησε σωστά')+', αλλά την είχε κάψει '+(bf&&bf[0]===mp?'εσύ':esc(nameOf(g,bf?bf[0]:'')))+'.',ex);return}
-  if(res.length>1){popShow(pts>0?'ok':'bad',pts>0?(me2?'Την έκλεψες!':nm+' την έκλεψε!'):'Λάθος στο κλέψιμο!',pts,'',ex);return}
+  if(fin[2]==='k'){popShow('bad','Λάθος!',-v,'🧤 '+(me2?'Ο τερματοφύλακάς σου':'Ο τερματοφύλακας του/της '+nm)+' έκοψε το κλέψιμο.',ex);return}
+  if(res.length>1){const o=res[0];popShow(pts>0?'ok':'bad',pts>0?(me2?'Την έκλεψες!':nm+' την έκλεψε!'):'Λάθος στο κλέψιμο!',pts>0?pts:null,pts>0?'':'Αντεπίθεση! '+(o[0]===mp?'Η μπάλα σου':'Η μπάλα του/της '+esc(nameOf(g,o[0])))+' προχωράει '+stepsTxt(v)+'.',ex);return}
   if(pts>0){const part=q.t==='top'&&pts<v*(fin[2]==='d'?2:1);popShow('ok',part?'Σχεδόν!':fin[2]==='d'?'Σωστό! x2':'Σωστό!',pts,me2?'':nm+' το βρήκε!',q.t==='top'?'':ex);return}
-  popShow('bad',!r?'Τέλος χρόνου!':'Λάθος!',0,me2?'':nm+' δεν το βρήκε.',ex);
+  popShow('bad',!r?'Τέλος χρόνου!':'Λάθος!',-v,(me2?'Η μπάλα σου γυρίζει πίσω.':nm+' δεν το βρήκε, η μπάλα γυρίζει πίσω.'),ex);
 }
 function set(el,key,html){if(cache[key]===html)return false;cache[key]=html;el.innerHTML=html;return true}
 let xsndKey='',cheerGid=null,AC=null,muted=load('fq-mute')==='1',introGid=null,SFX=null,primed=false;
@@ -1661,27 +1847,34 @@ musBtn&&musBtn.addEventListener('click',()=>{save('fq-music',musicOn()?'0':'1');
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true}));
 let tickMode=null;
 function tickSync(){let m=null;const g=R?curG():null;
-  if(!muted&&g&&g.ph==='q'&&g.board&&Q[g.board[g.cur]]){const rem=lim(Q[g.board[g.cur]])-(Date.now()-seen.t);m=HS?'tick':rem>5000?'tick':rem>0?'tfast':null}
+  if(!muted&&g&&g.ph==='q'&&g.board&&Q[g.board[g.cur]]){const rem=limG(g,Q[g.board[g.cur]])-(Date.now()-seen.t);m=HS?'tick':rem>5000?'tick':rem>0?'tfast':null}
+  else if(!muted&&g&&g.ph==='pk'&&isObj(g.pk)&&!g.pk.rv){const rem=PKT-(Date.now()-seen.t);m=HS?'tick':rem>5000?'tick':rem>0?'tfast':null}
   if(m===tickMode)return;if(m&&!BANK[m])return;
   for(const n of ['tick','tfast']){const a=BANK[n];if(!a)continue;try{if(n===m){a.muted=false;a.currentTime=0;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}else a.pause()}catch(e){}}
   tickMode=m}
 function render(){
   if(quiet)return;
   tickSync();
+  if(cmOpen){const g0=R?curG():null;if(!g0||(cmWhere==='b'&&g0.ph!=='b')||(cmWhere==='q'&&g0.ph!=='q'))cmOpen=false}
   if(!R){const kc=$('#code')?$('#code').value:'';view.innerHTML=homeHtml();if(kc&&$('#code'))$('#code').value=kc;return}
   const g=curG();
   if(g&&(g.ph==='burn'||(g.ph==='b'&&Object.keys(g.res).length===0))&&introGid!==g.gid){introGid=g.gid;kickoff()}
-  if(g&&g.ph==='end'&&cheerGid!==g.gid){cheerGid=g.gid;syncMusic();sfx('cheer')}
-  if(g&&g.ph==='q'){const k=g.gid+'/'+g.cur+'/'+g.st;if(seen.k!==k){seen={k,t:Date.now()};fb=null}}
+  if(g&&g.ph==='end'&&cheerGid!==g.gid){cheerGid=g.gid;syncMusic();goalSnd()}
+  if(g&&g.ph==='q'){const k=g.gid+'/'+g.cur+'/'+g.st+'/'+g.board[g.cur];if(seen.k!==k){seen={k,t:Date.now()};fb=null}}
   if(g&&g.ph==='burn'){const k='burn/'+g.gid;if(seen.k!==k)seen={k,t:Date.now()}}
+  if(g&&g.ph==='pk'&&isObj(g.pk)){const k='pk/'+g.gid+'/'+g.pk.n;if(seen.k!==k)seen={k,t:Date.now()}}
+  if(g&&g.ph==='b'&&g.half===2&&introGid!==g.gid+'/2'){introGid=g.gid+'/2';kickoff()}
   const main=$('#main'),side=$('#side');if(!main)return;
   if(HS&&g){popFor(g);const w=actorOf(g);if(w&&w!==R.cur&&Date.now()>=hsHold){HS.pending=w;set(main,'main',handoffHtml(g,w));set(side,'side',listHtml(g));return}}
   let mh;
   if(!g)mh=headHtml()+`<section class="card"><h2>${lastG?'Ο διοργανωτής αποσυνδέθηκε':'Περιμένουμε τον διοργανωτή…'}</h2><p class="note">${lastG?'Μπορεί κάποιος να συνεχίσει το παιχνίδι από εκεί που έμεινε.':'Αν ο κωδικός είναι σωστός, θα εμφανιστεί μόλις συνδεθεί.'}</p>${lastG?'<p><button class="btn" data-act="take">Συνέχισε εσύ</button></p>':''}</section>`;
   else if(g.ph==='lobby')mh=lobbyHtml();
+  else if(g.ph==='deck')mh=deckHtml(g);
   else if(g.ph==='burn')mh=burnHtml(g);
   else if(g.ph==='b')mh=boardHtml(g);
   else if(g.ph==='end')mh=endHtml(g);
+  else if(g.ph==='ht')mh=htHtml(g);
+  else if(g.ph==='pk')mh=pkHtml(g);
   else if(/^x/.test(g.ph))mh=xHtml(g);
   else mh=playHtml(g);
   popFor(g);
@@ -1694,15 +1887,23 @@ function render(){
 }
 function tickUi(g){
   const bs=$('#bsec');if(bs&&g&&g.ph==='burn')bs.textContent=HS?'—':Math.max(0,Math.ceil((35000-(Date.now()-seen.t))/1000));
-  const bar=$('#bar'),sec=$('#sec');if(!bar||!g||g.ph!=='q')return;
-  const l=lim(Q[g.board[g.cur]]),rem=Math.max(0,l-(Date.now()-seen.t));bar.style.width=(rem/l*100)+'%';sec.textContent=Math.ceil(rem/1000);
+  const bar=$('#bar'),sec=$('#sec');if(!bar||!g||(g.ph!=='q'&&g.ph!=='pk'))return;
+  const l=g.ph==='pk'?PKT:limG(g,Q[g.board[g.cur]]),rem=Math.max(0,l-(Date.now()-seen.t));bar.style.width=(rem/l*100)+'%';sec.textContent=Math.ceil(rem/1000);
 }
-setInterval(()=>{if(!R)return;if(HS){const prev=R.cur;quiet=true;switchTo('h0');hostTick();switchTo(prev);quiet=false;render()}else hostTick();const g=curG();if(g&&g.ph==='q')render();else if(g&&g.ph==='burn')tickUi(g)},250);
+setInterval(()=>{if(!R)return;if(HS){const prev=R.cur;quiet=true;switchTo('h0');hostTick();switchTo(prev);quiet=false;render()}else hostTick();const g=curG();if(g&&(g.ph==='q'||g.ph==='pk'))render();else if(g&&g.ph==='burn')tickUi(g)},250);
 
 view.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;err='';
   if(/^x/.test(a)&&xAct(a,v))return;
   if(a==='solo'||a==='m-solo'){if(!nickOk())return;code='';enter(soloRoom(),true)}
+  else if(a==='cmo'){cmOpen=true;cmWhere=v;render()}
+  else if(a==='cmc'){if(e.target.closest('.cmbox')&&!e.target.closest('[data-act="cmc"].btn'))return;cmOpen=false;render()}
+  else if(a==='htn')htNext();
+  else if(a==='dk'){const g=curG();if(g&&g.ph==='deck'&&!(me.deck&&me.deck.gid===g.gid)){deckSel=deckSel.includes(v)?deckSel.filter(x=>x!==v):deckSel.length<DECKN?[...deckSel,v]:deckSel;render()}}
+  else if(a==='dkok'){if(deckSel.length===DECKN){deckPick([...deckSel]);deckSel=[]}}
+  else if(a==='cpr'||a==='cred'||a==='csw'){cmOpen=false;playCard(a==='cpr'?'pr':a==='cred'?'red':'sw')}
+  else if(a==='vy'||a==='vn')varDecide(a==='vy');
+  else if(a==='pka')pkAnswer(+v);
   else if(a==='next'){const g=curG();if(g&&g.ph==='rv'){me.nx={gid:g.gid,c:g.cur};push();popHide()}}
   else if(a==='ready'){if(HS&&HS.pending){switchTo(HS.pending);HS.pending=null;for(const k in cache)delete cache[k];render()}}
   else if(a==='m-opp'){scr='opp';render()}
@@ -1722,8 +1923,8 @@ view.addEventListener('click',async e=>{
   else if(a==='start')start();
   else if(a==='tile')choose(+v);
   else if(a==='burn')burnPick(+v);
-  else if(a==='x2'){x2arm=!x2arm;render()}
-  else if(a==='ff')useFF();
+  else if(a==='x2'){x2arm=!x2arm;cmOpen=false;render()}
+  else if(a==='ff'){cmOpen=false;useFF()}
   else if(a==='steal')decide(true);
   else if(a==='pass')decide(false);
   else if(a==='again')hostSet({gid:rid(),ph:'lobby'});
