@@ -174,7 +174,19 @@ label{display:block;font-weight:700;margin-bottom:6px}
 .acchead{display:flex;align-items:center;gap:16px}.acchead h2{margin:0}.acchead .note{margin:4px 0 0;word-break:break-all}
 .linkish.danger{color:#ff9a8f}.btn.danger{background:#d8443a;color:#fff}
 .okmsg{background:#e5f7e9;color:#14532d;border-radius:12px;padding:10px 12px;font-weight:700}
-.mmcard{text-align:center}.mmopp{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px}
+.mmcard{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.frchip{padding:9px 14px}.frchip .frn{color:#7CFC9A}.frchip .frq{background:#e74c3c;color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+.frrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);position:relative}.frrow:last-child{border-bottom:0}
+.frrow>div{flex:1;min-width:0;display:flex;flex-direction:column}.frrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frrow small{opacity:.75;font-size:12.5px}.frrow small.on{color:#7CFC9A;opacity:1;font-weight:800}
+.frrow .dot{position:absolute;left:26px;top:33px;width:12px;height:12px;border-radius:50%;background:#8a958f;border:2px solid #0f2e1a}.frrow .dot.on{background:#2ecc71}.frrow .dot.g{background:#f1c40f}
+.frrow.big .av{width:52px;height:52px;font-size:30px}.btn.small{padding:8px 12px;font-size:14px;min-height:0}
+.frx{background:none;border:0;color:#fff;opacity:.6;font-size:15px;cursor:pointer;padding:6px}.frtag{font-size:12px;color:var(--yel);font-weight:800}.frcount{font-size:14px;color:#7CFC9A}
+.frmodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.frmode{display:flex;flex-direction:column;align-items:center;gap:6px;background:#0f2e1a;border:2px solid var(--yel);border-radius:16px;padding:10px;color:#fff;font:inherit;font-weight:800;cursor:pointer}.frmode img{width:64px;height:64px;object-fit:contain}
+#invpop{position:fixed;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9999;display:flex;justify-content:center;animation:ivin .35s cubic-bezier(.2,1.4,.5,1)}
+@keyframes ivin{from{transform:translateY(140%)}to{transform:none}}
+.ivcard{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;max-width:460px;width:100%;background:#0f2e1a;border:3px solid var(--yel);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#fff}
+.ivcard .av.big{width:64px;height:64px;font-size:36px}.ivtxt{display:flex;flex-direction:column;line-height:1.25}.ivtxt strong{color:var(--yel)}.ivb{grid-column:1/-1;display:flex;gap:10px}.ivb .btn{flex:1}
+.invwait{text-align:center}.radar.small{width:70px;height:70px;margin:0 auto 6px}.mmopp{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px}
 .radar{position:relative;width:150px;height:150px;margin:6px auto 10px;display:flex;align-items:center;justify-content:center}
 .radar i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--yel);opacity:0;animation:rdr 2.4s ease-out infinite}.radar i+i{animation-delay:1.2s}
 @keyframes rdr{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.15);opacity:0}}
@@ -3780,6 +3792,47 @@ function mmHtml(){const m=MM,s=m?Math.floor((Date.now()-m.t0)/1000):0;
   <p class="note">${esc(MODES[m?m.mode:gmode].n)} · <span id="mmt">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span></p>
   ${m&&m.go&&m.opp?`<p class="mmopp">${avHtml(m.opp.av,'',m.opp.n)}<b>${esc(m.opp.n)}</b></p>`:`<p class="note" id="mmslow"${s<25?' hidden':''}>Δεν βρέθηκε ακόμα κανείς. Μείνε εδώ ή στείλε κωδικό δωματίου σε φίλο.</p>`}
   ${m&&m.go?'':'<button class="btn ghost" data-act="mm-x">Ακύρωση</button>'}${err?`<p class="err">${esc(err)}</p>`:''}</section>`}
+let FR={on:false,code:'',list:[],req:[],inv:[],out:{}},frMsg='',frErr='',frInvFor='',frRm='',invWait=null,invSeen={},invHide={},frG=null;
+function frOK(){return !!(ACC&&ACC.fr&&ACC.user())}
+function frStart(){if(FR.on||!frOK()||accBusy||!me.nick)return;FR.on=true;try{ACC.fr.watch(st=>{FR={...FR,...st,on:true};frChanged()},{n:me.nick,av:avNorm(me.av)})}catch(e){FR.on=false}}
+function frStop(){try{ACC&&ACC.fr&&ACC.fr.stop()}catch(e){}FR={on:false,code:'',list:[],req:[],inv:[],out:{}};invWait=null;invRender()}
+function frChanged(){if(!R&&(scr==='fr'||scr==='mode'||scr==='frinv'))render();invRender();if(R&&invWait)render()}
+function frStatus(f){if(f.on)return f.g?'Παίζει τώρα':'Online';if(!f.t)return 'Offline';const m=Math.round((Date.now()-f.t)/60000);return m<2?'Μόλις τώρα':m<60?`Πριν ${m}′`:m<1440?`Πριν ${Math.round(m/60)} ώρ.`:`Πριν ${Math.round(m/1440)} μέρ.`}
+function frErrTxt(x){const c=String(x&&x.code||x||'');return /fr\/bad/.test(c)?'Ο κωδικός φίλου έχει 6 γράμματα/αριθμούς.':/fr\/none/.test(c)?'Δεν βρέθηκε παίκτης με αυτόν τον κωδικό.':/fr\/self/.test(c)?'Αυτός είναι ο δικός σου κωδικός 🙂':/fr\/already/.test(c)?'Είστε ήδη φίλοι.':/network/.test(c)?'Δεν υπάρχει σύνδεση στο ίντερνετ.':'Κάτι πήγε στραβά. Δοκίμασε ξανά.'}
+function frHtml(){const e=frErr?`<p class="err">${esc(frErr)}</p>`:'',ok=frMsg?`<p class="okmsg">${esc(frMsg)}</p>`:'';
+  if(!frOK())return `<button class="back" data-act="back">‹ Πίσω</button><section class="card"><h2>Φίλοι</h2><p class="note">Για να προσθέτεις φίλους, να βλέπεις πότε είναι online και να τους στέλνεις πρόσκληση για παιχνίδι, χρειάζεσαι λογαριασμό. Η πρόοδός σου μένει ίδια.</p><p class="wbtns">${ACC?'<button class="btn" data-act="acc-su">Φτιάξε λογαριασμό</button><button class="btn ghost" data-act="acc-li">Έχω ήδη λογαριασμό</button>':''}</p></section>`;
+  if(scr==='frinv'){const f=FR.list.find(x=>x.id===frInvFor);if(!f)return `<button class="back" data-act="back">‹ Πίσω</button>`;
+    return `<button class="back" data-act="back">‹ Πίσω</button><section class="card"><div class="frrow big">${avHtml(f.av,'',f.n)}<div><b>${esc(f.n)}</b><small class="${f.on?'on':''}">${esc(frStatus(f))}</small></div></div><h2 style="margin-top:14px">Τι θα παίξετε;</h2>
+    <div class="frmodes">${Object.keys(MODES).map(k=>`<button class="frmode" data-act="fr-go" data-v="${k}"><img alt="" src="${IMG[MI[k]]||''}"><span>${esc(MODES[k].n)}</span></button>`).join('')}</div></section>`}
+  const on=FR.list.filter(f=>f.on).length;
+  return `<button class="back" data-act="back">‹ Πίσω</button>${ok}
+  <section class="card"><h2>Φίλοι${FR.list.length?` <small class="frcount">${on} online</small>`:''}</h2>
+  ${FR.list.length?FR.list.map(f=>`<div class="frrow">${avHtml(f.av,'',f.n)}<i class="dot ${f.on?(f.g?'g':'on'):''}"></i><div><b>${esc(f.n)}</b><small class="${f.on?'on':''}">${esc(frStatus(f))}</small></div>
+    ${FR.out[f.id]==='y'?'<span class="frtag">Στάλθηκε…</span>':f.on&&!f.g?`<button class="btn small" data-act="fr-inv" data-v="${f.id}">Πρόσκληση</button>`:''}
+    <button class="frx" data-act="fr-rm" data-v="${f.id}" aria-label="Αφαίρεση">${frRm===f.id?'Σίγουρα;':'✕'}</button></div>`).join(''):'<p class="note">Δεν έχεις ακόμα φίλους. Στείλε τον κωδικό σου σε φίλο ή γράψε τον δικό του από κάτω.</p>'}</section>
+  ${FR.req.length?`<section class="card"><h2>Αιτήματα φιλίας</h2>${FR.req.map(r=>`<div class="frrow">${avHtml(r.av,'',r.n)}<div><b>${esc(r.n)}</b><small>θέλει να γίνετε φίλοι</small></div><button class="btn small" data-act="fr-acc" data-v="${r.id}">Αποδοχή</button><button class="frx" data-act="fr-dec" data-v="${r.id}" aria-label="Απόρριψη">✕</button></div>`).join('')}</section>`:''}
+  <section class="card"><span class="cat">Ο κωδικός φίλου σου</span><div class="row coderow" style="justify-content:space-between"><div class="code">${[...(FR.code||'······')].map(ch=>`<span>${esc(ch)}</span>`).join('')}</div><button class="btn ghost" data-act="fr-share"${FR.code?'':' disabled'}>Στείλε τον</button></div>
+  <form data-form="fradd" style="margin-top:14px"><label for="frc">Πρόσθεσε φίλο με τον κωδικό του</label><div class="row"><input class="in" id="frc" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="π.χ. K7QX2A" style="text-transform:uppercase"><button class="btn">Προσθήκη</button></div></form>${e}</section>`}
+async function frInvite(fid,mode){const f=FR.list.find(x=>x.id===fid);if(!f||!NS||!frOK())return;gmode=mode;err='';
+  const c=(rid()+rid()).replace(/[^a-z0-9]/g,'').slice(0,12);
+  try{const r=await NS.join('fq-m'+c);scr='online';enter(r,true);mmRoom=true;invWait={fid,n:f.n,t:Date.now(),c};render();
+    await ACC.fr.invite(fid,{m:mode,r:c},{n:me.nick,av:avNorm(me.av)})}catch(x){err='Δεν στάλθηκε η πρόσκληση. Δοκίμασε ξανά.';render()}}
+function invWatch(){const w=invWait;if(!w||!R)return;const g=curG(),now=Date.now(),o=FR.out[w.fid];
+  if(me.host&&g&&g.ph==='lobby'&&players().length>=2){invWait=null;try{ACC.fr.cancelInv(w.fid)}catch(e){}start();return}
+  const bye=t=>{invWait=null;try{ACC.fr.cancelInv(w.fid)}catch(e){}leave().then(()=>{scr='fr';frMsg=t;render()})};
+  if(o==='d')return bye(`${w.n}: «Όχι τώρα».`);
+  if(now-w.t>60000)return bye(`Δεν ήρθε απάντηση από: ${w.n}.`)}
+function invRender(){let el=document.getElementById('invpop');const now=Date.now();
+  const list=(FR.inv||[]).filter(v=>v&&v.r&&!v.d&&MODES[v.m]&&!invHide[v.id+':'+v.t]);
+  list.forEach(v=>{const k=v.id+':'+v.t;if(!invSeen[k])invSeen[k]=now});
+  const v=list.filter(v=>now-invSeen[v.id+':'+v.t]<60000).sort((a,b)=>b.t-a.t)[0];
+  if(!v){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='invpop';el.setAttribute('role','alertdialog');document.body.appendChild(el);
+    el.addEventListener('click',ev=>{const b=ev.target.closest('[data-iv]');if(!b)return;const [act,id,t]=b.dataset.iv.split('|');const x=(FR.inv||[]).find(q=>q.id===id&&String(q.t)===t);invHide[id+':'+t]=1;invRender();if(!x)return;if(act==='y')invAccept(x);else{try{ACC.fr.clearInv(id,true)}catch(e){}}})}
+  const k=v.id+'|'+v.t,html=`<div class="ivcard">${avHtml(v.av,'big',v.n)}<div class="ivtxt"><b>${esc(v.n)}</b><span>σε προσκαλεί να παίξετε</span><strong>«${esc(MODES[v.m].n)}»</strong></div><div class="ivb"><button class="btn" data-iv="y|${k}">Πάμε!</button><button class="btn ghost" data-iv="n|${k}">Όχι τώρα</button></div></div>`;
+  if(el.dataset.k!==k){el.innerHTML=html;el.dataset.k=k}}
+async function invAccept(v){if(!NS)return;try{if(R)await leave()}catch(e){}mmStop();gmode=v.m;code='';err='';
+  try{const r=await NS.join('fq-m'+v.r);scr='online';enter(r,false);mmRoom=true;mmGuest=true;mmT=Date.now();try{ACC.fr.clearInv(v.id,false)}catch(e){}}catch(x){err='Δεν έγινε σύνδεση στο παιχνίδι.';render()}}
 function hRender(){const v={};['aem','apw','nick'].forEach(id=>{const e=$('#'+id);if(e)v[id]=e.value});render();for(const id in v){const e=$('#'+id);if(e)e.value=v[id]}}
 function accErr(x){const c=String(x&&x.code||x||'');
   return /email-already-in-use/.test(c)?'Υπάρχει ήδη λογαριασμός με αυτό το email. Πάτα «Πίσω» και μετά «Έχω ήδη λογαριασμό».':/invalid-email/.test(c)?'Το email δεν είναι σωστό.':/weak-password/.test(c)?'Ο κωδικός είναι πολύ αδύναμος. Βάλε τουλάχιστον 6 χαρακτήρες.':
@@ -3817,6 +3870,7 @@ function homeHtml(){
   if(scr==='lgv')return lgViewHtml();
   const am=accMsg?`<p class="okmsg">${esc(accMsg)}</p>`:'',bz=accBusy?' disabled':'',au=ACC&&ACC.user();
   if(scr==='mm')return mmHtml();
+  if(scr==='fr'||scr==='frinv')return frHtml();
   if(scr==='welcome'&&ACC)return `${am}<section class="card welcome"><h2>Καλώς ήρθες!</h2><p class="note">Με λογαριασμό το προφίλ σου σε ακολουθεί σε κάθε κινητό. Αν βιάζεσαι, παίξε αμέσως ως επισκέπτης και φτιάξε λογαριασμό όποτε θέλεις.</p>
   <p class="wbtns"><button class="btn" data-act="acc-su">Δημιουργία λογαριασμού</button><button class="btn ghost" data-act="acc-li">Έχω ήδη λογαριασμό</button><button class="linkish" data-act="guest">Συνέχεια ως επισκέπτης ›</button></p>${e}</section>`;
   if(scr==='name'||scr==='welcome')return `${me.nick?'<button class="back" data-act="back">‹ Πίσω</button>':''}<section class="card"><h2>${me.nick?'Επεξεργασία προφίλ':'Φτιάξε το προφίλ σου'}</h2>
@@ -3839,7 +3893,7 @@ function homeHtml(){
   <p class="note">Ο λογαριασμός και το προφίλ σου θα σβηστούν οριστικά. Δεν γίνεται αναίρεση. Για ασφάλεια γράψε τον κωδικό σου.</p>
   <form data-form="del"><input class="in" id="apw" type="password" autocomplete="current-password" maxlength="64" aria-label="Κωδικός">
   <p style="margin:14px 0 0"><button class="btn danger"${bz}>${accBusy?'Περίμενε…':'Οριστική διαγραφή'}</button></p></form>${e}</section>`;
-  if(scr==='mode')return `<button class="pchip" data-act="acct">${avHtml(me.av,'',me.nick)}<span>${esc(me.nick)}</span><b>Προφίλ ›</b></button><h2 class="hello">Γεια σου, ${esc(vocName(me.nick))}! Τι παίζουμε;</h2>
+  if(scr==='mode')return `<div class="chips"><button class="pchip" data-act="acct">${avHtml(me.av,'',me.nick)}<span>${esc(me.nick)}</span><b>Προφίλ ›</b></button>${ACC?`<button class="pchip frchip" data-act="fr"><span>👥 Φίλοι</span>${FR.list.some(f=>f.on)?`<b class="frn">${FR.list.filter(f=>f.on).length} online</b>`:''}${FR.req.length?'<b class="frq">'+FR.req.length+'</b>':''}</button>`:''}</div><h2 class="hello">Γεια σου, ${esc(vocName(me.nick))}! Τι παίζουμε;</h2>
   ${Object.entries(MODES).map(([k,m])=>`<button class="choice mode" data-act="gm" data-v="${k}"><span class="ci cim">${pim(MI[k],'mimg')}</span><span><b>${m.n}</b><span>${m.s}</span></span></button>`).join('')}
   <button class="choice mode" data-act="lg-home"><span class="ci cim">${pim("cup","mimg")}</span><span><b>Πρωτάθλημα</b><span>League με φίλους, αγωνιστικές και βαθμολογία</span></span></button>
 ${e}`;
@@ -3900,7 +3954,7 @@ const xmSeg=cur=>`<div class="seg xmseg"><span>Ερωτήσεις</span>${XMS.ma
 function lobbyHtml(){
   if(lgCtx){const L=lgCtx,ps=players(),inH=ps.some(p=>p.presence.lp===L.h),inA=ps.some(p=>p.presence.lp===L.a),both=inH&&inA,e=err?`<p class="err">${esc(err)}</p>`:'';
     return headHtml()+`<section class="card"><span class="cat">Ματς πρωταθλήματος · Ο Αγώνας</span><div class="lgfx big"><span class="lgh">${esc(L.hn)} ${inH?'🟢':'⚪'}</span><span class="lgs">vs</span><span class="lga">${inA?'🟢':'⚪'} ${esc(L.an)}</span></div><p class="note">${both?(me.host?'Είστε και οι δύο μέσα. Πάτα «Ξεκίνα».':'Είστε και οι δύο μέσα. Ο/Η '+esc(L.hn)+' ξεκινάει το ματς.'):'Περιμένουμε τον αντίπαλο να πατήσει «Παίξε το ματς» στο πρωτάθλημα. Μπορείτε να μιλάτε στο chat.'}</p>${me.host?`<button class="btn" data-act="start"${both?'':' disabled'}>Ξεκίνα</button>`:''}${e}</section>`}
-  return headHtml()+(R.name==='solo'||mmRoom?'':`<section class="card"><span class="cat">Κωδικός δωματίου</span><div class="row coderow" style="justify-content:space-between"><div class="code" aria-label="${esc(code)}">${[...String(code)].map(ch=>`<span>${esc(ch)}</span>`).join('')}</div><button class="btn ghost" data-act="copy">Αντιγραφή</button></div></section>`)+
+  return headHtml()+(invWait?`<section class="card invwait"><div class="radar small"><i></i><i></i></div><p>Πρόσκληση προς <b>${esc(invWait.n)}</b><br>Περιμένουμε απάντηση…</p><button class="btn ghost" data-act="inv-x">Ακύρωση</button></section>`:'')+(R.name==='solo'||mmRoom?'':`<section class="card"><span class="cat">Κωδικός δωματίου</span><div class="row coderow" style="justify-content:space-between"><div class="code" aria-label="${esc(code)}">${[...String(code)].map(ch=>`<span>${esc(ch)}</span>`).join('')}</div><button class="btn ghost" data-act="copy">Αντιγραφή</button></div></section>`)+
   (()=>{const g=curG(),m=gmOf(g),qn=g&&g.qn===3?3:2,np=players().length,bad=!!MAX2[m]&&np>2;
   const nt={match:`${CK.length} κατηγορίες × 3 ερωτήσεις σε δύο ημίχρονα.`,classic:`${CK.length} κατηγορίες × 2 ερωτήσεις. Σωστή απάντηση = πόντοι.`,quick:`Ο καθένας διαλέγει ${qn} κατηγορίες και όλοι απαντούν τις ίδιες ερωτήσεις.`,find:'Μόνος ή ένας εναντίον ενός, σε 3 γύρους.',hunt:'Όλοι ψάχνουν ταυτόχρονα τον ίδιο κρυφό παίκτη, σε 3 γύρους. Λιγότερες ερωτήσεις = περισσότεροι πόντοι.',ttt:'Μόνος ή ένας εναντίον ενός.'}[m];
   return `<section class="card"><span class="cat">Παιχνίδι</span><h2 style="margin-top:4px">${MODES[m].n}</h2><p class="note" style="margin:0">${nt}</p>
@@ -4232,6 +4286,7 @@ function tickSync(){let m=null;const g=R?curG():null;
   tickMode=m}
 function render(){
   if(quiet)return;
+  if(!FR.on&&frOK())frStart();
   try{const g9=R?curG():null;document.body.classList.toggle('ingame',!!(g9&&g9.ph!=='lobby'));let wt=false,wk='';if(g9&&!HS){if(g9.ph==='lobby'){wt=true;wk='lobby'}else if(Array.isArray(g9.order)&&g9.order.length>1){const ac=actorOf(g9);wt=!!ac&&ac!==myPeer();wk=g9.gid+':'+g9.ph+':'+g9.cur+':'+ac}}setWaiting(wt,wk)}catch(e){}
   chatSync();
   tickSync();
@@ -4275,7 +4330,7 @@ function tickUi(g){
   if(g.ph==='tt'&&(HS||!isObj(g.tt)||g.tt.over)){sec.textContent='—';return}
   const l=g.ph==='tt'?TTT:g.ph==='pk'?PKT:limG(g,Q[g.board[g.cur]]),rem=Math.max(0,l-(Date.now()-seen.t));bar.style.width=(rem/l*100)+'%';sec.textContent=Math.ceil(rem/1000);
 }
-setInterval(()=>{if(!R)return;mmWatch();if(HS){const prev=R.cur;quiet=true;switchTo('h0');hostTick();switchTo(prev);quiet=false;render()}else hostTick();const g=curG();if(g&&(g.ph==='q'||g.ph==='pk'||(g.ph==='tt'&&!HS)))render();else if(g&&g.ph==='burn')tickUi(g)},250);
+setInterval(()=>{if(FR.on){const gg=!!R;if(gg!==frG){frG=gg;try{ACC.fr.state(gg)}catch(e){}}}if(!R)return;mmWatch();invWatch();if(HS){const prev=R.cur;quiet=true;switchTo('h0');hostTick();switchTo(prev);quiet=false;render()}else hostTick();const g=curG();if(g&&(g.ph==='q'||g.ph==='pk'||(g.ph==='tt'&&!HS)))render();else if(g&&g.ph==='burn')tickUi(g)},250);
 
 view.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;err='';
@@ -4303,8 +4358,16 @@ view.addEventListener('click',async e=>{
   else if(a==='o-hot'){scr='hot';render()}
   else if(a==='o-online'){scr='online';render()}
   else if(a==='chg-name'){scr='name';render()}
-  else if(a==='back'){scr={online:'how',hot:'how',how:'mode',su:me.nick?'acct':'welcome',li:me.nick?'acct':'welcome',acct:'mode',del:'acct',name:'acct'}[scr]||'mode';err='';accMsg='';render()}
+  else if(a==='back'){scr={online:'how',hot:'how',how:'mode',su:me.nick?'acct':'welcome',li:me.nick?'acct':'welcome',acct:'mode',del:'acct',name:'acct',fr:'mode',frinv:'fr'}[scr]||'mode';err='';accMsg='';frErr='';frMsg='';frRm='';render()}
   else if(a==='acct'){scr='acct';accMsg='';render()}
+  else if(a==='fr'){scr='fr';frErr='';frMsg='';frRm='';render()}
+  else if(a==='fr-inv'){frInvFor=v;scr='frinv';render()}
+  else if(a==='fr-go'){frInvite(frInvFor,v)}
+  else if(a==='fr-acc'){ACC.fr.accept(v).then(()=>{frMsg='Είστε πλέον φίλοι!';render()},x=>{frErr=frErrTxt(x);render()})}
+  else if(a==='fr-dec'){ACC.fr.decline(v).catch(()=>{})}
+  else if(a==='fr-rm'){if(frRm!==v){frRm=v;render();return}frRm='';ACC.fr.remove(v).catch(()=>{});render()}
+  else if(a==='fr-share'){const t=`Παίξε μαζί μου «Είσαι ο GOAT;» ⚽ Ο κωδικός φίλου μου: ${FR.code}`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(FR.code);frMsg='Ο κωδικός αντιγράφηκε.';render()}catch(e){}}}
+  else if(a==='inv-x'){const w=invWait;invWait=null;if(w)try{ACC.fr.cancelInv(w.fid)}catch(e){}leave().then(()=>{scr='fr';render()})}
   else if(a==='acc-edit'||a==='guest'){avStart();scr='name';accMsg='';render()}
   else if(a==='acc-su'){avStart();scr='su';accMsg='';render()}
   else if(a==='acc-li'){scr='li';accMsg='';render()}
@@ -4313,7 +4376,7 @@ view.addEventListener('click',async e=>{
   else if(a==='avc'){const k=(/^([iec]\d+)\./.exec(avNorm(avTmp)||'c0.1')||[0,'c0'])[1];avTmp=avNorm(k+'.'+v)||avTmp;avSync()}
   else if(a==='acc-reset'){if(!ACC||accBusy)return;const em=(($('#aem')||{}).value||'').trim();if(!/^\S+@\S+\.\S+$/.test(em)){err='Γράψε πρώτα το email σου και πάτα ξανά «Ξέχασες τον κωδικό;».';hRender();return}
     accBusy=true;hRender();ACC.reset(em).then(()=>{accMsg='Σου στείλαμε email με οδηγίες για νέο κωδικό. Κοίτα και στα ανεπιθύμητα.'},x=>{err=accErr(x)}).finally(()=>{accBusy=false;hRender()})}
-  else if(a==='acc-out'){if(!ACC||accBusy)return;accBusy=true;render();ACC.logout().then(()=>{me.nick='';me.av='';save('fq-nick','');save('fq-av','');avStart();scr='welcome'},x=>{err=accErr(x)}).finally(()=>{accBusy=false;render()})}
+  else if(a==='acc-out'){if(!ACC||accBusy)return;accBusy=true;render();(frStop(),ACC.logout()).then(()=>{me.nick='';me.av='';save('fq-nick','');save('fq-av','');avStart();scr='welcome'},x=>{err=accErr(x)}).finally(()=>{accBusy=false;render()})}
   else if(a==='mm')mmStart('');
   else if(a==='mm-x'){mmStop();err='';scr='online';render()}
   else if(a==='lg-home'){if(!nickOk())return;lgStop();lgCode='';err='';scr='lg';render()}
@@ -4345,6 +4408,7 @@ view.addEventListener('click',async e=>{
 });
 view.addEventListener('submit',e=>{e.preventDefault();const fm=e.target.dataset.form;
   if(fm==='xq'){const i=$('#xqt'),t=i?i.value.trim():'';if(t){xSend({q:t});i.value=''}return}
+  if(fm==='fradd'){if(!frOK())return;frErr='';frMsg='';const c=(($('#frc')||{}).value||'').trim();ACC.fr.add(c,{n:me.nick,av:avNorm(me.av)}).then(r=>{frMsg=r==='sent'?'Το αίτημα φιλίας στάλθηκε!':'Είστε πλέον φίλοι!';render()},x=>{frErr=frErrTxt(x);render();const i=$('#frc');if(i)i.value=c});return}
   if(fm==='name'){err='';if(!nickOk())return;me.av=avNorm(avTmp)||me.av;save('fq-av',me.av);const au=ACC&&ACC.user();if(au)ACC.save({n:me.nick,av:me.av}).catch(()=>{});scr='mode';render();return}
   if(fm==='su'||fm==='li'||fm==='del'){if(!ACC||accBusy)return;err='';accMsg='';const em=(($('#aem')||{}).value||'').trim(),pw=($('#apw')||{}).value||'',nk=(($('#nick')||{}).value||'').trim().slice(0,20);
     if(fm!=='del'&&!/^\S+@\S+\.\S+$/.test(em)){err='Γράψε ένα σωστό email.';hRender();return}
@@ -4355,7 +4419,7 @@ view.addEventListener('submit',e=>{e.preventDefault();const fm=e.target.dataset.
     const fin=()=>{accBusy=false;hRender()};
     if(fm==='su'){const av=avNorm(avTmp)||me.av;ACC.signup(em,pw,{n:nk,av}).then(()=>{me.nick=nk;me.av=av;save('fq-nick',nk);save('fq-av',av);scr='mode'},x=>{err=accErr(x)}).finally(fin);return}
     if(fm==='li'){ACC.login(em,pw).then(pr=>{if(pr&&pr.n){me.nick=String(pr.n).slice(0,20);me.av=avNorm(pr.av);save('fq-nick',me.nick);save('fq-av',me.av);scr='mode'}else{avStart();scr='name'}},x=>{err=accErr(x)}).finally(fin);return}
-    ACC.del(pw).then(()=>{me.nick='';me.av='';save('fq-nick','');save('fq-av','');avStart();scr='welcome';accMsg='Ο λογαριασμός σου διαγράφηκε.'},x=>{err=/wrong-password|invalid-credential|invalid-login/.test(String(x&&x.code||x))?'Λάθος κωδικός.':accErr(x)}).finally(fin);return}
+    (frStop(),ACC.del(pw)).then(()=>{me.nick='';me.av='';save('fq-nick','');save('fq-av','');avStart();scr='welcome';accMsg='Ο λογαριασμός σου διαγράφηκε.'},x=>{err=/wrong-password|invalid-credential|invalid-login/.test(String(x&&x.code||x))?'Λάθος κωδικός.':accErr(x)}).finally(fin);return}
   if(fm==='lgnew'){if(lgBusy)return;lgBusy=true;lgCreate(($('#lgname')||{}).value).catch(()=>{err='Δεν έγινε η αποθήκευση στον server. Δοκίμασε ξανά.';render()}).finally(()=>{lgBusy=false});return}
   if(fm==='lgjoin'){if(lgBusy)return;lgBusy=true;lgJoin(($('#lgcode')||{}).value).catch(()=>{err='Δεν έγινε σύνδεση στον server. Δοκίμασε ξανά.';render()}).finally(()=>{lgBusy=false});return}
   if(fm==='hot'){err='';const ns=['hp2','hp3','hp4'].map(id=>(($('#'+id)||{}).value||'').trim().slice(0,20)).filter(Boolean);if(!ns.length){err='Γράψε το όνομα του αντιπάλου.';render();return}startHot([me.nick,...ns]);return}
@@ -4367,7 +4431,7 @@ $('#rulesList').innerHTML=rulesHtml();
 const rulesEl=$('#rules');
 const fmenu=$('#fmenu'),fabB=$('#fab');
 chatInit();
-if(window.__fqTest)window.__fq={get me(){return me},hostSet:p=>hostSet(p),curG:()=>curG()};
+if(window.__fqTest)window.__fq={get FR(){return FR},get me(){return me},hostSet:p=>hostSet(p),curG:()=>curG()};
 function fmToggle(on){fmenu.classList.toggle('on',on);{const c=$('#chat');if(c)c.style.visibility=on?'hidden':''}fabB.setAttribute('aria-expanded',String(on))}
 fabB.addEventListener('click',e=>{e.stopPropagation();fmToggle(!fmenu.classList.contains('on'))});
 $('#frules').addEventListener('click',()=>{fmToggle(false);rulesEl.classList.add('on')});
@@ -4525,18 +4589,52 @@ function fbNS(){
 }
 
 ACC=(()=>{const fb=window.firebase;if(!fb||!fb.auth||!fb.database)return null;try{if(!fb.apps.length)fb.initializeApp(FB_CFG)}catch(e){return null}
-  const au=()=>fb.auth(),cu=()=>{const u=au().currentUser;return u&&!u.isAnonymous?u:null},pref=u=>fb.database().ref('users/'+u.uid);
+  const au=()=>fb.auth(),cu=()=>{const u=au().currentUser;return u&&!u.isAnonymous?u:null},db=()=>fb.database(),pref=u=>db().ref('users/'+u.uid),TS=()=>fb.database.ServerValue.TIMESTAMP;
   try{au().onAuthStateChanged(()=>{try{if(!R)render()}catch(e){}})}catch(e){}
-  return{
+  const fr=(()=>{let un=[],cb=null,st={code:'',list:[],req:[],inv:[],out:{}},fmap={},myG=false;
+    const emit=()=>{if(!cb)return;const list=Object.values(fmap).filter(f=>f.n).map(({off,...f})=>f).sort((a,b)=>(b.on-a.on)||a.n.localeCompare(b.n));cb({code:st.code,req:st.req,inv:st.inv,out:{...st.out},list})};
+    const on=(path,fn)=>{const r=db().ref(path),h=s=>fn(s.val());r.on('value',h,()=>{});un.push(()=>r.off('value',h))};
+    const gen=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
+    async function ensure(u,me){const us=(await pref(u).once('value')).val()||{};me=me||{};let c=us.c;
+      if(!c){for(let k=0;k<8&&!c;k++){const t=gen();const r=await db().ref('codes/'+t).transaction(v=>v===null?u.uid:undefined);if(r&&r.committed)c=t}if(c)await pref(u).update({c})}
+      await db().ref('pub/'+u.uid).set({n:String(me.n||us.n||'').slice(0,20),av:me.av||us.av||'',c:c||''});return c||''}
+    function presence(u){const s=db().ref('status/'+u.uid),conn=db().ref('.info/connected');
+      const h=v=>{if(v.val()===true){try{s.onDisconnect().set({on:false,t:TS()})}catch(e){}s.set({on:true,g:myG,t:TS()}).catch(()=>{})}};conn.on('value',h);un.push(()=>conn.off('value',h))}
+    return{
+      watch(f,me){const u=cu();if(!u)return;cb=f;ensure(u,me).then(c=>{st.code=c;emit()}).catch(()=>{});presence(u);
+        on('friends/'+u.uid,v=>{const ids=Object.keys(v||{});for(const id of Object.keys(fmap))if(!ids.includes(id)){fmap[id].off.forEach(x=>x());delete fmap[id]}
+          for(const id of ids)if(!fmap[id]){const F=fmap[id]={id,n:'',av:'',on:false,g:false,t:0,off:[]};const r1=db().ref('pub/'+id),r2=db().ref('status/'+id);
+            const h1=s=>{const p=s.val()||{};F.n=String(p.n||'').slice(0,20);F.av=typeof p.av==='string'?p.av:'';emit()},h2=s=>{const p=s.val()||{};F.on=!!p.on;F.g=!!p.g;F.t=+p.t||0;emit()};
+            r1.on('value',h1,()=>{});r2.on('value',h2,()=>{});F.off=[()=>r1.off('value',h1),()=>r2.off('value',h2)]}
+          emit()});
+        on('freq/'+u.uid,v=>{st.req=Object.entries(v||{}).map(([id,p])=>({id,n:String(p&&p.n||'').slice(0,20),av:p&&typeof p.av==='string'?p.av:''}));emit()});
+        on('inv/'+u.uid,v=>{st.inv=Object.entries(v||{}).filter(([id,p])=>p&&!p.d).map(([id,p])=>({id,n:String(p.n||'').slice(0,20),av:typeof p.av==='string'?p.av:'',m:p.m,r:String(p.r||''),t:+p.t||0}));emit()})},
+      stop(){const u=cu();un.forEach(x=>{try{x()}catch(e){}});un=[];Object.values(fmap).forEach(F=>F.off.forEach(x=>x()));fmap={};cb=null;st={code:'',list:[],req:[],inv:[],out:{}};
+        if(u){const s=db().ref('status/'+u.uid);try{s.onDisconnect().cancel()}catch(e){}return s.set({on:false,t:TS()}).catch(()=>{})}return Promise.resolve()},
+      async add(code,me){const u=cu();if(!u)throw{code:'no-user'};code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6)throw{code:'fr/bad'};
+        const id=(await db().ref('codes/'+code).once('value')).val();if(!id)throw{code:'fr/none'};if(id===u.uid)throw{code:'fr/self'};if(fmap[id])throw{code:'fr/already'};
+        if(st.req.some(r=>r.id===id)){await this.accept(id);return 'ok'}
+        await db().ref('freq/'+id+'/'+u.uid).set({n:me.n,av:me.av||'',t:TS()});return 'sent'},
+      accept(id){const u=cu(),up={};up['friends/'+u.uid+'/'+id]=true;up['friends/'+id+'/'+u.uid]=true;up['freq/'+u.uid+'/'+id]=null;return db().ref().update(up)},
+      decline(id){const u=cu();return db().ref('freq/'+u.uid+'/'+id).remove()},
+      remove(id){const u=cu(),up={};up['friends/'+u.uid+'/'+id]=null;up['friends/'+id+'/'+u.uid]=null;return db().ref().update(up)},
+      invite(id,o,me){const u=cu(),r=db().ref('inv/'+id+'/'+u.uid);try{r.onDisconnect().remove()}catch(e){}
+        const h=s=>{const v=s.val();st.out[id]=v?(v.d?'d':'y'):'n';emit()};r.on('value',h,()=>{});un.push(()=>r.off('value',h));
+        return r.set({n:me.n,av:me.av||'',m:o.m,r:o.r,t:TS()})},
+      cancelInv(id){const u=cu();if(!u)return Promise.resolve();const r=db().ref('inv/'+id+'/'+u.uid);try{r.onDisconnect().cancel()}catch(e){}delete st.out[id];return r.remove().catch(()=>{})},
+      clearInv(from,declined){const u=cu();if(!u)return Promise.resolve();const r=db().ref('inv/'+u.uid+'/'+from);return (declined?r.update({d:1}):r.remove()).catch(()=>{})},
+      state(g){myG=!!g;const u=cu();if(u)db().ref('status/'+u.uid).update({g:myG}).catch(()=>{})}
+    }})();
+  return{fr,
     user(){const u=cu();return u?{email:u.email||''}:null},
     signup(em,pw,p){const u=au().currentUser,cred=fb.auth.EmailAuthProvider.credential(em,pw);
-      return (u&&u.isAnonymous?u.linkWithCredential(cred):au().createUserWithEmailAndPassword(em,pw)).then(r=>pref(r.user).set({n:p.n,av:p.av||'',t:fb.database.ServerValue.TIMESTAMP}))},
+      return (u&&u.isAnonymous?u.linkWithCredential(cred):au().createUserWithEmailAndPassword(em,pw)).then(r=>pref(r.user).set({n:p.n,av:p.av||'',t:TS()}))},
     login(em,pw){return au().signInWithEmailAndPassword(em,pw).then(r=>pref(r.user).once('value')).then(s=>s.val())},
     logout(){return au().signOut().then(()=>au().signInAnonymously())},
     reset(em){try{au().languageCode='el'}catch(e){}return au().sendPasswordResetEmail(em)},
-    save(p){const u=cu();if(!u)return Promise.resolve();return pref(u).update({n:p.n,av:p.av||''})},
+    save(p){const u=cu();if(!u)return Promise.resolve();return pref(u).update({n:p.n,av:p.av||''}).then(()=>db().ref('pub/'+u.uid).update({n:p.n,av:p.av||''}))},
     del(pw){const u=cu();if(!u)return Promise.reject({code:'no-user'});const cred=fb.auth.EmailAuthProvider.credential(u.email,pw);
-      return u.reauthenticateWithCredential(cred).then(()=>pref(u).remove()).then(()=>u.delete()).then(()=>au().signInAnonymously())}
+      return u.reauthenticateWithCredential(cred).then(()=>pref(u).once('value')).then(s=>{const c=(s.val()||{}).c,up={};up['users/'+u.uid]=null;up['pub/'+u.uid]=null;up['status/'+u.uid]=null;up['friends/'+u.uid]=null;up['freq/'+u.uid]=null;up['inv/'+u.uid]=null;if(c)up['codes/'+c]=null;return db().ref().update(up)}).then(()=>u.delete()).then(()=>au().signInAnonymously())}
   }})();
 (window.claude&&window.claude.use?window.claude.use('room').catch(()=>null):fbNS()).then(ns=>{
   NS=ns&&typeof ns.join==='function'?ns:null;
