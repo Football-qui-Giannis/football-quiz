@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Εργαλείο σημάτων · Είσαι ο GOAT;</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#123a8c;color:#fff;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:14px 14px 120px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{opacity:.8;font-size:14px;margin:0 0 14px}
+.card{background:#0b1d4a;border:2px solid rgba(255,255,255,.18);border-radius:20px;padding:14px;margin-bottom:12px}
+.btn{appearance:none;border:0;border-radius:999px;padding:11px 16px;font:700 15px inherit;font-family:inherit;background:#ffd21f;color:#111;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn.on{background:#fff;color:#111}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:13px;opacity:.85;margin:10px 0 4px}
+input[type=text]{-webkit-user-select:text;user-select:text;width:100%;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:#06122f;color:#fff;font-size:16px}
+#stage{position:relative;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;touch-action:none;
+  background:repeating-conic-gradient(#2a3b66 0 25%,#1d2c52 0 50%) 0 0/28px 28px}
+#cv{width:100%;height:100%;display:block}
+#cur{position:absolute;pointer-events:none;border:2px solid #ffd21f;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.th{position:relative;flex:0 0 64px;height:64px;border-radius:14px;background:#06122f;border:2px solid transparent;padding:4px;cursor:pointer}
+.th.cur{border-color:#ffd21f}
+.th img{width:100%;height:100%;object-fit:contain}
+.th i{position:absolute;right:-4px;top:-4px;font-style:normal;font-size:13px;background:#2fbf5f;border-radius:999px;width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+.th i.no{background:#e23}
+input[type=range]{width:100%}
+.note{font-size:13px;opacity:.8;margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1d4a;border-top:2px solid rgba(255,255,255,.18);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.cnt{font-size:14px}
+.cnt b{color:#ffd21f}
+.hide{display:none}
+.drop{border:3px dashed rgba(255,255,255,.35);border-radius:18px;padding:26px 14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>🛡️ Εργαλείο σημάτων</h1>
+<p class="sub">Για το mode «Ποιο σήμα είναι;». Όλα γίνονται μέσα στη συσκευή σου, τίποτα δεν ανεβαίνει πουθενά.</p>
+
+<section class="card" id="addCard">
+  <div class="drop">
+    <p style="margin:0 0 12px">Διάλεξε τα σήματα (όσα θες μαζί)</p>
+    <div class="row" style="justify-content:center">
+      <button type="button" class="btn" id="pickImgs">📁 Πρόσθεσε σήματα</button>
+      <button type="button" class="btn ghost" id="pickJson">Άνοιξε crests.json</button>
+    </div>
+    <p class="note">Το «Άνοιξε crests.json» φορτώνει ένα αρχείο που έχεις ήδη φτιάξει, για να συνεχίσεις ή να προσθέσεις κι άλλα.</p>
+  </div>
+  <input type="file" id="fImgs" accept="image/*" multiple class="hide">
+  <input type="file" id="fJson" accept=".json,application/json" class="hide">
+</section>
+
+<section class="card hide" id="listCard">
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<section class="card hide" id="edCard">
+  <div id="stage"><canvas id="cv" width="512" height="512"></canvas><div id="cur"></div></div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="btn on" data-mode="mosaic">▦ Μωσαϊκό</button>
+    <button type="button" class="btn ghost" data-mode="blur">◌ Θόλωμα</button>
+    <button type="button" class="btn ghost" id="undo">↶ Αναίρεση</button>
+    <button type="button" class="btn ghost" id="reset">Επαναφορά</button>
+  </div>
+  <label for="size">Μέγεθος πινέλου</label>
+  <input type="range" id="size" min="12" max="120" value="44">
+  <p class="note">Σύρε το δάχτυλο πάνω στα γράμματα του ονόματος. Αν το σήμα δεν έχει γράμματα, απλώς συμπλήρωσε την ομάδα.</p>
+  <label for="ans">Ομάδα (η σωστή απάντηση)</label>
+  <input type="text" id="ans" placeholder="π.χ. Ρόμα" autocomplete="off">
+  <label for="ctry">Χώρα / πρωτάθλημα</label>
+  <input type="text" id="ctry" list="ctryList" placeholder="π.χ. Ιταλία" autocomplete="off">
+  <datalist id="ctryList"></datalist>
+  <p class="note">Οι λάθος επιλογές της ερώτησης βγαίνουν από ομάδες της ίδιας χώρας, για να είναι δύσκολη.</p>
+  <div class="row" style="margin-top:14px;justify-content:space-between">
+    <button type="button" class="btn ghost" id="prev">‹ Προηγούμενο</button>
+    <button type="button" class="btn ghost" id="del">🗑 Διαγραφή</button>
+    <button type="button" class="btn" id="next">Επόμενο ›</button>
+  </div>
+</section>
+</main>
+
+<div class="bar"><div class="in">
+  <span class="cnt" id="cnt">Κανένα σήμα ακόμα</span>
+  <button type="button" class="btn" id="save" disabled>💾 Αποθήκευση crests.json</button>
+</div></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const OUT=256,W=512;
+let items=[],cur=-1,mode='mosaic',drawing=null;
+const cv=$('#cv'),ctx=cv.getContext('2d');
+
+function loadImg(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
+function fileUrl(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
+function nameFromFile(n){return n.replace(/\.[a-z0-9]+$/i,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40)}
+
+// base canvas: the picture fitted into the square, transparent around it
+function baseOf(it){
+  const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');
+  const im=it.im,s=Math.min(W/im.width,W/im.height)*.94,w=im.width*s,h=im.height*s;
+  x.imageSmoothingQuality='high';x.drawImage(im,(W-w)/2,(W-h)/2,w,h);return c;
+}
+function effectOf(base,kind){
+  const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');
+  const n=kind==='mosaic'?28:48,t=document.createElement('canvas');t.width=t.height=n;const tx=t.getContext('2d');
+  tx.imageSmoothingEnabled=true;tx.drawImage(base,0,0,n,n);
+  if(kind==='blur'){const t2=document.createElement('canvas');t2.width=t2.height=16;t2.getContext('2d').drawImage(t,0,0,16,16);tx.clearRect(0,0,n,n);tx.drawImage(t2,0,0,n,n)}
+  x.imageSmoothingEnabled=kind!=='mosaic';x.drawImage(t,0,0,W,W);return c;
+}
+function compose(it,size){
+  if(!it.base){it.base=baseOf(it);it.fx={mosaic:effectOf(it.base,'mosaic'),blur:effectOf(it.base,'blur')}}
+  const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');x.drawImage(it.base,0,0);
+  for(const st of it.strokes){
+    const m=document.createElement('canvas');m.width=m.height=W;const mx=m.getContext('2d');
+    mx.lineCap=mx.lineJoin='round';mx.lineWidth=st.size;mx.strokeStyle='#000';mx.fillStyle='#000';
+    if(st.pts.length===1){mx.beginPath();mx.arc(st.pts[0][0],st.pts[0][1],st.size/2,0,7);mx.fill()}
+    else{mx.beginPath();mx.moveTo(st.pts[0][0],st.pts[0][1]);for(const p of st.pts.slice(1))mx.lineTo(p[0],p[1]);mx.stroke()}
+    mx.globalCompositeOperation='source-in';mx.drawImage(it.fx[st.mode],0,0);
+    // keep the crest's own outline: only where the crest has pixels
+    mx.globalCompositeOperation='destination-in';mx.drawImage(it.base,0,0);
+    x.drawImage(m,0,0);
+  }
+  if(!size||size===W)return c;
+  const o=document.createElement('canvas');o.width=o.height=size;const ox=o.getContext('2d');ox.imageSmoothingQuality='high';ox.drawImage(c,0,0,size,size);return o;
+}
+function draw(){if(cur<0)return;ctx.clearRect(0,0,W,W);ctx.drawImage(compose(items[cur]),0,0)}
+function thumbs(){
+  $('#thumbs').innerHTML=items.map((it,i)=>`<button class="th${i===cur?' cur':''}" data-i="${i}" type="button"><img alt="" src="${it.thumb||''}"><i class="${it.a.trim()?'':'no'}">${it.a.trim()?'✓':'!'}</i></button>`).join('');
+  const done=items.filter(it=>it.a.trim()).length;
+  $('#cnt').innerHTML=items.length?`<b>${done}</b> έτοιμα από ${items.length}${done<12?' · θέλει 12+':''}`:'Κανένα σήμα ακόμα';
+  $('#save').disabled=!done;
+  $('#listCard').classList.toggle('hide',!items.length);$('#edCard').classList.toggle('hide',cur<0);
+  const cs=[...new Set(items.map(it=>it.c.trim()).filter(Boolean))].sort();$('#ctryList').innerHTML=cs.map(c=>`<option value="${c.replace(/"/g,'&quot;')}">`).join('');
+}
+function refreshThumb(it){it.thumb=compose(it,96).toDataURL()}
+function select(i){
+  if(cur>=0&&items[cur]){items[cur].a=$('#ans').value;items[cur].c=$('#ctry').value;refreshThumb(items[cur])}
+  cur=Math.max(-1,Math.min(items.length-1,i));
+  $('#next').textContent=cur>=items.length-1?'＋ Πρόσθεσε κι άλλα':'Επόμενο ›';$('#prev').disabled=cur<=0;
+  if(cur>=0){$('#ans').value=items[cur].a;$('#ans').placeholder=items[cur].hint?'π.χ. '+items[cur].hint:'π.χ. Ρόμα';$('#ctry').value=items[cur].c;draw()}
+  thumbs();
+}
+async function addFiles(fs){const was=items.length;
+  const lastC=cur>=0?$('#ctry').value:'';
+  for(const f of fs){try{const src=await fileUrl(f),im=await loadImg(src);const it={im,strokes:[],a:'',c:lastC,hint:nameFromFile(f.name)};refreshThumb(it);items.push(it)}catch(e){}}
+  select(was&&items.length>was?was:(cur<0?0:cur));
+}
+async function addJson(f){
+  try{const d=JSON.parse(await f.text());for(const x of (d&&d.items)||[]){if(!x||typeof x.img!=='string')continue;const im=await loadImg(x.img);const it={im,strokes:[],a:String(x.a||''),c:String(x.c||'')};refreshThumb(it);items.push(it)}}
+  catch(e){alert('Δεν μπόρεσα να διαβάσω αυτό το αρχείο.')}
+  select(cur<0?0:cur);
+}
+$('#pickImgs').onclick=()=>$('#fImgs').click();$('#pickJson').onclick=()=>$('#fJson').click();
+$('#fImgs').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('#fJson').onchange=e=>{if(e.target.files[0])addJson(e.target.files[0]);e.target.value=''};
+$('#thumbs').onclick=e=>{const b=e.target.closest('.th');if(b)select(+b.dataset.i)};
+$('#prev').onclick=()=>select(cur-1);$('#next').onclick=()=>{if(cur>=items.length-1){select(cur);$('#fImgs').click()}else select(cur+1)};
+$('#del').onclick=()=>{if(cur<0||!confirm('Να διαγραφεί αυτό το σήμα;'))return;items.splice(cur,1);const i=Math.min(cur,items.length-1);cur=-1;select(i)};
+$('#undo').onclick=()=>{if(cur<0)return;items[cur].strokes.pop();draw();refreshThumb(items[cur]);thumbs()};
+$('#reset').onclick=()=>{if(cur<0)return;items[cur].strokes=[];draw();refreshThumb(items[cur]);thumbs()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('ghost',x!==b)})});
+$('#ans').oninput=()=>{if(cur>=0){items[cur].a=$('#ans').value;thumbs()}};
+$('#ctry').oninput=()=>{if(cur>=0)items[cur].c=$('#ctry').value};
+
+// painting
+const stage=$('#stage'),curEl=$('#cur');
+const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
+const brush=()=>+$('#size').value;
+function showCur(e){const r=cv.getBoundingClientRect(),d=brush()*r.width/W;curEl.style.cssText=`display:block;width:${d}px;height:${d}px;left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`}
+stage.addEventListener('pointerdown',e=>{if(cur<0)return;e.preventDefault();stage.setPointerCapture(e.pointerId);drawing={mode,size:brush(),pts:[pt(e)]};items[cur].strokes.push(drawing);draw();showCur(e)});
+stage.addEventListener('pointermove',e=>{showCur(e);if(!drawing)return;drawing.pts.push(pt(e));draw()});
+const end=()=>{if(drawing&&cur>=0){refreshThumb(items[cur]);thumbs()}drawing=null};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);stage.addEventListener('pointerleave',()=>{curEl.style.display='none'});
+
+// export
+function enc(c){let u=c.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');return u}
+$('#save').onclick=()=>{
+  if(cur>=0){items[cur].a=$('#ans').value;items[cur].c=$('#ctry').value}
+  const ok=items.filter(it=>it.a.trim());const miss=items.length-ok.length;
+  if(miss&&!confirm(`${miss} σήματα δεν έχουν όνομα ομάδας και δεν θα μπουν. Συνέχεια;`))return;
+  const seen=new Set(),dup=[];ok.forEach(it=>{const k=it.a.trim().toLowerCase();if(seen.has(k))dup.push(it.a.trim());seen.add(k)});
+  if(dup.length&&!confirm('Το ίδιο όνομα υπάρχει πάνω από μία φορά: '+[...new Set(dup)].join(', ')+'. Θα κρατηθεί μόνο το ένα. Συνέχεια;'))return;
+  const data={v:1,items:ok.map(it=>({img:enc(compose(it,OUT)),a:it.a.trim(),c:it.c.trim()}))};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='crests.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  if(ok.length<12)alert(`Αποθηκεύτηκαν ${ok.length} σήματα. Το mode εμφανίζεται στην εφαρμογή από 12 και πάνω.`);
+};
+window.addEventListener('beforeunload',e=>{if(items.length){e.preventDefault();e.returnValue=''}});
+})();
+</script>
+</body>
+</html>
