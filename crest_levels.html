@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Δυσκολία σημάτων · Είσαι ο GOAT;</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#123a8c;color:#fff;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:14px 14px 110px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{opacity:.8;font-size:14px;margin:0 0 12px}
+.card{background:#0b1d4a;border:2px solid rgba(255,255,255,.18);border-radius:20px;padding:12px;margin-bottom:12px}
+.btn{appearance:none;border:0;border-radius:999px;padding:11px 16px;font-weight:700;font-size:15px;font-family:inherit;background:#ffd21f;color:#111;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search],select{-webkit-user-select:text;user-select:text;padding:11px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:#06122f;color:#fff;font-size:16px;font-family:inherit}
+input[type=search]{flex:1 1 180px;min-width:0}
+select{flex:0 0 auto}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chip{appearance:none;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.chip.on{background:#fff;color:#111;border-color:#fff}
+.stats{display:flex;gap:10px;font-size:14px;margin-top:10px;flex-wrap:wrap}
+.stats b{font-size:18px}
+.pill{border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.1)}
+.warn{color:#ffd21f;font-size:13px;margin-top:6px}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{display:flex;align-items:center;gap:12px;background:#0b1d4a;border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 10px}
+.it.ch{border-color:#ffd21f}
+.it img{width:56px;height:56px;object-fit:contain;flex:0 0 56px;background:#fff;border-radius:12px;padding:4px}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{font-size:12px;opacity:.7}
+.seg{display:flex;border:2px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden;flex:0 0 auto}
+.seg button{appearance:none;border:0;background:transparent;color:#fff;font:800 17px inherit;font-family:inherit;width:46px;height:40px;cursor:pointer}
+.seg button.on2{background:#3ec46d;color:#06122f}
+.seg button.on3{background:#ff5a5a;color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#06122f;border-top:2px solid rgba(255,255,255,.15);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .in span{flex:1;font-size:14px;opacity:.85}
+.empty{text-align:center;opacity:.7;padding:30px 0}
+#load{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Δυσκολία σημάτων</h1>
+  <p class="sub">Πάτα <b>2</b> για μέτριο ή <b>3</b> για δύσκολο. Στο τέλος κατέβασε το crests.json και ανέβασέ το στο GitHub.</p>
+
+  <section class="card" id="load">
+    <p style="margin:0 0 10px">Δεν βρέθηκε το crests.json δίπλα σε αυτή τη σελίδα. Διάλεξέ το από τα αρχεία σου:</p>
+    <label class="btn" style="display:inline-block">Άνοιγμα crests.json<input type="file" id="file" accept=".json,application/json" hidden></label>
+  </section>
+
+  <section class="card" id="tools" hidden>
+    <div class="row">
+      <input type="search" id="q" placeholder="Αναζήτηση ομάδας" autocomplete="off">
+      <select id="cty" aria-label="Χώρα"></select>
+    </div>
+    <div class="chips" role="group" aria-label="Φίλτρο δυσκολίας">
+      <button class="chip on" data-lv="all" type="button">Όλα</button>
+      <button class="chip" data-lv="2" type="button">Μόνο 2</button>
+      <button class="chip" data-lv="3" type="button">Μόνο 3</button>
+      <button class="chip" data-lv="ch" type="button">Αλλαγμένα</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="warn" id="warn"></div>
+  </section>
+
+  <div class="list" id="list"></div>
+</main>
+
+<div class="bar" id="bar" hidden><div class="in"><span id="chg">Καμία αλλαγή</span><button class="btn" id="dl" type="button">Κατέβασε crests.json</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let DATA=null,ITEMS=[],ORIG={},LV='all';
+const DKEY='fq-crest-levels';
+const lvOf=x=>+x.d===2?2:3;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+function start(d){
+  if(!d||!Array.isArray(d.items)){alert('Το αρχείο δεν είναι σωστό crests.json.');return}
+  DATA=d;ITEMS=d.items;ORIG={};
+  ITEMS.forEach(x=>{x.d=lvOf(x);ORIG[x.a]=x.d});
+  try{const dr=JSON.parse(localStorage.getItem(DKEY)||'{}');ITEMS.forEach(x=>{if(dr[x.a]===2||dr[x.a]===3)x.d=dr[x.a]})}catch(e){}
+  const cs=[...new Set(ITEMS.map(x=>x.c||''))].sort();
+  $('#cty').innerHTML='<option value="">Όλες οι χώρες</option>'+cs.map(c=>`<option value="${esc(c)}">${esc(c)} (${ITEMS.filter(x=>x.c===c).length})</option>`).join('');
+  $('#load').style.display='none';$('#tools').hidden=false;$('#bar').hidden=false;
+  render();
+}
+function saveDraft(){try{const dr={};ITEMS.forEach(x=>{if(x.d!==ORIG[x.a])dr[x.a]=x.d});localStorage.setItem(DKEY,JSON.stringify(dr))}catch(e){}}
+function changed(){return ITEMS.filter(x=>x.d!==ORIG[x.a]).length}
+function stats(){
+  const n2=ITEMS.filter(x=>x.d===2).length,n3=ITEMS.length-n2,c=changed();
+  $('#stats').innerHTML=`<span class="pill">Μέτρια (2): <b>${n2}</b></span><span class="pill">Δύσκολα (3): <b>${n3}</b></span><span class="pill">Σύνολο: <b>${ITEMS.length}</b></span>`;
+  $('#warn').textContent=n2<6||n3<6?'Χρειάζονται τουλάχιστον 6 σε κάθε δυσκολία για ένα πλήρες παιχνίδι.':'';
+  $('#chg').textContent=c?`${c} ${c===1?'αλλαγή':'αλλαγές'} · δεν έχουν ανέβει ακόμα`:'Καμία αλλαγή';
+}
+function render(){
+  const q=norm($('#q').value.trim()),c=$('#cty').value;
+  const L=ITEMS.filter(x=>(!q||norm(x.a).includes(q))&&(!c||x.c===c)&&(LV==='all'||(LV==='ch'?x.d!==ORIG[x.a]:x.d===+LV)));
+  $('#list').innerHTML=L.length?L.map(x=>{const i=ITEMS.indexOf(x);return `<div class="it${x.d!==ORIG[x.a]?' ch':''}" data-i="${i}">
+    <img src="${x.img}" alt="" loading="lazy"><div class="nm"><b>${esc(x.a)}</b><span>${esc(x.c||'')}</span></div>
+    <div class="seg" role="group" aria-label="Δυσκολία ${esc(x.a)}"><button type="button" data-set="2" class="${x.d===2?'on2':''}" aria-pressed="${x.d===2}">2</button><button type="button" data-set="3" class="${x.d===3?'on3':''}" aria-pressed="${x.d===3}">3</button></div></div>`}).join(''):'<p class="empty">Καμία ομάδα με αυτά τα φίλτρα.</p>';
+  stats();
+}
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-set]');if(!b)return;
+  const row=b.closest('.it'),x=ITEMS[+row.dataset.i],v=+b.dataset.set;if(x.d===v)return;
+  x.d=v;saveDraft();
+  row.classList.toggle('ch',x.d!==ORIG[x.a]);
+  const [b2,b3]=row.querySelectorAll('[data-set]');b2.className=v===2?'on2':'';b3.className=v===3?'on3':'';b2.setAttribute('aria-pressed',v===2);b3.setAttribute('aria-pressed',v===3);
+  stats();
+});
+$('#q').addEventListener('input',render);
+$('#cty').addEventListener('change',render);
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{LV=ch.dataset.lv;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===ch));render()}));
+$('#dl').addEventListener('click',()=>{
+  const out={...DATA,items:ITEMS.map(x=>({...x,d:x.d}))};
+  const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='crests.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  ITEMS.forEach(x=>{ORIG[x.a]=x.d});try{localStorage.removeItem(DKEY)}catch(e){}render();
+});
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{start(JSON.parse(r.result))}catch(err){alert('Δεν μπόρεσα να διαβάσω το αρχείο.')}};r.readAsText(f)});
+fetch('crests.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$('#load').style.display='block'});
+</script>
+</body>
+</html>
