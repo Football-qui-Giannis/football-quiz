@@ -270,6 +270,7 @@ label{display:block;font-weight:700;margin-bottom:6px}
 .btn.sm{min-height:40px;font-size:15px;padding:6px 16px}
 .sboard{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0d120e;border:3px solid #1b1b1b;border-radius:22px;padding:8px 14px;box-shadow:0 5px 0 rgba(0,0,0,.4)}
 .sbn{font-weight:900;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbn.r{text-align:right}
+.sboard:not(.multi) .sbn{display:flex;align-items:center;gap:4px;text-overflow:clip}.sboard:not(.multi) .sbn.r{justify-content:flex-end}.sbn .sbt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbn>.av,.sbn>.pvb,.sbn>.lvt{flex-shrink:0}
 .sbs{font-family:Anton,Impact,sans-serif;font-size:38px;letter-spacing:2px;color:var(--yel);white-space:nowrap}
 .sboard.multi{flex-wrap:wrap;justify-content:center}.sbc{display:inline-flex;align-items:center;gap:6px;font-weight:800}.sbc i{width:12px;height:12px;border-radius:50%;border:2px solid #1b1b1b}.sbc b{color:var(--yel);font-size:20px}
 .halfl{text-align:center;margin:8px 0 10px;font-weight:800;font-size:13px;opacity:.95}.halfl b{background:var(--yel);color:#1b1b1b;border-radius:999px;padding:3px 10px;margin-right:6px}
@@ -4392,7 +4393,7 @@ function lobbyHtml(){
 }
 const BALLC=['#ffffff','#ffd21f','#7fd0ff','#ff8a7a'];
 function scoreHtml(g){const o=g.order;
-  if(o.length===2)return `<div class="sboard"><div class="sbn">${pvA(o[0],avHtml(avOf(o[0]),'sm',nameOf(g,o[0])))} ${esc(nameOf(g,o[0]))}${lvTag(o[0])}</div><div class="sbs">${goalsOf(g,o[0])} – ${goalsOf(g,o[1])}</div><div class="sbn r">${lvTag(o[1])}${esc(nameOf(g,o[1]))} ${pvA(o[1],avHtml(avOf(o[1]),'sm',nameOf(g,o[1])))}</div></div>`;
+  if(o.length===2)return `<div class="sboard"><div class="sbn">${pvA(o[0],avHtml(avOf(o[0]),'sm',nameOf(g,o[0])))}<span class="sbt">${esc(nameOf(g,o[0]))}</span>${lvTag(o[0])}</div><div class="sbs">${goalsOf(g,o[0])} – ${goalsOf(g,o[1])}</div><div class="sbn r">${lvTag(o[1])}<span class="sbt">${esc(nameOf(g,o[1]))}</span>${pvA(o[1],avHtml(avOf(o[1]),'sm',nameOf(g,o[1])))}</div></div>`;
   return `<div class="sboard multi">${o.map((p,i)=>`<span class="sbc"><i style="background:${BALLC[i%4]}"></i>${esc(nameOf(g,p))}${lvTag(p)} <b>${goalsOf(g,p)}</b></span>`).join('')}</div>`}
 function halfLine(g){const h=g.half||1,done=Object.keys(g.res||{}).filter(k=>halfOf(+k.slice(1),g)===h).length,n=halfN(g,h)*3;
   return `<div class="halfl"><b>${h===1?'1ο':'2ο'} ΗΜΙΧΡΟΝΟ</b> Ερώτηση ${Math.min(n,done+(g.ph==='b'?1:0))} από ${n}</div>`}
@@ -4640,7 +4641,7 @@ function popFor(g){
     const rr=g.res['t'+g.cur];if(!Array.isArray(rr))return;const mine=rr.find(e=>e[0]===myPeer()),q=Q[g.board[g.cur]],an=q.t==='mc'?q.o[q.c]:q.t==='id'?disp(q.a):'',ok=mine&&+mine[1]>0;
     popShow(ok?'ok':'bad',ok?'Σωστό!':'Λάθος!',mine?+mine[1]:null,rr.filter(e=>+e[1]>0).length+' από '+rr.length+' το βρήκαν.',an?'Σωστή απάντηση: <b>'+esc(an)+'</b>':'');return}
   if(g&&g.ph==='pk'&&isObj(g.pk)&&g.pk.rv){const k=g.gid+'/pk/'+g.pk.n;if(k===popKey)return;popKey=k;if(HS){hsHold=Date.now()+2600;setTimeout(()=>render(),2650)}
-    const r=g.pk.rv,me2=r.p===myPeer();popShow(r.ok?'goal':'bad',r.ok?'ΓΚΟΛ!':'Απόκρουση!',null,r.ok?(me2?'Το έβαλες!':esc(nameOf(g,r.p))+' το έβαλε!'):(me2?'Το έχασες.':esc(nameOf(g,r.p))+' το έχασε.'),'');return}
+    const r=g.pk.rv,me2=r.p===myPeer(),pkm=r.ok?/^c(\d+)\./.exec(pAv(g,r.p)||''):null;popShow(r.ok?'goal':'bad',r.ok?'ΓΚΟΛ!':'Απόκρουση!',null,r.ok?(me2?'Το έβαλες!':esc(nameOf(g,r.p))+' το έβαλε!'):(me2?'Το έχασες.':esc(nameOf(g,r.p))+' το έχασε.'),'',pkm?GOALIMG[+pkm[1]]:null);return}
   if(g&&g.ph==='va'){const k=g.gid+'/'+g.cur+'/va';if(k!==popKey){popKey=k;popShow('bad','Λάθος!',null,g.ap===myPeer()?'Μπορείς να ζητήσεις VAR.':esc(nameOf(g,g.ap))+' μπορεί να ζητήσει VAR.','')}return}
   if(!g||(g.ph!=='rv'&&g.ph!=='so'))return;
   const k=g.gid+'/'+g.cur+'/'+g.ph;if(k===popKey)return;popKey=k;
