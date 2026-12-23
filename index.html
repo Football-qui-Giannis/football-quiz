@@ -3776,7 +3776,7 @@ const RULES={
  crest:['Βλέπεις ένα σήμα ομάδας.','Γράφεις ποια ομάδα είναι.','Τα μέτρια δίνουν 2 πόντους, τα δύσκολα 3.'],
  duel:['Παίζετε ένας εναντίον ενός, 20 ερωτήσεις. Κάθε ερώτηση είναι ένα «ματς».','Διαλέγετε εναλλάξ ερώτηση από το ταμπλό και την απαντάτε ΚΑΙ οι δύο.','Τη βρίσκεις μόνο εσύ: νίκη, 3 βαθμοί. Τη βρίσκετε και οι δύο: ισοπαλία, 1 βαθμός ο καθένας. Κανείς: 0-0.','Στο Top 5 νικάει όποιος βρει τα περισσότερα.','Έχεις 4 κάρτες: 🔒 Κεκλεισμένων, 🔥 Ντέρμπι, ✂️ 50/50 και μία που διαλέγεις στην αρχή. Η καθεμία παίζεται μία φορά.','Κερδίζει όποιος έχει τους περισσότερους βαθμούς στο τέλος. Αν είστε ισόπαλοι, πάτε στα πέναλτι.'],
  daily:['10 ερωτήσεις κάθε μέρα, ίδιες για όλη την Ελλάδα.','Έχεις μία μόνο προσπάθεια τη μέρα.','Ανεβαίνεις στην κατάταξη παικτών και βοηθάς τον νομό σου.','Παίξε 3 μέρες στη σειρά για να ανάψει το σερί 🔥.']};
-let rulesM=null,rdyT=0,autoGo=false;
+let rulesM=null,rdyT=0,autoGo=false,leaveAsk=false;
 function rulesModal(){const m=rulesM;if(!m||!RULES[m])return '';const md=MODES[m]||{n:''};
   return `<div class="rmodal" data-act="rulesx"><div class="rmbox" role="dialog" aria-label="Κανόνες"><div class="rmhd"><b>📖 ${esc(md.n)}</b><button class="btn ghost sm" data-act="rulesx">Κλείσιμο</button></div><ol class="rlist">${RULES[m].map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${m==='duel'?`<h3 class="dh">Οι κάρτες</h3><ul class="rlist">${Object.keys(DC).map(k=>`<li>${DC[k].e} <b>${esc(DC[k].n)}:</b> ${esc(DC[k].d)}</li>`).join('')}</ul>`:''}</div></div>`}
 const rulesBtn=m=>RULES[m]?`<button type="button" class="btn ghost sm rbtn" data-act="rules" data-v="${m}">📖 Κανόνες</button>`:'';
@@ -3862,8 +3862,8 @@ function ddHtml(g){const sent=me.dd&&me.dd.gid===g.gid,sel=sent?me.dd.c:ddSel;
   const wait=g.order.filter(p=>{const pr=presOf(p),d=pr&&pr.dd;return pr&&!(isObj(d)&&d.gid===g.gid)}).map(p=>nameOf(g,p));
   return headHtml()+`<div class="board"><span>Μονομαχία · οι κάρτες σου</span></div>
   <p class="status-line">Η καθεμία παίζεται μία φορά στο παιχνίδι.</p>
-  <h3 class="dh">Στάνταρ (τις έχουν όλοι)</h3><div class="dgrid">${DSTD.map(k=>duCard(k)).join('')}</div>
-  <h3 class="dh">Διάλεξε 1 ακόμα${sent?'':' (κρυφά)'}</h3><div class="dgrid">${DOPT.map(k=>duCard(k,{on:sel===k,act:sent?null:'ddc'})).join('')}</div>
+  <h3 class="dh">Στάνταρ (τις έχουν όλοι)</h3><div class="dgrid">${DSTD.filter(k=>g.order.length>1||k!=='cl').map(k=>duCard(k)).join('')}</div>
+  <h3 class="dh">Διάλεξε 1 ακόμα${sent?'':' (κρυφά)'}</h3><div class="dgrid">${DOPT.filter(k=>g.order.length>1||!['rk','lk','gg'].includes(k)).map(k=>duCard(k,{on:sel===k,act:sent?null:'ddc'})).join('')}</div>
   <p style="margin-top:14px">${sent?`<span class="note">Έτοιμος! ${wait.length?'Περιμένουμε: '+esc(wait.join(', '))+'…':''}</span>`:`<button class="btn" data-act="ddok" ${sel?'':'disabled'}>Σέντρα ⚽</button>`}</p>`}
 function dBoardHtml(g){const pk=picker(g),mp=myPeer(),mine=pk&&pk.p===mp,pend=me.pick&&me.pick.gid===g.gid&&!(('t'+me.pick.t) in g.res)?me.pick.t:-1,can=mine&&pend<0;
   if(!can)dArm={cl:false,rk:false,lk:false};
@@ -3876,7 +3876,7 @@ function dBoardHtml(g){const pk=picker(g),mp=myPeer(),mine=pk&&pk.p===mp,pend=me
     return `<div class="dcat${locked?' locked':''}${lkArm?' arm':''}" style="--cb:${COL[k][0]};--cf:${COL[k][1]}"${tag}>${myLock||locked?'<span class="dlock">🧱</span>':''}${icon(k)}<span class="dcn">${CATS[k]}</span><div class="dballs">${balls}</div></div><!--c-->`}).join('');
   const n=dPlayed(g)+1,who=pk?(mine?(pend>=0?'Διάλεξες, ανοίγει η ερώτηση…':lkArm?'Πάτα την κατηγορία που θα κλειδώσεις.':'Σειρά σου! Διάλεξε ερώτηση.'):'Διαλέγει: '+esc(nameOf(g,pk.p))):'Περιμένουμε παίκτες…';
   let bar='';if(can){const b=[];
-    if(dOk(g,mp,'cl'))b.push(duCard('cl',{small:1,on:dArm.cl,act:'darm',note:dArm.cl?'Ενεργό ✓':'Πάτα πριν την ερώτηση'}));
+    if(dOk(g,mp,'cl')&&g.order.length>1)b.push(duCard('cl',{small:1,on:dArm.cl,act:'darm',note:dArm.cl?'Ενεργό ✓':'Πάτα πριν την ερώτηση'}));
     if(dOk(g,mp,'rk'))b.push(duCard('rk',{small:1,on:dArm.rk,act:'darm',note:dArm.rk?'Ενεργό ✓':'Πάτα πριν την ερώτηση'}));
     if(dOk(g,mp,'lk'))b.push(duCard('lk',{small:1,on:dArm.lk,act:'darm',note:dArm.lk?'Διάλεξε κατηγορία':'Κλείδωσε κατηγορία'}));
     if(b.length)bar=`<div class="dbar">${b.join('')}</div>`}
@@ -3896,7 +3896,7 @@ function dQBar(g,q,i,r,over){const mp=myPeer();if(g.ph!=='q')return '';let h='',
   const noAns=!recOf({ans:me.ans},g,0);
   if(noAns&&dOk(g,mp,'db'))b.push(duCard('db',{small:1,act:'dcard'}));
   if(noAns&&dOk(g,mp,'ff')&&ffOk(q))b.push(duCard('ff',{small:1,act:'dcard'}));
-  if(noAns&&dOk(g,mp,'gg')&&!g.cl)b.push(duCard('gg',{small:1,act:'dcard'}));
+  if(noAns&&dOk(g,mp,'gg')&&!g.cl&&g.order.length>1)b.push(duCard('gg',{small:1,act:'dcard'}));
   if(dOk(g,mp,'dl'))b.push(duCard('dl',{small:1,act:'dcard'}));
   if(noAns&&dOk(g,mp,'sw'))b.push(duCard('sw',{small:1,act:'dcard'}));
   return h+(b.length?`<div class="dbar">${b.join('')}</div>`:'')}
@@ -3907,7 +3907,7 @@ function dEndTable(g){const t=dTable(g),rows=[...g.order].sort((a,b)=>t[b].pts-t
 
 const MAX2={find:1,ttt:1,duel:1},XR=3,TTT=45000;
 let gxm=(()=>{const v=+load('fq-xm');return XMS.includes(v)&&load('fq-xm')!==null&&load('fq-xm')!==''?v:XMAX})();
-let gmode=MODES[load('fq-mode')]?load('fq-mode'):'match',gqn=load('fq-qn')==='3'?3:2;
+let gmode=MODES[load('fq-mode')]&&load('fq-mode')!=='classic'?load('fq-mode'):'match',gqn=load('fq-qn')==='3'?3:2;
 const unitTxt=(g,n)=>isM(g)?stepsTxt(n):ptsTxt(n);
 const mvs=(g,moves)=>isM(g)?applyMoves(g,moves):{};
 const neg=(g,v)=>isM(g)?-v:0;
@@ -4217,7 +4217,7 @@ function start(){
   if(m==='crest'&&!crAll(ps)){err='Κάποιος παίκτης δεν έχει φορτώσει ακόμα τα σήματα. Περίμενε λίγα δευτερόλεπτα ή ζήτα του να ανανεώσει τη σελίδα.';render();return}
   const base={...(crestCat()&&crAll(ps)&&['match','classic','quick','duel'].includes(m)?{cks:[...CK,'crest'],crv:Math.random()<.5?2:3}:{}),gid:rid(),lps,mode:m,press:null,red:null,pz:false,board:[],order,names,turn:0,res:{},cur:-1,ap:null,p0:null,st:0,sp:null,burn:{},used:{},dbl:false,ff:false,half:1,pos:{},gl:{},mv:null,xres:{},pk:null,x:null,xr:0,tt:null,qc:null,deck:{},bq:null,bdone:{}};
   if(m==='classic'){hostSet({...base,ph:'b',board:buildBoard(1,base.cks,base.crv),deck:Object.fromEntries(order.map(p=>[p,['dbl','ff']]))});return}
-  if(m==='duel'){if(order.length!==2){err='Η Μονομαχία παίζεται με 2 παίκτες.';render();return}hostT=Date.now();hostSet({...base,cks:base.cks||null,ph:'dd',board:dBoard(base.cks||CK),deck:{},lk:{},dv:{},cl:null,rk:null,sv:0});return}
+  if(m==='duel'){if(order.length>2){err='Η Μονομαχία παίζεται από 1 ή 2 παίκτες.';render();return}hostT=Date.now();hostSet({...base,cks:base.cks||null,ph:'dd',board:dBoard(base.cks||CK),deck:{},lk:{},dv:{},cl:null,rk:null,sv:0});return}
   if(m==='crest'){hostT=Date.now();hostSet({...base,ph:'q',board:crestBoard(),cur:0,ap:HS?order[0]:null,p0:order[0],st:0,res:{}});return}
   if(m==='daily'){if(!Array.isArray(DLY.ids)||!DLY.ids.length)return;hostT=Date.now();hostSet({...base,cks:null,ph:'q',board:DLY.ids.map(id=>QX.get(id)).filter(n=>Number.isInteger(n)),cur:0,ap:null,p0:order[0],st:0,res:{}});return}
   if(m==='quick'){hostSet({...base,ph:'qc',qc:{n:gqn,pk:Object.fromEntries(order.map(p=>[p,[]]))}});return}
@@ -4647,6 +4647,7 @@ function dPick(d){const r=dRng('daily#'+d),sh=a=>{for(let i=a.length-1;i>0;i--){
   const ks=CK.filter(k=>k!=='crest'&&Q.some(q=>q.k===k&&!q.off)),cats=sh([...ks]).slice(0,10),dif=sh([1,1,1,2,2,2,2,3,3,3]),out=[];
   cats.forEach((k,n)=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i].k===k&&!Q[i].off).sort((a,b)=>Q[a].id<Q[b].id?-1:Q[a].id>Q[b].id?1:0);const w=ix.filter(i=>Q[i].d===dif[n]),pl=w.length?w:ix;out.push(String(Q[pl[Math.floor(r()*pl.length)]].id))});
   return out}
+try{if(/[?&]dreset=1\b/.test(location.search)){const o=JSON.parse(localStorage.getItem('fq-daily')||'null');if(o&&typeof o.d==='string'){const t=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Athens'});if(o.d===t)localStorage.removeItem('fq-daily')}}}catch(e){}
 function dLoad(){try{const o=JSON.parse(load('fq-daily')||'null');return isObj(o)?o:null}catch(e){return null}}
 function dSave(o){save('fq-daily',JSON.stringify(o))}
 function dMine(){const o=dLoad();return o&&o.d===dDate()?o:null}
@@ -5237,7 +5238,7 @@ function render(){
   else if(g.ph==='tt')mh=ttHtml(g);
   else if(/^x/.test(g.ph))mh=xHtml(g);
   else mh=playHtml(g);
-  mh+=rulesModal();
+  mh+=rulesModal()+(leaveAsk&&g&&g.mode==='daily'?`<div class="rmodal"><div class="rmbox" role="dialog" aria-label="Έξοδος"><h2 style="margin:0 0 8px">Σίγουρα θες να βγεις;</h2><p style="margin:0 0 14px">Αν βγεις τώρα, <b>χάνεις τη σημερινή προσπάθεια</b>. Μετράει ό,τι έχεις απαντήσει μέχρι εδώ και δεν μπορείς να το ξαναπαίξεις σήμερα.</p><div class="row"><button class="btn" data-act="leaven">Συνέχισε να παίζεις</button><button class="btn ghost" data-act="leavey">Έξοδος</button></div></div></div>`:'');
   popFor(g);
   const gi=$('#guess'),hadFocus=document.activeElement===gi&&!!gi,keep=gi?gi.value:'';
   const xk={};['xin','xqt','tin'].forEach(id=>{const e=$('#'+id);if(e)xk[id]=[e.value,document.activeElement===e]});
@@ -5326,7 +5327,9 @@ view.addEventListener('click',async e=>{
     b.disabled=true;
     try{enter(await NS.join('fq-'+code),a==='create')}catch(x){err='Δεν έγινε σύνδεση στο δωμάτιο. Δοκίμασε ξανά.';render()}
   }
-  else if(a==='leave')leave();
+  else if(a==='leave'){const g=R?curG():null;if(g&&g.mode==='daily'&&g.ph!=='end'&&g.ph!=='lobby'){leaveAsk=true;render()}else leave()}
+  else if(a==='leavey'){leaveAsk=false;leave()}
+  else if(a==='leaven'){leaveAsk=false;render()}
   else if(a==='copy'){try{await navigator.clipboard.writeText(code);b.textContent='Αντιγράφηκε'}catch(x){b.textContent=code}}
   else if(a==='start')start();
   else if(a==='tile')choose(+v);
@@ -5512,7 +5515,7 @@ function crestCat(){return crestOn()}
 function crestOn(){return CREST_N>=CREST_Q&&CREST_SW}
 function crSig(){return crestOn()?CREST_H:0}
 function crAll(ps){const s=crSig();return !!s&&(!!HS||ps.every(p=>p.isMe||(p.presence&&p.presence.cr===s)))}
-function modeKeys(){return Object.keys(MODES).filter(k=>k!=='daily'&&(k!=='crest'||crestOn()))}
+function modeKeys(){return Object.keys(MODES).filter(k=>k!=='daily'&&k!=='classic'&&(k!=='crest'||crestOn()))}
 function crestBuild(d){const it=(isObj(d)&&Array.isArray(d.items)?d.items:[]).filter(x=>isObj(x)&&typeof x.img==='string'&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x.img)&&typeof x.a==='string'&&x.a.trim())
     .map(x=>({img:x.img,a:x.a.trim().slice(0,40),c:String(x.c||'').trim().slice(0,30),d:+x.d===2?2:3}));
   const seen=new Set(),L=it.filter(x=>{const k=norm(x.a);if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>x.a.localeCompare(y.a,'el'));
