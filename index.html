@@ -3808,11 +3808,16 @@ function dBoard(cks){const b=[],seen=seenMap(),now=Date.now(),uk=new Set();
     for(const w of (k==='crest'?[null,null]:[[1,2],[2,3]])){let c=ix.find(i=>!b.includes(i)&&!uk.has(qKey(Q[i]))&&(!w||w.includes(Q[i].d)));if(c===undefined)c=ix.find(i=>!b.includes(i));if(c===undefined)c=ix[0];b.push(c);uk.add(qKey(Q[c]))}}
   b.forEach(i=>{seen[Q[i].id]=now});const keep=Object.entries(seen).sort((x,y)=>y[1]-x[1]).slice(0,3000);
   try{localStorage.setItem('fq-seen',JSON.stringify(Object.fromEntries(keep)))}catch(e){}return b}
-function dDoneP(g,q,p){const pr=presOf(p);if(!pr)return true;if(dEv(g,p,'var'))return done(q,recOf(pr,g,2));
+const DPR={},DGONE={};
+function dSeen(g){const now=Date.now();for(const p of g.order){const k=g.gid+'|'+p,pr=presOf(p);if(pr){DPR[k]=pr;delete DGONE[k]}else if(!DGONE[k])DGONE[k]=now}}
+const dGrace=(g,p)=>!presOf(p)&&!!DGONE[g.gid+'|'+p]&&Date.now()-DGONE[g.gid+'|'+p]<15000;
+const dPr=(g,p)=>presOf(p)||DPR[g.gid+'|'+p]||null;
+const dHere=(g,p)=>!!presOf(p)||dGrace(g,p);
+function dDoneP(g,q,p){const pr=dHere(g,p)?dPr(g,p):null;if(!pr)return true;if(dEv(g,p,'var'))return done(q,recOf(pr,g,2));
   const r0=recOf(pr,g,0);if(!done(q,r0))return false;if(!dOkAns(q,r0)&&dVarOk(g,q,p)&&!dEv(g,p,'nv'))return false;return true}
 function dScore(g,q){const A=g.cl?[g.cl]:g.order,ok={},ms={};
   const top=q.t==='top',fc=r=>top&&r&&Array.isArray(r.f)?new Set(r.f.filter(n=>Number.isInteger(n)&&n>=0&&n<q.items.length)).size:0;
-  g.order.forEach(p=>{const r=recOf(presOf(p),g,dSt(g,p));ok[p]=A.includes(p)?(top?fc(r):dOkAns(q,r)?1:0):0;ms[p]=dMs(r)});
+  g.order.forEach(p=>{const r=recOf(dPr(g,p),g,dSt(g,p));ok[p]=A.includes(p)?(top?fc(r):dOkAns(q,r)?1:0):0;ms[p]=dMs(r)});
   const out={},[a,b]=g.order;
   if(g.cl){const x=g.order.find(p=>p!==g.cl),win=top?ok[g.cl]>=3:ok[g.cl]>0;if(win){out[g.cl]='N';if(x)out[x]='H'}else{out[g.cl]='0';if(x)out[x]='0'}}
   else if(b===undefined){out[a]=ok[a]>0?'N':'0'}
@@ -3824,12 +3829,13 @@ function dScore(g,q){const A=g.cl?[g.cl]:g.order,ok={},ms={};
 function dTable(g){const t={};g.order.forEach(p=>t[p]={N:0,I:0,'0':0,H:0,pts:0});
   Object.values(isObj(g.res)?g.res:{}).forEach(r=>{if(Array.isArray(r))r.forEach(e=>{if(Array.isArray(e)&&t[e[0]]){const o=e[2];if(o in t[e[0]])t[e[0]][o]++;t[e[0]].pts+=+e[1]||0}})});return t}
 function dPlay(key,v){const g=curG();if(!g)return;me.dc={gid:g.gid,ev:{...(me.dc&&me.dc.gid===g.gid&&isObj(me.dc.ev)?me.dc.ev:{}),[key]:v===undefined?1:v}};push();render()}
-function duelHost(g,now){
+function duelHost(g,now){dSeen(g);
   const evs=p=>{const pr=presOf(p);return pr&&isObj(pr.dc)&&pr.dc.gid===g.gid&&isObj(pr.dc.ev)?pr.dc.ev:{}};
-  if(g.ph==='dd'){const deck={};g.order.forEach(p=>{const pr=presOf(p),d=pr&&isObj(pr.dd)&&pr.dd.gid===g.gid?pr.dd.c:null;if(DOPT.includes(d))deck[p]=[...DSTD,d]});
-    if(g.order.every(p=>deck[p]||!presOf(p))||(!HS&&now-hostT>60000)){g.order.forEach(p=>{if(!deck[p])deck[p]=[...DSTD,'var']});hostT=now;hostSet({deck,ph:'b'})}return}
+  if(g.ph==='dd'){const deck={};g.order.forEach(p=>{const pr=dPr(g,p),d=pr&&isObj(pr.dd)&&pr.dd.gid===g.gid?pr.dd.c:null;if(DOPT.includes(d))deck[p]=[...DSTD,d]});
+    if(g.order.every(p=>deck[p]||!dHere(g,p))||(!HS&&now-hostT>60000)){g.order.forEach(p=>{if(!deck[p])deck[p]=[...DSTD,'var']});hostT=now;hostSet({deck,ph:'b'})}return}
   if(g.ph==='b'){
     for(const p of g.order){const ci=evs(p).lk,lk=isObj(g.lk)?g.lk:{};if(Number.isInteger(ci)&&ci>=0&&ci<ck(g).length&&!(p in lk)&&dOk(g,p,'lk')){hostSet({lk:{...lk,[p]:ci},used:useMark(g,p,'lk')});return}}
+    {const w=g.order[g.turn%g.order.length];if(!presOf(w)&&dGrace(g,w))return}
     const pk=picker(g);if(!pk)return;if(pk.k){hostSet({turn:(g.turn+pk.k)%g.order.length});return}
     const pr=presOf(pk.p),pick=pr&&isObj(pr.pick)&&pr.pick.gid===g.gid?pr.pick:null,t=pick?pick.t:null;
     if(Number.isInteger(t)&&t>=0&&t<g.board.length&&!(('t'+t) in g.res)&&!dLocked(g,pk.p,Math.floor(t/2))){
@@ -3849,8 +3855,8 @@ function duelHost(g,now){
         cand.sort((a,b)=>(sn[Q[a].id]||0)-(sn[Q[b].id]||0)||Math.random()-.5);const nb=[...g.board];if(cand.length)nb[cur]=cand[0];
         hostT=now;hostSet({board:nb,sv:(g.sv||0)+1,used:useMark(g,p,'sw')});return}}
     if(g.ap){if(!(dDoneP(g,q,g.ap)||now-hostT>dLim(g,q,g.ap)+800))return;
-      if(!g.cl){const i=g.order.indexOf(g.ap),nx=g.order.slice(i+1).find(p=>presOf(p));if(nx){hostT=now;hostSet({ap:nx});return}}}
-    else{const here=(g.cl?[g.cl]:g.order).filter(p=>presOf(p));const l=Math.max(0,...here.map(p=>dLim(g,q,p)));if(!(here.every(p=>dDoneP(g,q,p))||now-hostT>l+800))return}
+      if(!g.cl){const i=g.order.indexOf(g.ap),nx=g.order.slice(i+1).find(p=>dHere(g,p));if(nx){hostT=now;hostSet({ap:nx});return}}}
+    else{const here=(g.cl?[g.cl]:g.order).filter(p=>dHere(g,p));const l=Math.max(0,...here.map(p=>dLim(g,q,p)));if(!(here.every(p=>dDoneP(g,q,p))||now-hostT>l+800))return}
     hostT=now;hostSet({ph:'rv',res:{...g.res,['t'+g.cur]:dScore(g,q)}});return}
   if(g.ph==='rv'&&(now-hostT>15000||(now-hostT>600&&players().length>0&&players()[HS?'some':'every'](p=>{const n=p.presence.nx;return isObj(n)&&n.gid===g.gid&&n.c===g.cur})))){
     if(dPlayed(g)>=DN||dPlayed(g)>=g.board.length){hostSet(afterGame(g));return}
